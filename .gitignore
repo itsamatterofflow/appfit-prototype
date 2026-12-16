@@ -19,3 +19,6 @@ dist/
 
 # Decoded .fig cache (regenerate with scripts/fig)
 .fig-cache/
+
+# QA screenshots
+.qa/

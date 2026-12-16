@@ -1,0 +1,70 @@
+/* Six 48-54px x 67px boxes with 12px gaps (Figma "form" in "Check your email"). */
+.code-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xxs);
+  width: 100%;
+}
+
+.code-input__boxes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(40px, 54px));
+  gap: var(--space-s);
+  justify-content: center;
+}
+
+.code-input__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 67px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-headline-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-on-surface);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.code-input__box.is-filled {
+  border-color: var(--color-on-surface-variant);
+}
+
+.code-input__box.is-active {
+  border-color: var(--color-secondary);
+  box-shadow: inset 0 0 0 1px var(--color-secondary);
+}
+
+.code-input__boxes.is-error .code-input__box {
+  border-color: var(--color-error);
+}
+
+/* The real input covers all boxes but is invisible; taps anywhere focus it. */
+.code-input__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px; /* prevents iOS zoom on focus */
+  caret-color: transparent;
+}
+
+.code-input__field:focus-visible {
+  outline: none;
+}
+
+.code-input__boxes:has(.code-input__field:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+
+.code-input__error {
+  align-self: flex-start;
+  font-size: var(--text-body-small);
+  color: var(--color-error);
+}

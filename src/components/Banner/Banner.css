@@ -1,0 +1,38 @@
+/* Figma error/success message: 16px padding, 12px radius, title/medium text, centered. */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+.banner--error {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.banner--success {
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+.banner--info {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+/* Compact: the in-card "Something went wrong." strip in metric list items (week 1). */
+.banner--compact {
+  justify-content: flex-start;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-body-small);
+  font-weight: var(--weight-regular);
+  text-align: left;
+}

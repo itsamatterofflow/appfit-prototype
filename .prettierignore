@@ -1,0 +1,8 @@
+dist
+node_modules
+.fig-cache
+design-reference
+package-lock.json
+*.fig
+# The brief is the client's document; keep its formatting as written.
+# AppFit V2 Prototype Prompt.md

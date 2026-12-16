@@ -1,0 +1,129 @@
+/* Button: Figma "primary button" / "secondary button" (type=text) and state sheet 107:15398. */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--tap-target);
+  padding: var(--space-m);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  font-family: inherit;
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.button--large {
+  min-height: 56px; /* Figma: 56px tall */
+}
+
+.button--medium {
+  min-height: var(--tap-target);
+  padding: var(--space-s) var(--space-m);
+  font-size: var(--text-label-large);
+}
+
+.button--block {
+  width: 100%;
+}
+
+.button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* primary: static #4152D8 -> hover primary-030 #2E39A6; dark: sky-blue -> sky-blue-130 */
+.button--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.button--primary:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-primary-030);
+}
+
+/* outline = Figma "SELECTED": primary-container fill, primary border + text */
+.button--outline {
+  background: var(--color-surface);
+  border-color: var(--color-outline);
+  color: var(--color-on-surface);
+}
+.button--outline:hover:not(:disabled),
+.button--outline[aria-pressed='true'] {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* text = Figma "secondary button" type=text */
+.button--text {
+  min-height: var(--tap-target);
+  padding: var(--space-xxs) var(--space-m);
+  background: transparent;
+  color: var(--color-primary);
+}
+.button--text:hover:not(:disabled) {
+  background: var(--color-primary-container);
+}
+
+/* tonal = "Browse More" on Summary */
+.button--tonal {
+  background: var(--color-primary-container);
+  color: var(--color-primary);
+}
+.button--tonal:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+/* disabled: disabled-container fill, outline border, on-disabled text */
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  background: var(--color-disabled-container);
+  border-color: var(--color-outline);
+  color: var(--color-on-disabled);
+}
+.button--text:disabled {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* loading: keep the size, hide the label, show a spinner */
+.button.is-loading {
+  cursor: progress;
+}
+.button.is-loading .button__content {
+  visibility: hidden;
+}
+.button__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 0.7s linear infinite;
+}
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Without rotation a static ring still signals "working"; pair it with aria-busy. */
+  .button__spinner {
+    border-right-color: currentColor;
+    opacity: 0.6;
+  }
+}

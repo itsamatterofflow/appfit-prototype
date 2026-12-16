@@ -1,0 +1,383 @@
+/*
+ * AppShell, SideNav, MobileNav, PageHeader, UserMenu.
+ * Values from Figma "sidebar navigation/main", "nav link", "header" and "mobile navigation".
+ */
+
+/* ---------- layout ---------- */
+.app-shell {
+  min-height: 100dvh;
+  background: var(--color-surface-variant);
+}
+
+.app-shell__main {
+  min-width: 0;
+  /* room for the bottom bar on mobile */
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.app-shell__main:focus {
+  outline: none;
+}
+
+/* Content column: Figma "wrapper" (pt 72) + "main content" (max 700). */
+.app-shell__page {
+  width: 100%;
+  max-width: calc(700px + 2 * var(--space-l));
+  margin-inline: auto;
+  padding: 0 var(--space-l) var(--space-xxl);
+}
+
+.app-shell__page--wide {
+  max-width: calc(1100px + 2 * var(--space-l));
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .app-shell__main {
+    padding-bottom: 0;
+  }
+  .app-shell__page {
+    padding: 72px var(--space-xxl) var(--space-4xl);
+  }
+}
+
+@media (min-width: 1200px) {
+  .app-shell {
+    grid-template-columns: clamp(240px, 23vw, 350px) minmax(0, 1fr);
+  }
+}
+
+/* ---------- side nav (>= 768) ---------- */
+.side-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .side-nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow-y: auto;
+    background: var(--color-inverse-surface);
+    color: var(--color-on-inverse-surface);
+  }
+}
+
+.side-nav__brand {
+  display: flex;
+  align-items: center;
+  padding: var(--space-l);
+}
+
+.side-nav__logo {
+  display: inline-flex;
+  border-radius: var(--radius-s);
+}
+
+.side-nav__logo:focus-visible,
+.nav-link:focus-visible,
+.mobile-nav__link:focus-visible {
+  outline-color: var(--color-secondary);
+}
+
+.side-nav__links {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Figma "nav link": 16px padding, 12px gap, label 14 medium. */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--tap-target);
+  padding: var(--space-m);
+  color: var(--color-on-inverse-surface);
+  font-size: var(--text-title-small);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* "leading elements": pill behind the icon (px 12, py 2, radius 20) */
+.nav-link__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px var(--space-s);
+  border-radius: 20px;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--color-secondary);
+}
+
+.nav-link.active {
+  color: var(--color-secondary);
+}
+
+.nav-link.active .nav-link__pill {
+  background: var(--color-inverse-surface-dim);
+}
+
+/* Tablet: narrow rail (icon pill over a small label), like the mobile tab style. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .side-nav__brand {
+    justify-content: center;
+    padding-inline: var(--space-xs);
+  }
+  .side-nav__brand .logo__word {
+    display: none;
+  }
+  .nav-link {
+    flex-direction: column;
+    gap: var(--space-xxs);
+    padding: var(--space-s) var(--space-xs);
+    font-size: var(--text-label-medium);
+    text-align: center;
+  }
+}
+
+/* ---------- mobile bottom nav (< 768) ---------- */
+.mobile-nav {
+  position: fixed;
+  z-index: 30;
+  inset: auto 0 0;
+  padding: var(--space-xs) var(--space-m) calc(var(--space-xs) + env(safe-area-inset-bottom));
+  background: var(--color-inverse-surface);
+  color: var(--color-on-inverse-surface);
+}
+
+@media (min-width: 768px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+.mobile-nav__links {
+  display: flex;
+  justify-content: space-between;
+  max-width: 480px;
+}
+
+.mobile-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xxs);
+  min-width: 56px;
+  min-height: var(--tap-target);
+  padding: var(--space-xxs);
+  color: var(--color-on-inverse-surface);
+  font-size: var(--text-label-small);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.mobile-nav__link .nav-link__pill {
+  padding: var(--space-xxs) var(--space-m);
+}
+
+.mobile-nav__link.active {
+  color: var(--color-secondary);
+}
+
+.mobile-nav__link.active .nav-link__pill {
+  background: var(--color-inverse-surface-dim);
+}
+
+/* Figma "Action": green circle overlapping the bar, top-right. */
+.mobile-nav__fab {
+  position: absolute;
+  right: var(--space-m);
+  top: -28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  box-shadow: var(--shadow-2);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.mobile-nav__fab:active {
+  transform: scale(0.94);
+}
+
+/* ---------- page header ---------- */
+.page-header {
+  margin-bottom: var(--space-xxl);
+}
+
+/* Mobile: sticky top bar (Figma "top nav" / scroll behavior: "top and bottom nav stay sticky"). */
+@media (max-width: 767px) {
+  .page-header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    margin: 0 calc(-1 * var(--space-l)) var(--space-l);
+    padding: calc(var(--space-s) + env(safe-area-inset-top)) var(--space-l) var(--space-s);
+    background: var(--color-surface-variant);
+    border-bottom: 1px solid transparent;
+  }
+}
+
+.page-header__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  min-height: var(--tap-target);
+}
+
+.page-header__titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.page-header__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-headline-small);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .page-header__title {
+    font-size: var(--text-display-small); /* M3/display/small 30 */
+  }
+}
+
+.page-header__icon {
+  color: var(--color-primary);
+}
+
+.page-header__subtitle {
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.page-header__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin-left: calc(-1 * var(--space-s));
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface);
+}
+
+.page-header__back:hover {
+  background: var(--color-surface-container);
+}
+
+/* ---------- user menu ---------- */
+.user-menu {
+  position: relative;
+}
+
+.user-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.user-menu__trigger:hover .avatar {
+  box-shadow: 0 0 0 3px var(--color-primary-container);
+}
+
+.user-menu__panel {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  top: calc(100% + var(--space-xxs));
+  min-width: 240px;
+  padding: var(--space-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-2);
+  transform-origin: top right;
+}
+
+.user-menu__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-xs) var(--space-s) var(--space-s);
+  border-bottom: 1px solid var(--color-outline);
+  margin-bottom: var(--space-xxs);
+  font-size: var(--text-body-medium);
+}
+
+.user-menu__who span {
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-body-small);
+  overflow-wrap: anywhere;
+}
+
+.user-menu__panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-menu__panel a,
+.user-menu__panel button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-s);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--color-on-surface);
+  font-size: var(--text-body-medium);
+  text-align: left;
+  text-decoration: none;
+}
+
+.user-menu__panel a:hover,
+.user-menu__panel button:hover {
+  background: var(--color-surface-container);
+}
+
+.user-menu__panel .icon {
+  color: var(--color-on-surface-variant);
+}
+
+@media (min-width: 768px) {
+  .user-menu__mobile-only {
+    display: none;
+  }
+}

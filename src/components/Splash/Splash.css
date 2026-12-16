@@ -1,0 +1,26 @@
+.splash {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  background: var(--color-inverse-surface);
+}
+
+.splash__logo {
+  display: flex;
+  align-items: center;
+  gap: 8.9px;
+  transform: scale(1.5);
+}
+
+.splash__bar {
+  width: 120px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  transform-origin: left center;
+}

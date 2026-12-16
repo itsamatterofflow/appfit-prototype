@@ -40,18 +40,28 @@ function effectiveNode(src, scopes, isRoot) {
     // Derived layout: outermost scope that knows this path is the final computed result.
     for (const s of scopes) {
       const d = s.derived.get(s.rel.join('/'));
-      if (d) { eff = merge(eff, d); eff.derivedFromScope = true; break; }
+      if (d) {
+        eff = merge(eff, d);
+        eff.derivedFromScope = true;
+        break;
+      }
     }
   }
   // Component property references (text, visibility, instance swap).
   for (const ref of eff.componentPropRefs || []) {
     if (ref.isDeleted) continue;
     let val;
-    for (let i = scopes.length - 1; i >= 0 && val === undefined; i--) val = scopes[i].props.get(id(ref.defID));
+    for (let i = scopes.length - 1; i >= 0 && val === undefined; i--)
+      val = scopes[i].props.get(id(ref.defID));
     if (val === undefined) continue;
-    if (ref.componentPropNodeField === 'TEXT_DATA' && val.textValue) { eff.textData = val.textValue; eff.textOverriddenByProp = true; }
-    if (ref.componentPropNodeField === 'VISIBLE' && val.boolValue !== undefined) eff.visible = val.boolValue;
-    if (ref.componentPropNodeField === 'OVERRIDDEN_SYMBOL_ID' && val.guidValue) eff.overriddenSymbolID = val.guidValue;
+    if (ref.componentPropNodeField === 'TEXT_DATA' && val.textValue) {
+      eff.textData = val.textValue;
+      eff.textOverriddenByProp = true;
+    }
+    if (ref.componentPropNodeField === 'VISIBLE' && val.boolValue !== undefined)
+      eff.visible = val.boolValue;
+    if (ref.componentPropNodeField === 'OVERRIDDEN_SYMBOL_ID' && val.guidValue)
+      eff.overriddenSymbolID = val.guidValue;
   }
   return eff;
 }
@@ -61,9 +71,14 @@ export function expand(src, scopes = [], isRoot = true, depth = 0) {
   const v = { src, eff, children: [] };
   if (depth > 40) return v;
   if (src.type === 'INSTANCE') {
-    const symId = eff.overriddenSymbolID ? id(eff.overriddenSymbolID) : id(eff.symbolData?.symbolID);
+    const symId = eff.overriddenSymbolID
+      ? id(eff.overriddenSymbolID)
+      : id(eff.symbolData?.symbolID);
     const sym = byId.get(symId);
-    if (!sym) { v.missingSymbol = symId; return v; }
+    if (!sym) {
+      v.missingSymbol = symId;
+      return v;
+    }
     v.symbol = sym;
     // A swapped symbol's own overrides/assignments don't apply; the instance's still do.
     const scope = scopeFor(src, eff);

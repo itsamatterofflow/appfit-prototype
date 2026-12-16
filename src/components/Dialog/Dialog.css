@@ -1,0 +1,121 @@
+/* The <dialog> fills the viewport; scrim + panel are drawn inside it so both can animate. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-on-surface);
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.dialog__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+/* Mobile: bottom sheet (Figma "sheet"). */
+.dialog__panel {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: var(--space-xs) var(--space-l) calc(var(--space-l) + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  box-shadow: var(--shadow-2);
+}
+
+.dialog__grabber {
+  align-self: center;
+  width: 36px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-dim);
+}
+
+/* Desktop: centered modal. */
+@media (min-width: 768px) {
+  .dialog__panel {
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: min(100% - 2 * var(--space-xxl), 480px);
+    padding: var(--space-xl);
+    border-radius: var(--radius-m);
+  }
+  .dialog__panel--medium {
+    width: min(100% - 2 * var(--space-xxl), 640px);
+  }
+  .dialog__grabber {
+    display: none;
+  }
+}
+
+.dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.dialog__title {
+  font-size: var(--text-title-large);
+  font-weight: var(--weight-medium);
+}
+
+.dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin-right: calc(-1 * var(--space-s));
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-on-surface-variant);
+}
+
+.dialog__close:hover {
+  background: var(--color-surface-container);
+}
+
+.dialog__desc {
+  color: var(--color-on-surface-variant);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+}
+
+@media (min-width: 768px) {
+  .dialog__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+/* Destructive confirm button */
+.button--danger {
+  background: var(--color-error);
+  color: var(--color-on-error);
+}
+.button--danger:hover:not(:disabled) {
+  background: var(--red-110);
+}

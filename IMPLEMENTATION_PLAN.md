@@ -13,16 +13,17 @@ I'll keep it updated as answers come in and as the build moves along.
 
 ## 0. Status (2026-12-16)
 
-| Item | State |
-| --- | --- |
-| Figma access | **Resolved.** Upgraded to a Full seat on the Pro plan (200 MCP calls a day, 10 a minute). |
+| Item                | State                                                                                                                                                                                                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Figma access        | **Resolved.** Upgraded to a Full seat on the Pro plan (200 MCP calls a day, 10 a minute).                                                                                                                                                                                                  |
 | Design data sources | **Two sources.** (1) The local `AppFitV2.fig` is decoded offline by `scripts/fig/`. It gives the full inventory, every variable, text styles and copy, and uses no MCP calls. (2) Figma MCP gives screenshots (saved in `design-reference/`), per-screen design context and asset exports. |
-| Inventory | **Complete.** All 23 pages, 16,370 nodes. See section 1. |
-| Version control | Git repo on `main`. It will be pushed to a **private** GitHub repo once `gh auth login` is done. |
-| Decisions | Recorded in section 5. |
-| Code written | Starting with Step 2. |
+| Inventory           | **Complete.** All 23 pages, 16,370 nodes. See section 1.                                                                                                                                                                                                                                   |
+| Version control     | Git repo on `main`. It will be pushed to a **private** GitHub repo once `gh auth login` is done.                                                                                                                                                                                           |
+| Decisions           | Recorded in section 5.                                                                                                                                                                                                                                                                     |
+| Code written        | Starting with Step 2.                                                                                                                                                                                                                                                                      |
 
 ### How the Figma budget gets spent
+
 - The .fig decoder answers "what's in the file" questions for free: structure, tokens, copy, component variants.
 - MCP calls go to what only Figma can do: `get_screenshot` for visual references and QA, `get_design_context` for each screen as it's built, and SVG asset exports.
 - Estimate: about 120 calls over the project, kept under 200 a day.
@@ -33,31 +34,32 @@ I'll keep it updated as answers come in and as the build moves along.
 
 ### Pages
 
-| Page | What's on it |
-| --- | --- |
-| Cover | Logo + "App V2" |
-| ↳ Sign In | Desktop and mobile sign-in, 6-step forgot password, error banners, light **and dark** sections, component specs (text field states, buttons, nav, success/error messages) |
-| ↳ Sign Up | `1.0 - Create Account`, `2.0 Verify Email`. Older style (Poppins, 1200 wide). **Built as drawn.** |
-| ↳ Set Up | Two old `goals` frames, **`desktop - onboarding` "Tell Us About Your Product" (chosen)**, connect Amplitude (initial/open), `desktop - main` set-up guide |
-| ↳ Metric List | "This week" metric list in each timeline state: **start/empty, day 1, week 1, last week, last month**; expanded, loading section, page loading; mobile versions; dark mode copies; date picker |
-| ↳ Metric Details | Week 12, 13 and 14 detail pages (bar chart + table), "start" empty states with and without a connector, chart building blocks, dropdowns, mini buttons, table |
-| ↳ Editing & Creating Metrics | New metric (connector or computed; start, incomplete, complete), standard and team metric settings, mobile sheets, overlay |
-| ↳ Connectors | New data source (mobile), project settings, team members, profile (desktop and mobile), settings |
-| ↳ Summary | Summary in start, day 1 and week 1 states (desktop and mobile): team focus, focused metrics chart, recommended metrics, activity feed |
-| ↳ Misc. | 404 (desktop and mobile), pull-to-refresh |
-| playground | Scratch explorations. **Not built.** |
-| Components / Icons / Styles / App Icon | Source for components, icons, tokens and the favicon |
+| Page                                   | What's on it                                                                                                                                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cover                                  | Logo + "App V2"                                                                                                                                                                                |
+| ↳ Sign In                              | Desktop and mobile sign-in, 6-step forgot password, error banners, light **and dark** sections, component specs (text field states, buttons, nav, success/error messages)                      |
+| ↳ Sign Up                              | `1.0 - Create Account`, `2.0 Verify Email`. Older style (Poppins, 1200 wide). **Built as drawn.**                                                                                              |
+| ↳ Set Up                               | Two old `goals` frames, **`desktop - onboarding` "Tell Us About Your Product" (chosen)**, connect Amplitude (initial/open), `desktop - main` set-up guide                                      |
+| ↳ Metric List                          | "This week" metric list in each timeline state: **start/empty, day 1, week 1, last week, last month**; expanded, loading section, page loading; mobile versions; dark mode copies; date picker |
+| ↳ Metric Details                       | Week 12, 13 and 14 detail pages (bar chart + table), "start" empty states with and without a connector, chart building blocks, dropdowns, mini buttons, table                                  |
+| ↳ Editing & Creating Metrics           | New metric (connector or computed; start, incomplete, complete), standard and team metric settings, mobile sheets, overlay                                                                     |
+| ↳ Connectors                           | New data source (mobile), project settings, team members, profile (desktop and mobile), settings                                                                                               |
+| ↳ Summary                              | Summary in start, day 1 and week 1 states (desktop and mobile): team focus, focused metrics chart, recommended metrics, activity feed                                                          |
+| ↳ Misc.                                | 404 (desktop and mobile), pull-to-refresh                                                                                                                                                      |
+| playground                             | Scratch explorations. **Not built.**                                                                                                                                                           |
+| Components / Icons / Styles / App Icon | Source for components, icons, tokens and the favicon                                                                                                                                           |
 
 ### Timeline states mapped to frames
 
-| Demo state | Figma frames used |
-| --- | --- |
-| **First time** | `this week - empty`, `summary - * - start`, `metric details - start - without/with connector`, `desktop - main` set-up guide, `state=new user` |
-| **1 day** | `day 1 - desktop/mobile`, `summary - * - day 1` |
-| **1 week** | `week 1 - desktop/mobile`, `summary - * - week 1` |
-| **1 year** | `last week - desktop`, `last month`, `metric details - week 12/13/14`. The file has no screen designed at the 1-year mark, so this state reuses those layouts with 365 days of data and a date range picker that reaches back a full year. |
+| Demo state     | Figma frames used                                                                                                                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **First time** | `this week - empty`, `summary - * - start`, `metric details - start - without/with connector`, `desktop - main` set-up guide, `state=new user`                                                                                             |
+| **1 day**      | `day 1 - desktop/mobile`, `summary - * - day 1`                                                                                                                                                                                            |
+| **1 week**     | `week 1 - desktop/mobile`, `summary - * - week 1`                                                                                                                                                                                          |
+| **1 year**     | `last week - desktop`, `last month`, `metric details - week 12/13/14`. The file has no screen designed at the 1-year mark, so this state reuses those layouts with 365 days of data and a date range picker that reaches back a full year. |
 
 ### Tokens (from the file's variables)
+
 - **Theme colors:** the `theme appearance` collection, with light and dark modes. It's Material-3 style:
   - `primary` (indigo-100 #4152D8 / sky-blue-100 #63B6FF)
   - `secondary` (green-110 #11CB77 / green-100)
@@ -81,7 +83,8 @@ I'll keep it updated as answers come in and as the build moves along.
 
 Steps 1–6 follow the work order in the prompt. Each step lists what I do and the best practices that apply to it.
 
-### Step 1: Figma inventory and questions *(done)*
+### Step 1: Figma inventory and questions _(done)_
+
 1. Read every page's frame list. Grab screenshots of key frames for side-by-side comparison later.
 2. Pull the tokens:
    - `get_variable_defs` on a component frame and a screen frame
@@ -94,6 +97,7 @@ Steps 1–6 follow the work order in the prompt. Each step lists what I do and t
 > **Best practice here:** pull from the source before writing code. This is the "no hard-coded values" rule applied at the start.
 
 ### Step 2: Scaffold, tokens, shared components, skeletons
+
 1. `git init`. Add a `.gitignore` covering `node_modules`, `dist` and `.netlify`. First commit: the plan and the prompt.
 2. Set up Vite + React + React Router + `motion`. Add ESLint (flat config with the react-hooks and jsx-a11y plugins) and Prettier. Add `npm run lint` and `npm run format` scripts.
 3. `src/styles/tokens.css` holds every Figma variable as a CSS custom property, using the Figma name converted to kebab-case. For example, `color/primary/500` becomes `--color-primary-500`.
@@ -118,12 +122,14 @@ Steps 1–6 follow the work order in the prompt. Each step lists what I do and t
 6. Build the screens flow by flow: Auth → Set Up → Dashboard → Metric List → Details → Edit/Create → Connectors → Summary → Misc. Make one commit per flow.
 
 > **Best practices:**
+>
 > - Small single-purpose components.
 > - Exact token names, and no raw hex or px values in component CSS. A lint check will grep for `#` and `px` outside `tokens.css`.
 > - A comment header on every component with its Figma frame name, node ID and props.
 > - Every interactive element gets default, hover, focus, active, disabled and loading states.
 
 ### Step 3: Auth, storage, seed data, timeline, loading
+
 1. `src/utils/storage.js` is the **only** module that touches `localStorage`. It exposes an async API (`getUser`, `signIn`, `signUp`, `signOut`, `getAppState`, `setTimeline`, `resetDemo`). Every call goes through `fakeDelay(600–1200ms)`.
    - Because the API is already async, screens won't need to change when a real backend replaces it.
 2. `AuthContext` and `TimelineContext`, plus a `<ProtectedRoute>` wrapper that redirects to sign-in and keeps the requested URL so you return there after signing in.
@@ -145,6 +151,7 @@ Steps 1–6 follow the work order in the prompt. Each step lists what I do and t
 > **Best practices:** separation of concerns (the UI never touches storage directly), and Nielsen's "visibility of system status" (fake delays make loading visible).
 
 ### Step 4: Animation and motion
+
 - Page transitions use `AnimatePresence` keyed on the route:
   - forward navigation slides left; back navigation (detected from history `POP`) slides right
   - switching tabs cross-fades
@@ -160,6 +167,7 @@ Steps 1–6 follow the work order in the prompt. Each step lists what I do and t
 > **Best practices:** animate only `transform` and `opacity`. Motion never blocks input: route content renders right away and transitions don't gate clicks.
 
 ### Step 5: Visual QA and accessibility pass
+
 1. Use Playwright to take screenshots at **375, 768 and 1280** wide, plus mobile landscape (844×390). I'll compare each against its Figma screenshot and list every mismatch.
 2. Run axe-core on every route (via `@axe-core/playwright`), then check by hand:
    - keyboard-only walkthrough of every flow
@@ -173,6 +181,7 @@ Steps 1–6 follow the work order in the prompt. Each step lists what I do and t
 4. Make `npm run lint` and `npm run build` both run clean, with no console warnings.
 
 ### Step 6: Netlify
+
 1. `netlify.toml` with:
    - build command `npm run build`
    - publish folder `dist`
@@ -187,20 +196,20 @@ Steps 1–6 follow the work order in the prompt. Each step lists what I do and t
 
 ## 3. Choices I made (and why)
 
-| Choice | Why |
-| --- | --- |
-| **JavaScript, not TypeScript** | The prompt names `.js` files (`storage.js`, `seed/*.js`). JSDoc on props gives editor hints without a build step. |
-| **Hand-built SVG charts** instead of a chart library | The prompt rules out UI libraries so the look matches Figma exactly. SVG paths also let `motion` draw lines in with `pathLength`. |
-| **Seeded random generator for the 1-year data** | Charts look the same after every refresh and in screenshots, which makes QA and demos reliable. |
-| **Dates relative to today** | "1 week in" always shows the last 7 days, so the demo never looks stale. |
-| **Async storage API with fake delays** | The screens are written as if a backend exists, so swapping one in later only touches `storage.js`. |
-| **Timeline state stored with the user in localStorage** | Survives refresh, as required. Reset demo clears both. |
+| Choice                                                                       | Why                                                                                                                                      |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **JavaScript, not TypeScript**                                               | The prompt names `.js` files (`storage.js`, `seed/*.js`). JSDoc on props gives editor hints without a build step.                        |
+| **Hand-built SVG charts** instead of a chart library                         | The prompt rules out UI libraries so the look matches Figma exactly. SVG paths also let `motion` draw lines in with `pathLength`.        |
+| **Seeded random generator for the 1-year data**                              | Charts look the same after every refresh and in screenshots, which makes QA and demos reliable.                                          |
+| **Dates relative to today**                                                  | "1 week in" always shows the last 7 days, so the demo never looks stale.                                                                 |
+| **Async storage API with fake delays**                                       | The screens are written as if a backend exists, so swapping one in later only touches `storage.js`.                                      |
+| **Timeline state stored with the user in localStorage**                      | Survives refresh, as required. Reset demo clears both.                                                                                   |
 | **Routes lazy-loaded per flow** (Auth, Setup, Dashboard…) and not per screen | Fewer, larger chunks avoid flashing a skeleton between closely linked screens. The skeleton still shows on the first entry to each flow. |
-| **The demo panel lives outside `<main>` and is labelled "Demo"** | It must be clearly separate from the real app, and it shouldn't be read out as part of the page content. |
-| **Back-navigation slide direction taken from the history action** | The browser's own back button animates correctly too, not just the in-app back links. |
-| **Playwright + axe for QA** | Repeatable checks at the three required widths, instead of one-off manual resizing. These are dev dependencies only and aren't shipped. |
-| **Dark mode tokens structured but not built until confirmed** | The file has a full dark-mode section, but the prompt doesn't mention it (see Q2). |
-| **Commits per step and per flow** | Small, clear history, as the prompt asks. |
+| **The demo panel lives outside `<main>` and is labelled "Demo"**             | It must be clearly separate from the real app, and it shouldn't be read out as part of the page content.                                 |
+| **Back-navigation slide direction taken from the history action**            | The browser's own back button animates correctly too, not just the in-app back links.                                                    |
+| **Playwright + axe for QA**                                                  | Repeatable checks at the three required widths, instead of one-off manual resizing. These are dev dependencies only and aren't shipped.  |
+| **Dark mode tokens structured but not built until confirmed**                | The file has a full dark-mode section, but the prompt doesn't mention it (see Q2).                                                       |
+| **Commits per step and per flow**                                            | Small, clear history, as the prompt asks.                                                                                                |
 
 ---
 
@@ -218,6 +227,7 @@ src/
   utils/         storage.js, validation.js, delay.js, random.js
   App.jsx, main.jsx, routes.jsx
 ```
+
 (`context/` is an addition to the prompt's folder list. It keeps the providers separate from the hooks that read them.)
 
 ---
@@ -225,18 +235,20 @@ src/
 ## 5. Decisions and open questions
 
 ### Decided (2026-12-16)
-| Topic | Decision |
-| --- | --- |
-| Figma access | Upgraded seat, plus the local `.fig` decoded offline |
-| Dark mode | **Yes.** Uses the file's light/dark variable modes. Follows the system setting by default; the switch remembers the choice. |
-| Responsive | Desktop frames are the main reference. Mobile frames are used where they exist; elsewhere the desktop layout is adapted down. CSS is still written mobile first. |
-| Sign Up | Built **as drawn** (older Poppins style). Can be updated later. |
-| Onboarding | **`desktop - onboarding` "Tell Us About Your Product"** (417:125181). It's the newest frame and the only one in the V2 style (DM Sans, 1512 template). The two `goals` frames are older drafts. |
-| Copy | Placeholder copy gets replaced with realistic analytics for a fictional product (see the seed data). |
-| Verification codes | Any 6 digits work; `000000` shows the designed error state. |
-| Connectors | Any non-empty API key connects after a fake delay. |
+
+| Topic              | Decision                                                                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Figma access       | Upgraded seat, plus the local `.fig` decoded offline                                                                                                                                            |
+| Dark mode          | **Yes.** Uses the file's light/dark variable modes. Follows the system setting by default; the switch remembers the choice.                                                                     |
+| Responsive         | Desktop frames are the main reference. Mobile frames are used where they exist; elsewhere the desktop layout is adapted down. CSS is still written mobile first.                                |
+| Sign Up            | Built **as drawn** (older Poppins style). Can be updated later.                                                                                                                                 |
+| Onboarding         | **`desktop - onboarding` "Tell Us About Your Product"** (417:125181). It's the newest frame and the only one in the V2 style (DM Sans, 1512 template). The two `goals` frames are older drafts. |
+| Copy               | Placeholder copy gets replaced with realistic analytics for a fictional product (see the seed data).                                                                                            |
+| Verification codes | Any 6 digits work; `000000` shows the designed error state.                                                                                                                                     |
+| Connectors         | Any non-empty API key connects after a fake delay.                                                                                                                                              |
 
 ### Still open
+
 1. **Font Awesome 6 Pro icons.** Do you (or your team) have a Font Awesome Pro license?
    - If yes: I'll export the exact icons from Figma as SVG.
    - If no: I'll use the closest free icons (Font Awesome Free, or Lucide), and the look will differ slightly.

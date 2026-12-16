@@ -1,0 +1,9 @@
+/* 24px box with a centered glyph, as in the Figma "icon" component. */
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--icon-size) + 8px);
+  height: calc(var(--icon-size) + 8px);
+}

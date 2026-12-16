@@ -1,0 +1,151 @@
+/*
+ * Demo panel: intentionally NOT AppFit styling, so it reads as tooling, not product.
+ * Dashed magenta outline (the Figma file's own "variant-border"/annotation color family),
+ * monospace labels. Bottom-left so it doesn't collide with toasts or the mobile "+" button.
+ */
+.demo-panel {
+  position: fixed;
+  z-index: 70;
+  left: var(--space-s);
+  bottom: calc(var(--space-s) + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-s));
+  padding: var(--space-xxs);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1.5px dashed #9747ff; /* Figma "Internal/variant-border" */
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-2);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--color-on-surface);
+}
+
+/* On mobile, sit above the bottom tab bar. */
+@media (max-width: 767px) {
+  .demo-panel {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
+.demo-panel__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-s) 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+}
+
+.demo-panel__tag {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #9747ff;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.demo-panel__name {
+  flex: 1;
+  text-align: left;
+}
+
+.demo-panel__chev {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.demo-panel__chev.is-collapsed {
+  transform: rotate(180deg);
+}
+
+.demo-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-xxs) var(--space-xs) var(--space-xs);
+}
+
+.demo-panel__states {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: var(--space-xxs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo-panel__state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-s);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-s);
+  background: var(--color-surface);
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.demo-panel__state:hover:not(:disabled) {
+  border-color: #9747ff;
+}
+
+.demo-panel__state[aria-pressed='true'] {
+  background: #9747ff;
+  border-color: #9747ff;
+  color: #fff;
+}
+
+.demo-panel__states:disabled .demo-panel__state {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.demo-panel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: demo-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes demo-pulse {
+  from {
+    opacity: 0.3;
+  }
+}
+
+.demo-panel__status {
+  color: var(--color-on-surface-variant);
+}
+
+.demo-panel__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  font: inherit;
+  color: var(--color-error);
+}
+
+.demo-panel__reset:hover {
+  background: var(--color-error-container);
+}
+
+.demo-panel :focus-visible {
+  outline-color: #9747ff;
+}

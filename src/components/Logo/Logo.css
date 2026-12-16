@@ -1,0 +1,7 @@
+/* Mark and wordmark sit side by side; 134 x 32 overall, as in Figma. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8.9px; /* 35.32% inset of a 134px logo minus the 38.8px mark */
+  height: 32px;
+}

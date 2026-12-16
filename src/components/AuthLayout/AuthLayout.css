@@ -1,0 +1,165 @@
+/* AuthLayout: Figma "page template - lg" / "- sm" + sign-in card (103:29746). */
+.auth-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .auth-layout {
+    background: var(--color-surface-variant);
+  }
+}
+
+.auth-layout__nav {
+  background: var(--color-inverse-surface);
+  color: var(--color-on-inverse-surface);
+  padding-top: env(safe-area-inset-top);
+}
+
+.auth-layout__nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-l);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-l);
+}
+
+.auth-layout__spacer {
+  width: var(--tap-target);
+  height: 32px;
+}
+
+/* 44px hit area inside a 72px bar (Figma: 24px icon, 20px padding). */
+.auth-layout__back {
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin-block: -6px;
+}
+
+.auth-layout__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--color-on-inverse-surface);
+}
+
+.auth-layout__back:hover {
+  background: var(--color-inverse-surface-container);
+}
+
+.auth-layout__back:focus-visible {
+  outline-color: var(--color-secondary);
+}
+
+.auth-layout__main {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-xxl) var(--space-l);
+}
+
+@media (min-width: 768px) {
+  .auth-layout__main {
+    align-items: center;
+    padding: var(--space-xxl);
+  }
+}
+
+/* Card: 600 max, white, 32 padding, 32 gap; min-height 500 on desktop like Figma. */
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  width: 100%;
+  max-width: var(--form-max);
+}
+
+@media (min-width: 768px) {
+  .auth-card {
+    min-height: 500px;
+    padding: var(--space-xxl);
+    background: var(--color-surface);
+  }
+}
+
+.auth-card--wide {
+  max-width: 720px;
+}
+
+/* Shared bits used by every auth screen */
+.auth-title {
+  font-size: var(--text-headline-medium);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .auth-title {
+    font-size: var(--text-headline-large); /* M3/headline/large 32 Light */
+  }
+}
+
+.auth-lede {
+  font-size: var(--text-body-large);
+  line-height: var(--leading-normal);
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+}
+
+.auth-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* Figma "Forgot Password?" link: 16 semibold primary; hover underlines. */
+.auth-link {
+  align-self: flex-start;
+  min-height: var(--tap-target);
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-note {
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+.auth-note a {
+  font-weight: var(--weight-semibold);
+}
+
+/* Password field + "Forgot Password?" link: 8px apart (Figma 103:29715). */
+.auth-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}

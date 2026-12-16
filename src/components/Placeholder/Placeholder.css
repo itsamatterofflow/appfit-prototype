@@ -1,0 +1,13 @@
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: var(--space-m);
+  background: var(--color-surface-container-dim);
+  border: 1px dashed var(--color-on-disabled);
+  border-radius: var(--radius-s);
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-body-small);
+  text-align: center;
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="AppFit: track the product metrics your team cares about, week over week." />
+    <meta name="theme-color" content="#1b246c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- DM Sans (V2 UI) and Poppins (older Sign Up frames), both from the Figma text styles. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&family=Poppins:wght@300;400;500;600;800&display=swap"
+    />
+    <!-- Apply the saved/system theme before first paint so dark mode never flashes light. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('appfit:theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <title>AppFit</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>AppFit needs JavaScript to run this prototype.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
