@@ -37,6 +37,11 @@ Before writing any code, look at the whole file, not just this node. List every 
 5. A "Demo timeline" control that lets me jump between First time, 1 day, 1 week and 1 year at any point. Make it a small floating panel that I can collapse, kept clearly apart from the real app UI. Switching states loads the matching seed data and keeps me on the current screen if that screen exists in that state.
 6. Every user flow in the Figma file should be clickable from start to finish. If a screen is designed but its link to another screen is unclear, ask me.
 
+## THEME AND COPY
+- Include dark mode, using the file's light and dark variable modes. Add a light/dark switch that respects the system setting by default and remembers the choice in localStorage.
+- Replace placeholder copy ("{Team Name}", "Metric Name", repeated "500" values and so on) with realistic content. It should read as if a real product manager is using AppFit with a real product's analytics.
+- Where the file has two versions of the same screen, use the newer V2 style (DM Sans, the 1512 page template). The exception is Sign Up, which is built exactly as drawn for now.
+
 ## DATA (NO DATABASE)
 - Store the signed-in user and app state in localStorage so it survives a page refresh.
 - Make a seed data file for each timeline state (seed/firstTime.js, seed/oneDay.js, seed/oneWeek.js, seed/oneYear.js).
@@ -85,8 +90,9 @@ Rules for motion:
 - Move focus to the page heading after each route change
 
 ## RESPONSIVE
-- Build mobile first, using my mobile frames as the source of truth.
-- If the file has tablet or desktop frames, use them at those breakpoints. If not, scale the mobile layout up sensibly (centered content, max width, more columns where it makes sense) and tell me what you decided.
+- The prototype must be fully responsive. Most frames in the file are desktop (1512 wide), so the desktop frames are the main source of truth.
+- Where a mobile frame exists (390 wide), use it at mobile sizes. Where one doesn't, adapt the desktop layout down sensibly (single column, the side nav becomes a mobile nav, sheets instead of side panels) and tell me what you decided.
+- Write the CSS mobile first (base styles for small screens, min-width media queries going up), even though the designs are desktop first.
 - Use fluid type and spacing with clamp() where it fits.
 - Test at 375px, 768px and 1280px, and in portrait and landscape on mobile.
 

@@ -16,3 +16,6 @@ dist/
 # Local env files (none are used, but never commit them)
 .env
 .env.*
+
+# Decoded .fig cache (regenerate with scripts/fig)
+.fig-cache/

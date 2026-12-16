@@ -15,102 +15,65 @@ I'll keep it updated as answers come in and as the build moves along.
 
 | Item | State |
 | --- | --- |
-| Figma MCP connected | Yes |
-| File inventory | **Partial.** Cover, Sign In, Sign Up and Set Up are mapped. Metric List, Metric Details, Editing & Creating Metrics, Connectors, Summary, Misc., Components, Icons and Styles are not read yet. |
-| Blocker | **Figma MCP rate limit hit after 7 calls.** The account has a *View* seat on a *Starter* plan, and that plan allows only a few MCP calls. See [Blocker](#blocker-figma-mcp-rate-limit). |
-| Version control | Git repo set up on `main`. It will be pushed to a **private** GitHub repo once `gh` is signed in. |
-| Code written | None. Per the prompt's work order, no code is written until you've answered the Step 1 questions. |
+| Figma access | **Resolved.** Upgraded to a Full seat on the Pro plan (200 MCP calls a day, 10 a minute). |
+| Design data sources | **Two sources.** (1) The local `AppFitV2.fig` is decoded offline by `scripts/fig/`. It gives the full inventory, every variable, text styles and copy, and uses no MCP calls. (2) Figma MCP gives screenshots (saved in `design-reference/`), per-screen design context and asset exports. |
+| Inventory | **Complete.** All 23 pages, 16,370 nodes. See section 1. |
+| Version control | Git repo on `main`. It will be pushed to a **private** GitHub repo once `gh auth login` is done. |
+| Decisions | Recorded in section 5. |
+| Code written | Starting with Step 2. |
 
-### Blocker: Figma MCP rate limit
-
-To build this prototype accurately I need roughly 60–120 more Figma calls:
-
-- metadata for 9 more pages
-- `get_design_context` for every screen and component
-- `get_variable_defs` for the tokens
-- screenshots to compare against
-- asset exports
-
-Any one of these gets past the limit:
-
-1. **Upgrade the seat.** A *Dev* or *Full* seat on a Professional (or higher) plan gives per-minute limits instead of a tiny fixed allowance. This is the most reliable option.
-2. **Move or duplicate the file** into a team where you already have a paid Dev or Full seat. Then send me the new file URL.
-3. **Wait for the allowance to reset.** It's too small to finish the inventory, so this alone won't be enough.
-4. **Manual fallback (slowest, least exact).** Export the following into a `figma-export/` folder in this project:
-   - every frame as PNG at 2x
-   - icons and the logo as SVG
-   - the Styles page as PNG
-   - variables as JSON, using a variables-export plugin
-
-   I'd build from those exports, but spacing and type values would be measured by eye instead of read from the file.
-5. **Read the local `AppFitV2.fig` (new option).** A copy of the file is now in this folder. A `.fig` file is a zip archive; inside it, the binary document holds every node, variable and style. I can decode it with a small Node script that runs offline and doesn't use any MCP calls. That gives exact layout, token and text values. It can't give rendered screenshots or clean SVG exports, so it works best combined with option 3 or 4 for images.
+### How the Figma budget gets spent
+- The .fig decoder answers "what's in the file" questions for free: structure, tokens, copy, component variants.
+- MCP calls go to what only Figma can do: `get_screenshot` for visual references and QA, `get_design_context` for each screen as it's built, and SVG asset exports.
+- Estimate: about 120 calls over the project, kept under 200 a day.
 
 ---
 
-## 1. What I've found so far (Step 1 inventory, partial)
+## 1. Inventory
 
-### Pages in the file
+### Pages
 
-| Page | Node | Read? | Notes |
-| --- | --- | --- | --- |
-| Cover | 107:23285 | ✅ | Logo instance `appfit-logo` (232×56) + "UI/UX" + "App V2" |
-| Onboarding (divider) | 63:13945 | ✅ | Empty section header page |
-| ↳ Sign In | 59:13941 | ✅ | See below |
-| ↳ Sign Up | 59:13942 | ✅ | See below |
-| ↳ Set Up | 63:13944 | ✅ | See below |
-| Dashboard (divider) | 107:18930 | ✅ | Empty section header page |
-| ↳ Metric List | 107:18931 | ❌ | Rate-limited |
-| ↳ Metric Details | 63:13941 | ❌ | |
-| ↳ Editing & Creating Metrics | 846:61474 | ❌ | |
-| ↳ Connectors | 63:13942 | ❌ | |
-| ↳ Summary | 417:126530 | ❌ | |
-| ↳ Misc. | 593:28586 | ❌ | Probably holds loading, 404 and empty states |
-| playground | 787:142164 | ❌ | I'll treat this as scratch and won't build from it unless you tell me to |
-| ❖ Components | 0:1 | ❌ | Source of truth for component variants |
-| Icons | 112:15248 | ❌ | SVG export source |
-| Styles | 112:14817 | ❌ | Color and text styles |
-| Presentation | 21:8924 | ❌ | May hold the intended flow order |
-| App Icon | 112:14816 | ❌ | Favicon source |
+| Page | What's on it |
+| --- | --- |
+| Cover | Logo + "App V2" |
+| ↳ Sign In | Desktop and mobile sign-in, 6-step forgot password, error banners, light **and dark** sections, component specs (text field states, buttons, nav, success/error messages) |
+| ↳ Sign Up | `1.0 - Create Account`, `2.0 Verify Email`. Older style (Poppins, 1200 wide). **Built as drawn.** |
+| ↳ Set Up | Two old `goals` frames, **`desktop - onboarding` "Tell Us About Your Product" (chosen)**, connect Amplitude (initial/open), `desktop - main` set-up guide |
+| ↳ Metric List | "This week" metric list in each timeline state: **start/empty, day 1, week 1, last week, last month**; expanded, loading section, page loading; mobile versions; dark mode copies; date picker |
+| ↳ Metric Details | Week 12, 13 and 14 detail pages (bar chart + table), "start" empty states with and without a connector, chart building blocks, dropdowns, mini buttons, table |
+| ↳ Editing & Creating Metrics | New metric (connector or computed; start, incomplete, complete), standard and team metric settings, mobile sheets, overlay |
+| ↳ Connectors | New data source (mobile), project settings, team members, profile (desktop and mobile), settings |
+| ↳ Summary | Summary in start, day 1 and week 1 states (desktop and mobile): team focus, focused metrics chart, recommended metrics, activity feed |
+| ↳ Misc. | 404 (desktop and mobile), pull-to-refresh |
+| playground | Scratch explorations. **Not built.** |
+| Components / Icons / Styles / App Icon | Source for components, icons, tokens and the favicon |
 
-### Screens grouped by flow (from the pages read so far)
+### Timeline states mapped to frames
 
-**Sign In** (light mode section 107:16983, plus a matching dark mode section 413:28779)
-- `desktop/sign in/01` (106:14423) and `/02` (107:15680), 1512×932
-- `mobile - sign in - static` (106:14653), 390×844
-- Forgot password, desktop `/01` to `/06`:
-  - 107:15778, 107:15876, 107:15985, 107:16094, 413:18149, 413:28598
-- Forgot password, mobile:
-  - "Forgot your password?" email step (107:16620)
-  - "Check your email" 6-digit code step (107:41352)
-- Error variants:
-  - "Something went wrong" banner (337:15703)
-  - code error with "Error message underneath." (107:44764)
-- Component specs on the page:
-  - text field states: static, hover, focused, inputted, error, disabled
-  - primary button states: static, hover, selected, disabled
-  - link hover/tap
-  - navigation (desktop 72px, mobile 126px)
-  - error message and success message ("Verification code sent!")
-  - page templates: lg 1512 with a 1200 container; sm 390
+| Demo state | Figma frames used |
+| --- | --- |
+| **First time** | `this week - empty`, `summary - * - start`, `metric details - start - without/with connector`, `desktop - main` set-up guide, `state=new user` |
+| **1 day** | `day 1 - desktop/mobile`, `summary - * - day 1` |
+| **1 week** | `week 1 - desktop/mobile`, `summary - * - week 1` |
+| **1 year** | `last week - desktop`, `last month`, `metric details - week 12/13/14`. The file has no screen designed at the 1-year mark, so this state reuses those layouts with 365 days of data and a date range picker that reaches back a full year. |
 
-**Sign Up**
-- `1.0 - Create Account` (107:14874), 1200×937. Two columns:
-  - left: illustration "Stay on Top of Your Metrics"
-  - right: 4 fields + checkbox list item + button + "Already have an account?"
-- `2.0 Verify Email` (107:14897): code entry, resend and start-over links
-
-**Set Up / Onboarding**
-- `goals` × 2 (107:15005, 107:15042). These are chip questions: company type, platforms, quarterly focus, metrics tracked.
-- `desktop - onboarding` (417:125181), "Tell Us About Your Product". This one has a product name field plus chip questions: company age, industry, platforms, primary focus, and a focus metric.
-- `4.0 connect amplitude - initial` (107:15118). Choose Amplitude or Segment.
-- `4.0 connect amplitude - open` (107:15080). API key field and 4 "How to Connect" steps.
-- `desktop - main` (302:30092). A left-side "set up guide" list (4 items) next to a content panel. This looks like the first-time dashboard.
-- `desktop/sign in/01` copy (803:55174)
-
-**Dashboard flows** (Metric List, Metric Details, Editing/Creating, Connectors, Summary): not read yet. I expect the timeline states (first time, 1 day, 1 week, 1 year) to be in these pages.
-
-### Tokens pulled
-None yet. `get_variable_defs` and the Styles page are next on the list once the rate limit is resolved. I won't guess them.
+### Tokens (from the file's variables)
+- **Theme colors:** the `theme appearance` collection, with light and dark modes. It's Material-3 style:
+  - `primary` (indigo-100 #4152D8 / sky-blue-100 #63B6FF)
+  - `secondary` (green-110 #11CB77 / green-100)
+  - `surface`, `surface container`, `surface variant`, `inverse surface` (dark-blue-100 #1B246C, used for the side nav)
+  - `outline`
+  - `error` (red-100 #DA0000)
+  - `text/on surface`, `text/on surface variant`
+- **Reference palettes:** indigo, green, sky blue, dark blue, tinted gray, black, red.
+- **Spacing units:** xxs 4, xs 8, s 12, m 16, l 20, xl 24, xxl 32.
+- **State layers:** `04 state layers` (static, hover/tap, focus/selected, disabled) for primary and secondary buttons.
+- **Type:**
+  - **DM Sans** throughout V2, following the M3 scale (display 57/45/30, headline 32/28/24, title 20/16/14, body 16/14/12, label 14/12/11). Weights: Light for headings, Regular for body, SemiBold for labels.
+  - **Poppins** in the older Sign Up frames.
+  - Both are on Google Fonts.
+- **Effects:** `light/1` (0 0 10px rgba(66,66,79,.15)), `dark/1`, and M3 elevations 1 and 2.
+- **Icons:** **Font Awesome 6 Pro** (Regular/Solid/Light/Duotone). This is a paid font; see Q1.
 
 ---
 
@@ -118,7 +81,7 @@ None yet. `get_variable_defs` and the Styles page are next on the list once the 
 
 Steps 1–6 follow the work order in the prompt. Each step lists what I do and the best practices that apply to it.
 
-### Step 1: Figma inventory and questions *(in progress, blocked)*
+### Step 1: Figma inventory and questions *(done)*
 1. Read every page's frame list. Grab screenshots of key frames for side-by-side comparison later.
 2. Pull the tokens:
    - `get_variable_defs` on a component frame and a screen frame
@@ -259,12 +222,22 @@ src/
 
 ---
 
-## 5. Open questions (so far; the full list comes after the inventory is finished)
+## 5. Decisions and open questions
 
-1. **Figma access:** which of the rate-limit options above do you want to use?
-2. **Dark mode:** the Sign In page has a complete dark-mode section. Should the prototype include a light/dark switch, or light only?
-3. **Mobile vs desktop source of truth:** the prompt says to use the mobile frames as the source of truth. However, apart from sign-in and forgot-password, every frame I've seen is desktop (1512 or 1200 wide). Should desktop be the reference for those screens, with a mobile layout I adapt from it?
-4. **Sign Up looks like an older design:** it uses the 1200-wide "Tablet header" layout, while Sign In uses the newer 1512 navigation template. Should I restyle Sign Up to match the Sign In template, or build it exactly as drawn?
-5. **Onboarding duplicates:** there are two `goals` frames (the second has an extra 5th chip) and a separate `desktop - onboarding` frame, "Tell Us About Your Product", with different questions. Which one is the current V2 onboarding? Or are they consecutive steps?
-6. **Verification codes:** any 6 digits should work, and `000000` triggers the designed error state. Is that OK?
-7. **Connectors:** Amplitude and Segment are shown. Should "connecting" just accept any non-empty API key after a fake delay?
+### Decided (2026-12-16)
+| Topic | Decision |
+| --- | --- |
+| Figma access | Upgraded seat, plus the local `.fig` decoded offline |
+| Dark mode | **Yes.** Uses the file's light/dark variable modes. Follows the system setting by default; the switch remembers the choice. |
+| Responsive | Desktop frames are the main reference. Mobile frames are used where they exist; elsewhere the desktop layout is adapted down. CSS is still written mobile first. |
+| Sign Up | Built **as drawn** (older Poppins style). Can be updated later. |
+| Onboarding | **`desktop - onboarding` "Tell Us About Your Product"** (417:125181). It's the newest frame and the only one in the V2 style (DM Sans, 1512 template). The two `goals` frames are older drafts. |
+| Copy | Placeholder copy gets replaced with realistic analytics for a fictional product (see the seed data). |
+| Verification codes | Any 6 digits work; `000000` shows the designed error state. |
+| Connectors | Any non-empty API key connects after a fake delay. |
+
+### Still open
+1. **Font Awesome 6 Pro icons.** Do you (or your team) have a Font Awesome Pro license?
+   - If yes: I'll export the exact icons from Figma as SVG.
+   - If no: I'll use the closest free icons (Font Awesome Free, or Lucide), and the look will differ slightly.
+   - Until you answer, I'm using exported SVGs so nothing looks broken. I won't deploy publicly before you confirm.
