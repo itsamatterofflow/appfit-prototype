@@ -18,6 +18,7 @@ I'll keep it updated as answers come in and as the build moves along.
 | Figma MCP connected | Yes |
 | File inventory | **Partial.** Cover, Sign In, Sign Up and Set Up are mapped. Metric List, Metric Details, Editing & Creating Metrics, Connectors, Summary, Misc., Components, Icons and Styles are not read yet. |
 | Blocker | **Figma MCP rate limit hit after 7 calls.** The account has a *View* seat on a *Starter* plan, and that plan allows only a few MCP calls. See [Blocker](#blocker-figma-mcp-rate-limit). |
+| Version control | Git repo set up on `main`. It will be pushed to a **private** GitHub repo once `gh` is signed in. |
 | Code written | None. Per the prompt's work order, no code is written until you've answered the Step 1 questions. |
 
 ### Blocker: Figma MCP rate limit
@@ -42,6 +43,7 @@ Any one of these gets past the limit:
    - variables as JSON, using a variables-export plugin
 
    I'd build from those exports, but spacing and type values would be measured by eye instead of read from the file.
+5. **Read the local `AppFitV2.fig` (new option).** A copy of the file is now in this folder. A `.fig` file is a zip archive; inside it, the binary document holds every node, variable and style. I can decode it with a small Node script that runs offline and doesn't use any MCP calls. That gives exact layout, token and text values. It can't give rendered screenshots or clean SVG exports, so it works best combined with option 3 or 4 for images.
 
 ---
 
