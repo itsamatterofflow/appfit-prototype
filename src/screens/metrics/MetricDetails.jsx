@@ -105,7 +105,7 @@ export default function MetricDetails() {
   }, [metric, range]);
 
   if (loading || switching || !state) return <DetailsSkeleton />;
-  if (!metric) return <NotFound />;
+  if (!metric) return <NotFound title="Metric not found" />;
 
   const r = RANGES[range];
   const notice = statusNotice(metric);

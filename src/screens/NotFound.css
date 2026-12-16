@@ -1,0 +1,13 @@
+/* 404 (Figma 593:30491): compact error banner under the title. */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}

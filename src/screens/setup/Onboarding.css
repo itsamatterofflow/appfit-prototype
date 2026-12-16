@@ -1,0 +1,105 @@
+/* Onboarding (Figma 417:125181) and Connect Source (107:15118). */
+.ob {
+  gap: var(--space-xl);
+}
+
+.ob-question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ob-question__label {
+  margin-bottom: var(--space-s);
+  font-size: var(--text-body-medium);
+  font-weight: var(--weight-medium);
+}
+
+.ob-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Figma: pill chips, 40px tall. 44px hit area. */
+.chip.ob-chip {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-m);
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+  border-radius: var(--radius-full);
+}
+
+.chip.ob-chip.is-selected {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ob-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  font-size: var(--text-body-small);
+  color: var(--color-error);
+}
+
+/* ---- Connect Source ---- */
+.ob-step {
+  font-size: var(--text-body-medium);
+  color: var(--color-tertiary);
+  text-align: center;
+}
+
+.ob-sources {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .ob-sources {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ob-source {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: var(--space-l);
+  text-align: center;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+}
+
+.ob-source .source-badge {
+  width: 60px;
+  height: 60px;
+  margin-bottom: var(--space-s);
+  font-size: 1.5rem;
+}
+
+.ob-source__name {
+  font-size: var(--text-body-large);
+  font-weight: var(--weight-medium);
+}
+
+.ob-source__desc {
+  margin-bottom: var(--space-s);
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+}
+
+.ob-source__done {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-secondary-container);
+}

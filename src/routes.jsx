@@ -94,7 +94,7 @@ export default function AppRoutes() {
         <Route path="/settings/profile" element={page(<Profile />)} />
       </Route>
 
-      <Route path="*" element={page(<NotFound />)} />
+      <Route path="*" element={page(<NotFound standalone />)} />
     </Routes>
   );
 }

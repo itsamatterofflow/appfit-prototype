@@ -176,7 +176,7 @@ export default function MetricEditor() {
   const background = isNew ? <MetricList /> : <MetricDetails />;
   const backTo = isNew ? '/metrics' : `/metrics/${metricId}`;
 
-  if (ready && !isNew && !metric) return <NotFound />;
+  if (ready && !isNew && !metric) return <NotFound title="Metric not found" />;
 
   return (
     <>
