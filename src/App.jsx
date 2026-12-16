@@ -14,6 +14,7 @@ import { ToastProvider } from './components/Toast/ToastContext';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import Splash from './components/Splash/Splash';
 import DemoTimeline from './components/DemoTimeline/DemoTimeline';
+import Analytics from './components/Analytics/Analytics';
 import AppRoutes from './routes';
 
 const SPLASH_MS = 1000;
@@ -37,6 +38,7 @@ export default function App() {
                   <AppRoutes />
                 </ErrorBoundary>
                 <DemoTimeline />
+                <Analytics />
               </BrowserRouter>
             </TimelineProvider>
           </AuthProvider>

@@ -29,6 +29,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Page-view counting (GoatCounter); only this build sets it.
+          VITE_GOATCOUNTER_URL: https://itsamatterofflow.goatcounter.com/count
       # Pages has no SPA rewrites: serve the app for unknown paths so deep links work.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
