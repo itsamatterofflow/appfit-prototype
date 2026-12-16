@@ -131,3 +131,15 @@ export function trendSentence(metric, summary, isCurrentWeek) {
     ? `${metric.name} ${dir} ${pct} vs. the same days last week.`
     : `${metric.name} ${dir} ${pct} vs. the week before.`;
 }
+
+/**
+ * One-line definition under the metric name.
+ * Figma: "The [total number of times] that [event_name] was performed."
+ */
+export function describeMetric(metric) {
+  const { calc, event } = metric;
+  if (!calc || !event) return null;
+  if (calc.endsWith(' who')) return `The ${calc} performed ${event}.`;
+  if (calc.endsWith(' via')) return `The ${calc.slice(0, -4)}, from ${event}.`;
+  return `The ${calc} that ${event} was performed.`;
+}

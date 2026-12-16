@@ -28,7 +28,7 @@ export default function BarChart({ buckets, format = 'count', average, averageLa
   const reduce = useReducedMotion();
   const animatedAvg = useCountUp(average);
   const max = niceMax(Math.max(...buckets.map((b) => b.value)) * 1.05);
-  const ticks = [1, 0.75, 0.5, 0.25].map((f) => max * f);
+  const ticks = [1, 2 / 3, 1 / 3, 0].map((f) => max * f);
   const showLabel = (i) =>
     i === 0 || i === buckets.length - 1 || (buckets.length > 6 && i % 4 === 3);
 

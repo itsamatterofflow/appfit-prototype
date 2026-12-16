@@ -1,0 +1,126 @@
+/* Metric details (Figma 596:36260). */
+.metric-details,
+.metric-details__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.metric-details__notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.metric-details__range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+/* Figma: M3/headline/small-ish 20 Regular + body/small since-line */
+.metric-details__range-title {
+  font-size: var(--text-title-large);
+  font-weight: var(--weight-regular);
+}
+
+.metric-details__since {
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+/* Dropdown: 52px box, outline border, chevron (Figma "Weekly" select). */
+.metric-details__select {
+  position: relative;
+  display: inline-flex;
+}
+
+.metric-details__select select {
+  min-width: 120px;
+  height: 44px;
+  padding: 0 var(--space-xxl) 0 var(--space-s);
+  font: inherit;
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-s);
+  appearance: none;
+  cursor: pointer;
+}
+
+.metric-details__select select:hover {
+  border-color: var(--color-primary);
+}
+
+.metric-details__select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: var(--space-s);
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--color-on-surface-variant);
+  border-bottom: 1.5px solid var(--color-on-surface-variant);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.metric-details__chart {
+  padding: var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+}
+
+/* Table: header row on base-010, zebra rows, 12px radius (Figma). */
+.metric-table__wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+}
+
+.metric-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-table th,
+.metric-table td {
+  height: 40px;
+  padding: 0 var(--space-xs);
+  text-align: left;
+  font-weight: var(--weight-regular);
+  border-right: 1px solid var(--color-outline);
+}
+
+.metric-table th:last-child,
+.metric-table td:last-child {
+  border-right: 0;
+}
+
+.metric-table thead th {
+  font-weight: var(--weight-medium);
+  background: var(--color-base-010);
+}
+
+.metric-table tbody tr:nth-child(odd) {
+  background: var(--color-surface);
+}
+
+.metric-table tbody tr:nth-child(even) {
+  background: var(--color-surface-variant);
+}
+
+.metric-table__num {
+  width: 40px;
+  text-align: center !important;
+  color: var(--color-on-surface-variant);
+}
+
+.metric-table__partial {
+  color: var(--color-on-surface-variant);
+}
