@@ -1,0 +1,35 @@
+.activity-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.activity-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Same chip as the metric editor's Value Format, as toggle buttons. */
+.activity-filters .chip {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-m);
+  font: inherit;
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface);
+}
+
+.activity-filters .chip.is-selected {
+  color: var(--color-primary);
+}
+
+.activity-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.activity-group__title {
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+}

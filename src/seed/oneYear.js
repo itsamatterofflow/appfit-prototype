@@ -40,8 +40,14 @@ export function build(now = new Date()) {
         id: 'a5',
         type: 'member',
         actor: 'Priya Natarajan',
-        text: 'added Trial-to-Paid Rate to Team Focus.',
+        text: 'changed the team focus to Acquiring new users.',
         at: minutesAgo(now, 60 * 26),
+      },
+      {
+        id: 'a1',
+        type: 'welcome',
+        text: 'Your team has been on AppFit for a year. 365 days of data, no gaps.',
+        at: minutesAgo(now, 60 * 24 * 2),
       },
       {
         id: 'a4',
@@ -60,13 +66,7 @@ export function build(now = new Date()) {
         id: 'a2',
         type: 'alert',
         text: '% of scans that failed then succeeded is receiving data again.',
-        at: minutesAgo(now, 60 * 24 * 300),
-      },
-      {
-        id: 'a1',
-        type: 'welcome',
-        text: 'You reached one year with AppFit. 🎉',
-        at: minutesAgo(now, 60 * 24 * 365),
+        at: minutesAgo(now, 60 * 24 * 90),
       },
     ],
   };
