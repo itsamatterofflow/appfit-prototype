@@ -32,7 +32,7 @@ export default function App() {
         <ToastProvider>
           <AuthProvider>
             <TimelineProvider>
-              <BrowserRouter>
+              <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
                 <ErrorBoundary>
                   <AppRoutes />
                 </ErrorBoundary>

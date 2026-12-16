@@ -1,0 +1,39 @@
+# AppFit V2 prototype
+
+A clickable React prototype of AppFit, a weekly metrics tool for product teams. It's built from the AppFit V2 Figma file. There's no backend: sign-in and data are faked in `localStorage`, so every action works but nothing leaves the browser.
+
+**Live demo:** https://itsamatterofflow.github.io/appfit-prototype/
+
+## Try it
+
+- **Sign in** with any email and password. `error@appfit.io` shows the server-error state.
+- **Sign up** goes to a 6-digit code screen. Any code works; `000000` shows the error state.
+- **Demo timeline** (bottom-left panel) jumps between states: _First time_, _1 day_, _1 week_ and _1 year_ of data. **Reset demo** clears everything.
+
+The sample data tells one story: the Growth team at Tally, a receipt-scanning budgeting app, tracking installs, accounts, engagement and revenue from Amplitude.
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+npm run lint       # ESLint (jsx-a11y included)
+```
+
+Requires Node 20.19 or newer.
+
+## Stack
+
+React 19, Vite, React Router, Motion, plain CSS with design tokens (`src/styles/tokens.css`, generated from the Figma variables, light and dark). All storage goes through `src/utils/storage.js`; seed data for each timeline is in `src/seed/`.
+
+## Deploys
+
+Every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pages.yml`). `netlify.toml` is kept for a Netlify deploy later.
+
+## Notes
+
+- Icons are Font Awesome Free stand-ins for the Font Awesome 6 Pro icons in the design.
+- Vendor logos (Amplitude, Segment) are shown as letter badges.
+- Goals isn't designed yet and is a labeled placeholder.
+- See `IMPLEMENTATION_PLAN.md` for the build plan and design decisions.
