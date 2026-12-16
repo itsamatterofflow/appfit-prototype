@@ -8,7 +8,7 @@
  * - 768-1199px: narrow sidebar (icon pills over labels)
  * - >= 1200px: full sidebar as in Figma
  */
-import { Outlet, useNavigate } from 'react-router';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 import SideNav from './SideNav';
 import MobileNav from './MobileNav';
 import PageTransition from '../PageTransition/PageTransition';
@@ -17,6 +17,9 @@ import './AppShell.css';
 
 export default function AppShell() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // Summary has a second column (Activity), so it gets the wider frame.
+  const wide = pathname === '/summary';
   useRouteFocus();
   return (
     <div className="app-shell">
@@ -25,7 +28,7 @@ export default function AppShell() {
       </a>
       <SideNav />
       <main id="main" className="app-shell__main" tabIndex={-1}>
-        <PageTransition className="app-shell__page">
+        <PageTransition className={`app-shell__page ${wide ? 'app-shell__page--wide' : ''}`}>
           <Outlet />
         </PageTransition>
       </main>

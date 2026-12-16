@@ -14,6 +14,7 @@ import {
   startOfWeek,
   toKey,
 } from './dates';
+import { createRandom, seedFrom } from './random';
 
 /** Window for a week offset: 0 = this week, -1 = last week, ... */
 export function weekWindow(offset = 0, today = new Date()) {
@@ -167,4 +168,24 @@ export function combineSeries(a = [], b = [], op) {
     .filter((p) => byDate.has(p.date))
     .map((p) => ({ date: p.date, value: OPS[op](p.value, byDate.get(p.date)) }))
     .filter((p) => p.value !== null && Number.isFinite(p.value));
+}
+
+/**
+ * Hourly points for one day (the Summary "1D" view). The seed data is daily, so this spreads
+ * a day's value over 24 hours with a realistic curve: quiet overnight, a lunch bump and an
+ * evening peak, when people scan receipts after dinner. Deterministic per metric + day.
+ */
+export function hourlySeries(metric, point) {
+  if (!point) return [];
+  const random = createRandom(seedFrom(`${metric.id}:${point.date}`));
+  const weights = Array.from({ length: 24 }, (_, h) => {
+    const base = 0.25 + Math.exp(-((h - 20) ** 2) / 14) + 0.55 * Math.exp(-((h - 12.5) ** 2) / 6);
+    return base * (0.85 + random() * 0.3);
+  });
+  const total = weights.reduce((a, b) => a + b, 0);
+  const mean = total / 24;
+  return weights.map((w, h) => ({
+    date: `${point.date}T${String(h).padStart(2, '0')}`,
+    value: metric.agg === 'avg' ? point.value * (w / mean) : point.value * (w / total),
+  }));
 }

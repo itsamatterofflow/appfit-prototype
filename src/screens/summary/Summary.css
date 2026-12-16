@@ -1,0 +1,487 @@
+/* Summary (Figma 152:56820). Desktop: main column + 335px Activity column, 32px gap. */
+.summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary__grid {
+  display: grid;
+  gap: var(--space-xxl);
+}
+
+@media (min-width: 1000px) {
+  .summary__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 335px);
+    align-items: start;
+  }
+}
+
+.summary__main,
+.summary__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  min-width: 0;
+}
+
+.summary__aside {
+  gap: var(--space-s);
+}
+
+.summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+/* Figma: M3/title/large 20 Regular ("Team Focus", "Recommended Metrics") */
+.summary-heading {
+  font-size: var(--text-title-large);
+  font-weight: var(--weight-regular);
+}
+
+.summary-aside__title {
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+}
+
+.summary-desc {
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+}
+
+.summary-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+}
+
+.summary-card--pad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-m);
+}
+
+.summary-more {
+  font-size: var(--text-body-medium);
+  color: var(--color-primary);
+}
+
+/* ---- Current Focus ---- */
+.focus-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  color: var(--color-on-surface);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.focus-link:hover {
+  border-color: var(--color-primary);
+}
+
+.focus-link__icon {
+  color: var(--color-primary);
+}
+
+.focus-link__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.focus-link__title {
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+}
+
+.focus-link__value {
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+}
+
+.focus-link__chev {
+  color: var(--color-on-surface-variant);
+}
+
+/* ---- Focused Metrics ---- */
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m);
+}
+
+.focus-card__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.focus-card__title {
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+}
+
+.focus-card__range {
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+}
+
+.focus-card__controls {
+  display: flex;
+}
+
+.focus-card__note,
+.focus-card__empty {
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.focus-card__note a,
+.focus-card__empty a {
+  color: var(--color-primary);
+}
+
+/* 1D | 1W toggle and step buttons share one bordered strip (Figma "mini buttons"). */
+.toggle {
+  display: flex;
+  border: 1px solid var(--color-outline);
+  border-right: 0;
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+  overflow: hidden;
+}
+
+.toggle__btn,
+.step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0 var(--space-xs);
+  font: inherit;
+  font-size: var(--text-body-medium);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.toggle__btn {
+  border-right: 1px solid var(--color-outline);
+}
+
+.toggle__btn.is-on {
+  color: var(--color-primary);
+  background: var(--color-primary-container);
+}
+
+.step-btn {
+  border: 1px solid var(--color-outline);
+  border-left: 0;
+}
+
+.step-btn:last-child {
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+
+.toggle__btn:hover:not(:disabled, .is-on),
+.step-btn:hover:not(:disabled) {
+  background: var(--color-surface-variant);
+}
+
+.toggle__btn:disabled,
+.step-btn:disabled {
+  color: var(--color-on-disabled);
+  background: var(--color-disabled-container);
+  cursor: not-allowed;
+}
+
+/* Inner metric card */
+.focus-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-m);
+  color: var(--color-on-surface);
+  text-decoration: none;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.focus-metric:hover {
+  border-color: var(--color-primary);
+}
+
+.focus-metric__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.focus-metric__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+
+.focus-metric__name {
+  flex: 1;
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+}
+
+.focus-metric__chev {
+  color: var(--color-on-surface-variant);
+}
+
+.focus-card__value {
+  font-size: var(--text-display-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Help tip (Figma green "How do I add events?") ---- */
+.help-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-secondary-container);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-m);
+}
+
+.help-tip__mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--color-inverse-surface);
+}
+
+.help-tip__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.help-tip__q {
+  font-size: var(--text-title-medium);
+  color: var(--color-inverse-surface);
+}
+
+[data-theme='dark'] .help-tip__q {
+  color: var(--color-on-surface);
+}
+
+.help-tip__toggle {
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-body-small);
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.help-tip__toggle:hover {
+  text-decoration: underline;
+}
+
+.help-tip__a {
+  margin-top: var(--space-xs);
+  font-size: var(--text-body-medium);
+  line-height: 1.45;
+}
+
+.help-tip__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-s)) 0 0;
+  color: var(--color-inverse-surface);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+[data-theme='dark'] .help-tip__close {
+  color: var(--color-on-surface);
+}
+
+/* ---- Start state: map the focus metric's event ---- */
+.focus-setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  background: var(--color-base-010);
+  border-radius: var(--radius-m);
+}
+
+.focus-setup__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  color: var(--color-primary);
+}
+
+.focus-setup__head > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-setup__name {
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-surface);
+}
+
+.focus-setup__status {
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.event-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.event-form__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap-target);
+  padding: 0 var(--space-s);
+  font: inherit;
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+}
+
+.event-form__input:focus-visible {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: inset 0 0 0 1px var(--color-secondary);
+}
+
+.event-form__input.is-error {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
+
+.event-form__error {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: var(--space-xxs);
+  font-size: var(--text-body-small);
+  color: var(--color-error);
+}
+
+/* ---- Recommended ---- */
+.rec-grid {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .rec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rec {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-xs) var(--space-s) var(--space-s);
+  background: var(--color-surface-variant);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+}
+
+.rec__icon {
+  color: var(--color-secondary);
+}
+
+.rec__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rec__name {
+  font-size: var(--text-body-large);
+  font-weight: var(--weight-medium);
+}
+
+.rec__cat {
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.rec__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  color: var(--color-on-surface-variant);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.rec__add:hover:not(:disabled) {
+  color: var(--color-primary);
+  background: var(--color-primary-container);
+}
+
+.rec__add:disabled {
+  cursor: progress;
+}
+
+.rec__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rec-spin 0.7s linear infinite;
+}
+
+@keyframes rec-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+}

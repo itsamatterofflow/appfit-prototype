@@ -28,7 +28,7 @@
 }
 
 .app-shell__page--wide {
-  max-width: calc(1100px + 2 * var(--space-l));
+  max-width: calc(1000px + 2 * var(--space-l));
 }
 
 @media (min-width: 768px) {
