@@ -29,7 +29,7 @@ React 19, Vite, React Router, Motion, plain CSS with design tokens (`src/styles/
 
 ## Deploys
 
-Every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pages.yml`). `netlify.toml` is kept for a Netlify deploy later.
+Every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Notes
 
