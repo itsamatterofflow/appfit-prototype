@@ -1,7 +1,10 @@
 /**
  * UserMenu: the avatar in the page header opens account actions.
- * Figma shows the avatar (120:15665) but no menu; this disclosure adds Profile, Settings,
- * the light/dark switch and Sign out, styled from the surface tokens.
+ * Figma: avatar (120:15665) and the account menu in "profile" (803:55299): Edit Profile,
+ * Change Password, Switch Teams, Project Settings, Send Us Feedback, Report a Bug, Privacy,
+ * Terms, Sign Out. Built: Edit Profile, Change Password, Project Settings, Send Us Feedback,
+ * plus the light/dark switch (and Goals on phones, where the bottom bar has no room).
+ * Left out until designed: Switch Teams (one team in the demo), Report a Bug, Privacy, Terms.
  *
  * Accessibility: disclosure pattern (button + aria-expanded + list of links/buttons), so
  * Tab works naturally; Escape and outside-click close it and focus returns to the avatar.
@@ -82,7 +85,21 @@ export default function UserMenu() {
             <ul role="list">
               <li>
                 <Link to="/settings/profile" onClick={() => setOpen(false)}>
-                  <Icon name="user" /> Profile
+                  <Icon name="user" /> Edit Profile
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/settings/profile"
+                  state={{ focus: 'password' }}
+                  onClick={() => setOpen(false)}
+                >
+                  <Icon name="lock" /> Change Password
+                </Link>
+              </li>
+              <li>
+                <Link to="/settings" onClick={() => setOpen(false)}>
+                  <Icon name="gear" /> Project Settings
                 </Link>
               </li>
               <li className="user-menu__mobile-only">
@@ -99,11 +116,22 @@ export default function UserMenu() {
               <li>
                 <button
                   type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    toast.info('Thanks! In the real app this opens a feedback form.');
+                  }}
+                >
+                  <Icon name="envelope" /> Send Us Feedback
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={handleSignOut}
                   disabled={busy}
                   aria-busy={busy || undefined}
                 >
-                  <Icon name="sign-out" /> {busy ? 'Signing out…' : 'Sign out'}
+                  <Icon name="sign-out" /> {busy ? 'Signing out…' : 'Sign Out'}
                 </button>
               </li>
             </ul>

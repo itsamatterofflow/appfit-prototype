@@ -6,7 +6,8 @@
  *
  * Props: none
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import PageHeader from '../../components/AppShell/PageHeader';
 import TextField from '../../components/TextField/TextField';
 import SelectField from '../../components/SelectField/SelectField';
@@ -151,6 +152,13 @@ function PasswordForm() {
 export default function Profile() {
   useDocumentTitle('Profile');
   const { user } = useAuth();
+  const location = useLocation();
+  // "Change Password" in the avatar menu lands here with focus on the password form.
+  useEffect(() => {
+    if (location.state?.focus !== 'password') return;
+    const t = setTimeout(() => document.querySelector('[name="current"]')?.focus(), 350);
+    return () => clearTimeout(t);
+  }, [location.state]);
   return (
     <>
       <PageHeader title="Profile" back={{ to: '/settings', label: 'Back to Project Settings' }} />

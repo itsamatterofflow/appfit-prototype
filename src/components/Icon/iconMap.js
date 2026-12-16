@@ -4,6 +4,7 @@
  */
 import {
   faArrowLeft,
+  faLock,
   faArrowUpRightFromSquare,
   faUserPlus,
   faDivide,
@@ -85,6 +86,7 @@ export const iconMap = {
   pen: faPen,
   trash: faTrash,
   xmark: faXmark,
+  lock: faLock,
   'arrow-up-right-from-square': faArrowUpRightFromSquare,
   'user-plus': faUserPlus,
   minus: faMinus,
