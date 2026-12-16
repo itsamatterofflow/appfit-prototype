@@ -68,3 +68,9 @@ export function timeAgo(iso, now = Date.now()) {
   if (w < 52) return `${w}w`;
   return `${Math.round(d / 365)}y`;
 }
+
+/** "5m ago" / "just now", for sentences. */
+export function agoPhrase(iso, now = Date.now()) {
+  const t = timeAgo(iso, now);
+  return t === 'now' ? 'just now' : `${t} ago`;
+}

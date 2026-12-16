@@ -24,6 +24,7 @@ export const DEMO_USER = {
   lastName: 'Reyes',
   email: 'matt@tallyapp.com',
   role: 'Product Manager',
+  access: 'Admin',
 };
 
 export const TEAMMATES = [
@@ -33,6 +34,7 @@ export const TEAMMATES = [
     lastName: 'Appleseed',
     email: 'johnny@tallyapp.com',
     role: 'Engineer',
+    access: 'Admin',
   },
   {
     id: 'u_priya',
@@ -40,6 +42,7 @@ export const TEAMMATES = [
     lastName: 'Natarajan',
     email: 'priya@tallyapp.com',
     role: 'Data Analyst',
+    access: 'Viewer',
   },
   {
     id: 'u_sam',
@@ -47,6 +50,7 @@ export const TEAMMATES = [
     lastName: 'Okafor',
     email: 'sam@tallyapp.com',
     role: 'Designer',
+    access: 'Viewer',
   },
 ];
 

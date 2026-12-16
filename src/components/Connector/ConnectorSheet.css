@@ -1,0 +1,134 @@
+/* Connector sheet (Figma 719:67632). */
+.connector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.connector__status {
+  font-size: var(--text-body-medium);
+  color: var(--color-on-secondary-container);
+}
+
+.connector__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-s);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+}
+
+.connector__key-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.connector__key-label {
+  font-size: var(--text-label-medium);
+  color: var(--color-on-surface-variant);
+}
+
+.connector__key-value {
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-body-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.connector__how {
+  margin-top: var(--space-xs);
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+.connector__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connector__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  background: var(--color-surface);
+  border-radius: var(--radius-s);
+}
+
+/* Figma: 20px green circle with the step number. */
+.connector__num {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: var(--text-label-medium);
+  font-weight: var(--weight-medium);
+  color: #0b2a1d;
+  background: var(--color-secondary);
+  border-radius: 50%;
+}
+
+.connector__step-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.connector__step-title {
+  font-size: var(--text-body-large);
+  font-weight: var(--weight-medium);
+}
+
+.connector__step-body {
+  font-size: var(--text-body-small);
+  line-height: 1.45;
+  color: var(--color-on-surface-variant);
+}
+
+.connector__login,
+.connector__help {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  min-height: var(--tap-target);
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-body-small);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.connector__login {
+  margin-top: -12px;
+  color: var(--color-on-secondary-container);
+}
+
+.connector__help {
+  align-self: flex-start;
+  font-size: var(--text-body-medium);
+  color: var(--color-primary);
+}
+
+.connector__login:hover,
+.connector__help:hover {
+  text-decoration: underline;
+}
+
+.connector-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}

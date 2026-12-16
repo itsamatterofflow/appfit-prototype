@@ -216,7 +216,16 @@ export const connectSource = ({ id, name }) =>
 
 export const disconnectSource = (id) =>
   update((s) => {
-    s.connectors = s.connectors.filter((c) => c.id !== id);
+    const c = s.connectors.find((x) => x.id === id);
+    s.connectors = s.connectors.filter((x) => x.id !== id);
+    if (c) {
+      s.activity.unshift({
+        id: `a_${Date.now()}`,
+        type: 'connector',
+        text: `You disconnected ${c.name}. Metrics that use it stop updating.`,
+        at: new Date().toISOString(),
+      });
+    }
     return s;
   });
 
@@ -240,10 +249,25 @@ export const updateProject = (patch) =>
     return s;
   });
 
-export const inviteMember = (email) =>
+/** Invite: { firstName, lastName, email, position, access ('Admin' | 'Viewer') }. */
+export const inviteMember = ({ firstName, lastName, email, position, access }) =>
   update((s) => {
-    const u = userFromEmail(email, { role: 'Member', invited: true });
+    const u = userFromEmail(email, {
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      role: position,
+      access,
+      invited: true,
+      invitedAt: new Date().toISOString(),
+    });
     s.team.push(u);
+    return s;
+  });
+
+export const resendInvite = (id) =>
+  update((s) => {
+    const m = s.team.find((t) => t.id === id);
+    if (m) m.invitedAt = new Date().toISOString();
     return s;
   });
 

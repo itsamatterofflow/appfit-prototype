@@ -127,3 +127,19 @@
     opacity: 0.6;
   }
 }
+
+/* danger: destructive actions. Filled in dialogs; red text when variant="text". */
+.button--danger {
+  background: var(--color-error);
+  color: var(--color-on-error);
+}
+.button--danger:hover:not(:disabled) {
+  background: var(--red-110);
+}
+.button--text.button--danger {
+  background: transparent;
+  color: var(--color-error);
+}
+.button--text.button--danger:hover:not(:disabled) {
+  background: var(--color-error-container);
+}

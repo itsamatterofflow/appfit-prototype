@@ -112,10 +112,3 @@
 }
 
 /* Destructive confirm button */
-.button--danger {
-  background: var(--color-error);
-  color: var(--color-on-error);
-}
-.button--danger:hover:not(:disabled) {
-  background: var(--red-110);
-}
