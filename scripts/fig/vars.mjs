@@ -1,4 +1,5 @@
 // Resolve every Figma variable (following aliases) into per-mode values.
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { msg, id } from './tree.mjs';
 const sets = new Map(), setByKey = new Map(), vars = new Map(), varByKey = new Map(), modeName = new Map();
@@ -28,5 +29,5 @@ for (const v of vars.values()) {
   for (const m of modes.length ? modes : ['?']) row.values[m] = valueOf(v, m);
   out.push(row);
 }
-fs.writeFileSync(new URL('../../.fig-cache/variables.json', import.meta.url).pathname, JSON.stringify(out, null, 1));
+fs.writeFileSync(fileURLToPath(new URL('../../.fig-cache/variables.json', import.meta.url)), JSON.stringify(out, null, 1));
 for (const r of out) console.log(`[${r.set}] ${r.name} ${r.type} :: ` + Object.entries(r.values).map(([m, x]) => `${m}=${x?.v}${x?.alias ? '(' + x.alias + ')' : ''}`).join('  '));

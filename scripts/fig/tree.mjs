@@ -1,6 +1,7 @@
 // Load decoded canvas JSON and build a node tree keyed by "session:local" ids.
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
-const S = new URL('../../.fig-cache', import.meta.url).pathname;
+const S = fileURLToPath(new URL('../../.fig-cache', import.meta.url));
 export const msg = JSON.parse(fs.readFileSync(`${S}/canvas.json`, 'utf8'));
 export const id = (g) => g && `${g.sessionID}:${g.localID}`;
 export const byId = new Map();
