@@ -1,0 +1,83 @@
+.week-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.week-picker__label {
+  font-size: var(--text-headline-small);
+  font-weight: var(--weight-light);
+}
+
+.week-picker__box {
+  display: flex;
+  align-items: stretch;
+  height: 52px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-s);
+}
+
+/* Mobile: full-width box, range text grows (Figma week 1 - mobile). */
+@media (max-width: 767px) {
+  /* The mobile frames show only the range box; keep the heading for screen readers. */
+  .week-picker__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .week-picker__box {
+    flex: 1;
+  }
+  .week-picker__range {
+    flex: 1;
+  }
+}
+
+.week-picker__range {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-m) 0 var(--space-s);
+  border-right: 1px solid var(--color-outline);
+  font-size: var(--text-body-large);
+  font-weight: var(--weight-light);
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.week-picker__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  border: 0;
+  border-right: 1px solid var(--color-outline);
+  background: var(--color-surface);
+  color: var(--color-on-surface-variant);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.week-picker__step:last-child {
+  border-right: 0;
+}
+
+.week-picker__step:hover:not(:disabled) {
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+}
+
+.week-picker__step:disabled {
+  cursor: not-allowed;
+  background: var(--color-disabled-container);
+  color: var(--color-on-disabled);
+}
+
+.week-picker__step:focus-visible {
+  outline-offset: -3px;
+}

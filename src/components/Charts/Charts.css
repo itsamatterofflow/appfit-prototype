@@ -1,0 +1,145 @@
+/* ---------- AreaChart ---------- */
+.area-chart {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.area-chart__line {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.area-chart__stop-top {
+  stop-color: var(--color-primary);
+  stop-opacity: 0.28;
+}
+
+.area-chart__stop-bottom {
+  stop-color: var(--color-primary);
+  stop-opacity: 0;
+}
+
+/* Mobile sparkline: thin gray line, no fill (Figma week 1 - mobile). */
+.area-chart--spark .area-chart__line {
+  stroke: var(--color-tertiary);
+  stroke-width: 1.5;
+}
+
+/* ---------- BarChart ---------- */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.bar-chart__avg-label {
+  font-size: var(--text-label-medium);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+.bar-chart__avg {
+  font-size: var(--text-headline-small);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-m);
+}
+
+.bar-chart__plot {
+  position: relative;
+  height: 220px;
+  padding-left: 44px;
+}
+
+.bar-chart__grid {
+  position: absolute;
+  inset: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bar-chart__gridline {
+  position: relative;
+  border-top: 1px dashed var(--color-outline);
+}
+
+.bar-chart__gridline span {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.bar-chart__bars {
+  position: absolute;
+  inset: 0 0 0 44px;
+  display: grid;
+  grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
+  align-items: end;
+}
+
+.bar-chart__col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding-bottom: 24px;
+}
+
+/* Figma: thin (6px) rounded sky-blue bars. */
+.bar-chart__bar {
+  display: block;
+  width: clamp(4px, 30%, 8px);
+  border-radius: var(--radius-full) var(--radius-full) 2px 2px;
+  background: var(--sky-blue-110);
+  transform-origin: bottom;
+}
+
+.bar-chart__bar.is-partial {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--sky-blue-110) 0 3px,
+    var(--sky-blue-050) 3px 6px
+  );
+}
+
+.bar-chart__col:hover .bar-chart__bar {
+  background: var(--color-primary);
+}
+
+.bar-chart__tip {
+  position: absolute;
+  bottom: calc(100% - 20px);
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-xs);
+  background: var(--color-inverse-surface);
+  color: var(--color-on-inverse-surface);
+  font-size: var(--text-body-small);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.bar-chart__col:hover .bar-chart__tip {
+  opacity: 1;
+}
+
+.bar-chart__x {
+  position: absolute;
+  bottom: 0;
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.bar-chart__x.is-hidden {
+  visibility: hidden;
+}
