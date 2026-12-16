@@ -6,10 +6,11 @@
  * Every metric is mapped with 365 days of history from generateYear(), including the
  * New Year budgeting spike. The team metric's event was fixed months ago.
  */
-import { allMetrics, baseProject, minutesAgo, teammate } from './build';
+import { allMetrics, baseProject, goal, minutesAgo, teammate } from './build';
 import { generateYear } from './generate';
 
 export function build(now = new Date()) {
+  const metrics = allMetrics((def) => ({ status: 'ok', series: generateYear(def, now) }));
   return {
     timeline: 'oneYear',
     project: baseProject({ onboarded: true }),
@@ -27,8 +28,14 @@ export function build(now = new Date()) {
         connectedAt: minutesAgo(now, 60 * 24 * 200),
       },
     ],
-    metrics: allMetrics((def) => ({ status: 'ok', series: generateYear(def, now) })),
+    metrics,
     team: [teammate('u_johnny'), teammate('u_priya'), teammate('u_sam')],
+    goals: [
+      goal(metrics, 'new-installs', { lift: 1.0, owner: 'u_demo', now }),
+      goal(metrics, 'new-subscribers', { lift: 1.3, owner: 'u_priya', now }),
+      goal(metrics, 'scan-retry-success', { lift: 1.0, owner: 'u_johnny', now }),
+      goal(metrics, 'active-users', { lift: 0.97, owner: 'u_sam', period: 'month', now }),
+    ],
     activity: [
       {
         id: 'a6',

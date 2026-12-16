@@ -4,6 +4,7 @@
  */
 import {
   faArrowLeft,
+  faWandMagicSparkles,
   faLock,
   faArrowUpRightFromSquare,
   faUserPlus,
@@ -87,6 +88,7 @@ export const iconMap = {
   pen: faPen,
   trash: faTrash,
   xmark: faXmark,
+  wand: faWandMagicSparkles,
   'envelope-outline': faEnvelopeRegular,
   lock: faLock,
   'arrow-up-right-from-square': faArrowUpRightFromSquare,

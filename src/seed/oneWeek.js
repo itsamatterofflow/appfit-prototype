@@ -7,12 +7,21 @@
  * value, chart and trend. The team metric's event was renamed in the app release, so it
  * shows the designed error. The rest aren't mapped yet ("No Data Available").
  */
-import { allMetrics, baseProject, minutesAgo, teammate } from './build';
+import { allMetrics, baseProject, goal, minutesAgo, teammate } from './build';
 import { generateDays } from './generate';
 
 const LIVE = new Set(['new-accounts', 'new-installs']);
 
 export function build(now = new Date()) {
+  const metrics = allMetrics((def) => {
+    if (def.team) return { status: 'error', error: 'Something went wrong.', series: [] };
+    if (LIVE.has(def.id))
+      return {
+        status: 'ok',
+        series: generateDays(def, 7, { today: now, scale: 0.66, growth: 0.04 }),
+      };
+    return { status: 'unmapped' };
+  });
   return {
     timeline: 'oneWeek',
     project: baseProject({ onboarded: true }),
@@ -24,16 +33,9 @@ export function build(now = new Date()) {
         connectedAt: minutesAgo(now, 60 * 24 * 7),
       },
     ],
-    metrics: allMetrics((def) => {
-      if (def.team) return { status: 'error', error: 'Something went wrong.', series: [] };
-      if (LIVE.has(def.id))
-        return {
-          status: 'ok',
-          series: generateDays(def, 7, { today: now, scale: 0.66, growth: 0.04 }),
-        };
-      return { status: 'unmapped' };
-    }),
+    metrics,
     team: [teammate('u_johnny'), teammate('u_priya')],
+    goals: [goal(metrics, 'new-installs', { lift: 1.1, owner: 'u_demo', now })],
     activity: [
       {
         id: 'a5',

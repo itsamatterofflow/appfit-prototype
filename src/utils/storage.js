@@ -247,6 +247,30 @@ export const deleteMetric = (id) =>
     return s;
   });
 
+/** Create or update a goal. New goals are announced in Activity. */
+export const saveGoal = (goal, announcement) =>
+  update((s) => {
+    s.goals = s.goals ?? [];
+    const i = s.goals.findIndex((g) => g.id === goal.id);
+    if (i >= 0) s.goals[i] = { ...s.goals[i], ...goal };
+    else {
+      s.goals.push({ createdAt: new Date().toISOString(), ...goal });
+      s.activity.unshift({
+        id: `a_${Date.now()}`,
+        type: 'goal',
+        text: announcement,
+        at: new Date().toISOString(),
+      });
+    }
+    return s;
+  });
+
+export const deleteGoal = (id) =>
+  update((s) => {
+    s.goals = (s.goals ?? []).filter((g) => g.id !== id);
+    return s;
+  });
+
 export const updateProject = (patch) =>
   update((s) => {
     s.project = { ...s.project, ...patch };

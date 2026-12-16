@@ -1,0 +1,262 @@
+/*
+ * Goals (not in Figma; built from Summary/metric card patterns).
+ * The amber "At Risk" pair is an addition: the Figma variables have no warning color.
+ */
+:root {
+  --goal-warning-container: #fff4d6;
+  --goal-on-warning-container: #7a4f00;
+  --goal-warning: #e0a100;
+}
+
+[data-theme='dark'] {
+  --goal-warning-container: #3a2a00;
+  --goal-on-warning-container: #ffcc66;
+  --goal-warning: #ffb000;
+}
+
+.goal-focus {
+  padding-block: var(--space-xs);
+}
+
+.goal-focus__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip.goal-chip {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-m);
+  font-size: var(--text-body-medium);
+  border-radius: var(--radius-full);
+}
+
+.goal-grid {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .goal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.goal-grid > li {
+  display: grid;
+  min-width: 0;
+}
+
+.goal {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m);
+}
+
+.goal__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.goal__icon {
+  color: var(--color-primary);
+}
+
+.goal__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goal__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.goal__link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.goal-badge {
+  flex: none;
+  padding: 2px var(--space-xs);
+  font-size: var(--text-label-medium);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-full);
+}
+
+.goal-badge--success {
+  color: var(--color-on-secondary-container);
+  background: var(--color-secondary-container);
+}
+
+.goal-badge--warning {
+  color: var(--goal-on-warning-container);
+  background: var(--goal-warning-container);
+}
+
+.goal-badge--error {
+  color: var(--color-on-error-container);
+  background: var(--color-error-container);
+}
+
+.goal-badge--neutral {
+  color: var(--color-on-surface-variant);
+  background: var(--color-base-010);
+}
+
+.goal__target,
+.goal__note,
+.goal__sub {
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.goal__target strong {
+  font-weight: var(--weight-medium);
+  color: var(--color-on-surface);
+}
+
+.goal__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.goal__big {
+  font-size: var(--text-display-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+/* Progress bar: 8px track, fill grows from the left (transform only). */
+.goal-bar {
+  height: 8px;
+  overflow: hidden;
+  background: var(--color-base-010);
+  border-radius: var(--radius-full);
+}
+
+.goal-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+}
+
+.goal-bar__fill--success {
+  background: var(--color-secondary);
+}
+
+.goal-bar__fill--warning {
+  background: var(--goal-warning);
+}
+
+.goal-bar__fill--error {
+  background: var(--color-error);
+}
+
+.goal__history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.goal-dots {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Missed = outlined, hit = filled green (shape + color, not color alone). */
+.goal-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 50%;
+}
+
+.goal-dot.is-hit {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.goal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-top: auto;
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-outline);
+}
+
+.goal__owner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.goal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xl) var(--space-m);
+  text-align: center;
+}
+
+.goal-empty__icon {
+  color: var(--color-primary);
+}
+
+.goal-empty__title {
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-medium);
+}
+
+.goal-empty .button {
+  margin-top: var(--space-xs);
+}
+
+/* Suggested target */
+.goal-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  font-size: var(--text-body-small);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-outline);
+  border-radius: var(--radius-s);
+}
+
+.goal-suggest p {
+  flex: 1;
+  min-width: 180px;
+}
+
+.goal-suggest__icon {
+  color: var(--color-primary);
+}

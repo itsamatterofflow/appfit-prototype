@@ -35,5 +35,5 @@ Every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pa
 
 - Icons are Font Awesome Free stand-ins for the Font Awesome 6 Pro icons in the design.
 - Vendor logos (Amplitude, Segment) are shown as letter badges.
-- Goals isn't designed yet and is a labeled placeholder.
+- Goals has no Figma design; it is built from the existing patterns (cards, side sheet, chips) and may change once designed.
 - See `IMPLEMENTATION_PLAN.md` for the build plan and design decisions.
