@@ -101,12 +101,20 @@ export function monthlyBuckets(metric, months, today = new Date()) {
 }
 
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+const currency = (short) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+    notation: short ? 'compact' : 'standard',
+  });
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
 /** 12,340 / 68.2% / 1.2M (compact for chart axes). */
 export function formatValue(value, format, { compactNumbers = false } = {}) {
   if (value === null || value === undefined) return '—';
   if (format === 'percent') return `${(value * 100).toFixed(1)}%`;
+  if (format === 'currency') return currency(compactNumbers).format(value);
   return compactNumbers ? compact.format(value) : whole.format(value);
 }
 
@@ -137,9 +145,26 @@ export function trendSentence(metric, summary, isCurrentWeek) {
  * Figma: "The [total number of times] that [event_name] was performed."
  */
 export function describeMetric(metric) {
+  if (metric.description) return metric.description;
   const { calc, event } = metric;
   if (!calc || !event) return null;
   if (calc.endsWith(' who')) return `The ${calc} performed ${event}.`;
   if (calc.endsWith(' via')) return `The ${calc.slice(0, -4)}, from ${event}.`;
   return `The ${calc} that ${event} was performed.`;
+}
+
+const OPS = {
+  '+': (a, b) => a + b,
+  '-': (a, b) => a - b,
+  '*': (a, b) => a * b,
+  '/': (a, b) => (b ? a / b : null),
+};
+
+/** Computed metric: combine two daily series on matching dates. */
+export function combineSeries(a = [], b = [], op) {
+  const byDate = new Map(b.map((p) => [p.date, p.value]));
+  return a
+    .filter((p) => byDate.has(p.date))
+    .map((p) => ({ date: p.date, value: OPS[op](p.value, byDate.get(p.date)) }))
+    .filter((p) => p.value !== null && Number.isFinite(p.value));
 }

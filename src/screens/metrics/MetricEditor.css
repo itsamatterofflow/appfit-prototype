@@ -1,0 +1,276 @@
+/* Metric editor sheet (Figma 915:258513 / 915:259705). */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* Figma: hairline between "Value Format" and "Data Source". */
+.editor-section--divided {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-outline);
+}
+
+/* Figma: M3/title/large 20 Regular */
+.editor-heading {
+  font-size: var(--text-title-large);
+  font-weight: var(--weight-regular);
+}
+
+.editor-subheading {
+  font-size: var(--text-title-medium);
+  font-weight: var(--weight-regular);
+}
+
+.editor-subtitle {
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-body-medium);
+  font-weight: var(--weight-medium);
+}
+
+.editor-note {
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.editor-note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95em;
+}
+
+.editor-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.editor-stack:has(.button) {
+  gap: var(--space-s);
+}
+
+.editor-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  margin-top: calc(-1 * var(--space-xs));
+  font-size: var(--text-body-small);
+  color: var(--color-error);
+}
+
+.editor-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* ---- Value Format chips ---- */
+.chip-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip-group__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-xs);
+  font-size: var(--text-body-small);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+}
+
+.chip.is-selected {
+  color: var(--color-primary);
+  background: var(--color-primary-container);
+  border-color: var(--color-primary-container);
+}
+
+.chip:has(:focus-visible),
+.segmented__option:has(:focus-visible),
+.operator:has(:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---- Connector | Computed ---- */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 0;
+  background: var(--color-base-010);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+}
+
+.segmented__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.segmented__option.is-selected {
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+/* ---- Sentence builder ---- */
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+}
+
+.inline-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.inline-select select {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 0 28px 0 var(--space-xs);
+  font: inherit;
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+  appearance: none;
+  cursor: pointer;
+}
+
+.inline-select.is-empty select {
+  color: var(--color-on-surface-variant);
+}
+
+.inline-select select:hover {
+  border-color: var(--color-secondary);
+}
+
+.inline-select.is-error select,
+.inline-input.is-error {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
+
+.inline-select .icon {
+  position: absolute;
+  right: var(--space-xs);
+  color: var(--color-on-surface);
+  pointer-events: none;
+}
+
+.inline-input {
+  width: 110px;
+  min-height: 36px;
+  padding: 0 var(--space-xs);
+  font: inherit;
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+}
+
+.inline-add {
+  min-height: 36px;
+  padding: 0 var(--space-xs);
+  font: inherit;
+  font-size: var(--text-body-medium);
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-outline);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.inline-add:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-on-surface-variant);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--color-base-010);
+}
+
+/* ---- Computed ---- */
+.computed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.operators {
+  display: flex;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Figma: 28px tonal squares; the selected one is filled primary. 44px hit area on touch. */
+.operator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  color: var(--color-primary);
+  background: var(--color-primary-container);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.operator.is-selected {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}

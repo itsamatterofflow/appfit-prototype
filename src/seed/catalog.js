@@ -199,3 +199,59 @@ export const CONNECTOR_OPTIONS = [
   { id: 'amplitude', name: 'Amplitude Data', description: 'Usage data' },
   { id: 'segment', name: 'Segment', description: 'Customer data platform' },
 ];
+
+/**
+ * Options for the metric editor (Figma "new metric", 915:256744 family).
+ * Events are what Tally's Amplitude project actually sends.
+ */
+export const EVENTS = [
+  'account_created',
+  'app_installed',
+  'session_start',
+  'screen_viewed',
+  'receipt_scanned',
+  'receipt_scan_failed',
+  'receipt_scan_succeeded',
+  'budget_created',
+  'bank_account_linked',
+  'paywall_viewed',
+  'trial_started',
+  'subscription_started',
+  'purchase_completed',
+  'export_csv_downloaded',
+];
+
+export const MEASURES = [
+  { id: 'total number of times', label: 'total number of times' },
+  { id: 'number of unique users who', label: 'number of unique users' },
+  { id: 'number of returning users who', label: 'number of returning users' },
+];
+
+export const FILTER_PROPERTIES = ['platform', 'app_version', 'country', 'plan'];
+
+export const CATEGORIES = [
+  { id: 'Acquisition', icon: 'users' },
+  { id: 'Activation', icon: 'bullseye' },
+  { id: 'Engagement', icon: 'wave-pulse' },
+  { id: 'Retention', icon: 'refresh' },
+  { id: 'Monetization', icon: 'envelope-open-dollar' },
+];
+
+export const METRIC_TYPES = [
+  { id: 'north-star', label: 'North Star' },
+  { id: 'input', label: 'Input metric' },
+  { id: 'guardrail', label: 'Guardrail' },
+];
+
+export const VALUE_FORMATS = [
+  { id: 'count', label: 'Whole Number' },
+  { id: 'percent', label: 'Percentage' },
+  { id: 'currency', label: 'Currency' },
+];
+
+export const OPERATORS = [
+  { id: '+', icon: 'add', label: 'Plus' },
+  { id: '-', icon: 'minus', label: 'Minus' },
+  { id: '*', icon: 'xmark', label: 'Times' },
+  { id: '/', icon: 'divide', label: 'Divided by' },
+];

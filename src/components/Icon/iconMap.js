@@ -4,6 +4,9 @@
  */
 import {
   faArrowLeft,
+  faDivide,
+  faMinus,
+  faCaretDown,
   faArrowRightFromBracket,
   faArrowTrendDown,
   faArrowTrendUp,
@@ -80,6 +83,9 @@ export const iconMap = {
   pen: faPen,
   trash: faTrash,
   xmark: faXmark,
+  minus: faMinus,
+  divide: faDivide,
+  'caret-down': faCaretDown,
   check: faCheck,
   ellipsis: faEllipsis,
   filter: faFilter,

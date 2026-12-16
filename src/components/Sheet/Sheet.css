@@ -1,0 +1,73 @@
+/* Sheet (Figma 915:256744): 661px right panel on surface-variant; full screen on phones. */
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.sheet::backdrop {
+  background: transparent;
+}
+
+.sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+.sheet__panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-variant);
+  color: var(--color-on-surface);
+  box-shadow: var(--shadow-2);
+}
+
+@media (min-width: 768px) {
+  .sheet__panel {
+    left: auto;
+    width: min(661px, 100%);
+  }
+}
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-m) var(--space-xs) var(--space-l);
+}
+
+/* Figma: M3/headline/small 24 Regular */
+.sheet__title {
+  font-size: var(--text-headline-small);
+  font-weight: var(--weight-regular);
+  overflow-wrap: anywhere;
+}
+
+.sheet__title:focus {
+  outline: none;
+}
+
+.sheet__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-s) var(--space-l) var(--space-xl);
+}
+
+.sheet__footer {
+  padding: var(--space-m) var(--space-l) max(var(--space-l), env(safe-area-inset-bottom));
+  background: var(--color-surface-variant);
+  border-top: 1px solid var(--color-outline);
+}

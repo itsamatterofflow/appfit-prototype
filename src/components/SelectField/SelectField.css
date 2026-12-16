@@ -1,0 +1,112 @@
+/* SelectField: same box as TextField; the label always floats (Figma shows it on the border). */
+.select-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.select-field__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.select-field__leading {
+  display: inline-flex;
+  position: absolute;
+  left: var(--space-s);
+  color: var(--color-primary);
+  pointer-events: none;
+}
+
+.select-field__select {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 44px 0 var(--space-m);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-body-large);
+  color: var(--color-on-surface);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-field__leading + .select-field__select {
+  padding-left: 44px;
+}
+
+.select-field__select.is-placeholder {
+  color: var(--color-on-surface-variant);
+}
+
+.select-field__select option {
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+}
+
+.select-field__label {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  padding: 0 4px;
+  background: var(--color-surface);
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-label-medium);
+  line-height: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select-field__chev {
+  position: absolute;
+  right: var(--space-m);
+  color: var(--color-on-surface-variant);
+  pointer-events: none;
+}
+
+.select-field__box:hover:not(.is-disabled, .is-error, :focus-within) {
+  border-color: var(--color-secondary);
+}
+
+.select-field__box:focus-within {
+  border-color: var(--color-secondary);
+  box-shadow: inset 0 0 0 1px var(--color-secondary);
+}
+
+.select-field__box:focus-within .select-field__label {
+  color: var(--color-on-secondary-container);
+}
+
+.select-field__box.is-error {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
+
+.select-field__box.is-error .select-field__label {
+  color: var(--color-error);
+}
+
+.select-field__box.is-disabled {
+  background: var(--color-disabled-container);
+}
+
+.select-field__support {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: var(--space-xxs) var(--space-m) 0;
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.select-field__support.is-error {
+  color: var(--color-error);
+}
