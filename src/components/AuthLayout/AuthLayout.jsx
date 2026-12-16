@@ -5,7 +5,7 @@
  * Mobile "page template - sm" (107:16880): 126px navigation with a back arrow, content
  * full-bleed on white.
  *
- * Props: children, back ({ to, label }) for the mobile back arrow, wide (card max 720)
+ * Props: children, back ({ to, label, onClick? }) for the back arrow, wide (card max 720)
  */
 import { Link } from 'react-router';
 import Logo from '../Logo/Logo';
@@ -21,7 +21,20 @@ export default function AuthLayout({ children, back, wide = false }) {
       <header className="auth-layout__nav">
         <div className="auth-layout__nav-inner">
           {back ? (
-            <Link to={back.to} className="auth-layout__back" aria-label={back.label || 'Back'}>
+            <Link
+              to={back.to}
+              className="auth-layout__back"
+              aria-label={back.label || 'Back'}
+              // Multi-step screens step back in place instead of navigating.
+              onClick={
+                back.onClick
+                  ? (e) => {
+                      e.preventDefault();
+                      back.onClick();
+                    }
+                  : undefined
+              }
+            >
               <Icon name="arrow-left" />
             </Link>
           ) : (

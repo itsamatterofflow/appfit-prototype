@@ -163,3 +163,47 @@
   flex-direction: column;
   gap: var(--space-xs);
 }
+
+/* Email address inside a sentence (Figma: primary color). */
+.auth-em {
+  color: var(--color-primary);
+}
+
+.auth-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+/* Link-styled buttons inside a sentence ("Start over.", "request a new one."). */
+.auth-inline-link {
+  padding: 0;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.auth-inline-link:hover {
+  text-decoration: underline;
+}
+
+.auth-inline-link:disabled {
+  color: var(--color-on-surface-variant);
+  cursor: progress;
+}
+
+button.auth-link {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.auth-link--center {
+  align-self: center;
+  min-height: var(--tap-target);
+}

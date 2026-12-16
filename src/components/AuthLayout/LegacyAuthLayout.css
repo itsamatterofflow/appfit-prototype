@@ -1,0 +1,93 @@
+/* Legacy auth frame (Figma 107:14874 / 107:14897). */
+.legacy-auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-family: var(--font-legacy);
+  background: var(--color-surface);
+}
+
+.legacy-auth__header {
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--space-l) + env(safe-area-inset-top)) var(--space-l) var(--space-l);
+  background: var(--color-inverse-surface);
+}
+
+/* Figma logo is ~41px tall here (vs 32 elsewhere). */
+.legacy-auth__logo img {
+  height: 32px;
+  width: auto;
+}
+
+.legacy-auth__main {
+  flex: 1;
+}
+
+.legacy-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .legacy-auth {
+    background: var(--color-inverse-surface);
+  }
+  .legacy-auth__header {
+    padding: 40px var(--space-l) 40px;
+  }
+  .legacy-auth__logo img {
+    height: 41px;
+  }
+  .legacy-auth__main {
+    display: flex;
+    justify-content: center;
+    padding: 0 var(--space-l) var(--space-4xl);
+  }
+  .legacy-card {
+    max-width: 720px;
+    min-height: 714px;
+  }
+  .legacy-card--wide {
+    max-width: 963px;
+  }
+}
+
+/* Shared legacy typography: Poppins Light 36 title, Regular 16 body. */
+.legacy-title {
+  font-size: 2.25rem;
+  font-weight: var(--weight-light);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.legacy-title:focus {
+  outline: none;
+}
+
+.legacy-body {
+  font-size: var(--text-body-large);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.legacy-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.legacy-link:hover {
+  text-decoration: underline;
+}
+
+.legacy-link:disabled {
+  color: var(--color-on-surface-variant);
+  cursor: progress;
+}

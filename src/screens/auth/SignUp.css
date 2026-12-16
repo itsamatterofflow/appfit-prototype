@@ -1,0 +1,104 @@
+/* Sign Up (Figma 107:14874): two 481px panels; left on surface-variant. */
+.signup {
+  display: grid;
+  flex: 1;
+}
+
+.signup__panel {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .signup {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .signup__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-s);
+    padding: var(--space-xxl) var(--space-4xl);
+    text-align: center;
+    background: var(--color-surface-variant);
+  }
+}
+
+.signup__graphic {
+  width: 311px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 70px;
+}
+
+/* Figma: Poppins Light 36, indigo */
+.signup__headline {
+  font-size: 2.25rem;
+  font-weight: var(--weight-light);
+  line-height: 1.2;
+  color: var(--color-inverse-surface);
+}
+
+[data-theme='dark'] .signup__headline {
+  color: var(--color-on-surface);
+}
+
+.signup__tagline {
+  margin-top: var(--space-s);
+  font-size: var(--text-body-large);
+}
+
+.signup__devices {
+  font-size: var(--text-body-medium);
+  font-weight: var(--weight-semibold);
+}
+
+.signup__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  width: 100%;
+  max-width: 418px;
+  margin-inline: auto;
+  padding: var(--space-xxl) var(--space-l) var(--space-4xl);
+}
+
+@media (min-width: 768px) {
+  .signup__form {
+    padding: 48px var(--space-xl);
+  }
+}
+
+.signup__title {
+  margin-bottom: var(--space-xxs);
+  font-size: 1.75rem;
+}
+
+.signup__terms {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--tap-target);
+  font-size: var(--text-body-medium);
+  cursor: pointer;
+}
+
+.signup__terms input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.signup__divider {
+  width: 80%;
+  margin: var(--space-xs) auto 0;
+  border: 0;
+  border-top: 1px solid var(--color-outline);
+}
+
+.signup__signin {
+  align-self: center;
+  font-size: 1.125rem;
+}

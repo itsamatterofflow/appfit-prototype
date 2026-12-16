@@ -138,6 +138,10 @@ export async function resendCode() {
 
 export async function requestPasswordReset(email) {
   await fakeDelay();
+  // Demo hook, as on Sign In: this address shows the designed server error.
+  if (email.trim().toLowerCase() === 'error@appfit.io') {
+    throw new RequestError('Something went wrong. Please try again.');
+  }
   write(KEYS.pending, { kind: 'reset', email: email.trim().toLowerCase() });
   return { email };
 }

@@ -1,0 +1,41 @@
+/* Verify Email (Figma 107:14897): centered column, 426px button. */
+.verify {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  width: 100%;
+  max-width: 426px;
+  margin-inline: auto;
+  padding: var(--space-xxl) var(--space-l) var(--space-4xl);
+}
+
+@media (min-width: 768px) {
+  .verify {
+    padding-top: 48px;
+  }
+}
+
+.verify__lede {
+  max-width: 320px;
+  font-size: var(--text-body-medium);
+}
+
+.verify__lede strong {
+  font-weight: var(--weight-regular);
+}
+
+.verify__hint {
+  margin-top: calc(-1 * var(--space-s));
+  font-size: var(--text-body-small);
+  color: var(--color-on-surface-variant);
+}
+
+.verify__icon {
+  margin-top: var(--space-xl);
+  color: var(--color-secondary);
+}
+
+.verify .legacy-body {
+  font-size: var(--text-body-medium);
+}

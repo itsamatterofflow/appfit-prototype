@@ -130,7 +130,7 @@ function PasswordForm() {
         type="password"
         revealable
         autoComplete="new-password"
-        hint="At least 8 characters, with a letter and a number."
+        hint="Must be 8 characters and include one symbol."
         {...field('next')}
       />
       <TextField

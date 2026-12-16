@@ -54,6 +54,7 @@ import {
 import {
   faEye as faEyeRegular,
   faEyeSlash as faEyeSlashRegular,
+  faEnvelope as faEnvelopeRegular,
 } from '@fortawesome/free-regular-svg-icons';
 
 export const iconMap = {
@@ -86,6 +87,7 @@ export const iconMap = {
   pen: faPen,
   trash: faTrash,
   xmark: faXmark,
+  'envelope-outline': faEnvelopeRegular,
   lock: faLock,
   'arrow-up-right-from-square': faArrowUpRightFromSquare,
   'user-plus': faUserPlus,

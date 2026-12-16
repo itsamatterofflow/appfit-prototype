@@ -19,12 +19,11 @@ export function validatePassword(value, { minLength = 0 } = {}) {
   return '';
 }
 
-/** Sign-up password rules: 8+ characters with a letter and a number. */
+/** New-password rule from Figma "Create New Password": 8+ characters and one symbol. */
 export function validateNewPassword(value) {
   if (!value) return 'Create a password.';
   if (value.length < 8) return 'Use at least 8 characters.';
-  if (!/[a-z]/i.test(value) || !/\d/.test(value))
-    return 'Include at least one letter and one number.';
+  if (!/[^A-Za-z0-9]/.test(value)) return 'Add at least one symbol, like ! or #.';
   return '';
 }
 
