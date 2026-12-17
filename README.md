@@ -4,6 +4,8 @@ A clickable React prototype of AppFit, a weekly metrics tool for product teams. 
 
 **Live demo:** https://itsamatterofflow.github.io/appfit-prototype/
 
+**Design system:** https://itsamatterofflow.github.io/appfit-prototype/design-system/ (Storybook-style tokens and components, source in `design-system/`)
+
 ## Try it
 
 - **Sign in** with any email and password. `error@appfit.io` shows the server-error state.

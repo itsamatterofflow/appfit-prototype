@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppFit V2 design system</title>
+<meta name="claude:search" content="A Storybook-style reference for the AppFit V2 design system. Browse foundations like color, type, spacing and icons, then open each component to change its props live in a canvas, switch viewport and theme, and read usage, states and accessibility notes. Works like a component library or style guide.">
+<style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(data:font/woff2;base64,__FONT__) format('woff2')}
+/* AppFit V2 tokens from the Figma "theme appearance" collection. The whole page uses them. */
+:root{color-scheme:light;--color-surface:#ffffff;--color-surface-variant:#f4f4f8;--color-surface-container:#f1f2f8;--color-on-surface:#000000;--color-on-surface-variant:#666666;--color-primary:#4152d8;--color-primary-030:#2e39a6;--color-primary-container:#eceefb;--color-on-primary:#ffffff;--color-on-primary-container:#212985;--color-secondary:#11cb77;--color-secondary-container:#e7fcf2;--color-on-secondary-container:#0a7159;--color-tertiary:#8d91b5;--color-inverse-surface:#1b246c;--color-inverse-surface-dim:#13194c;--color-on-inverse-surface:#ffffff;--color-outline:#e5e5e5;--color-disabled-container:#f2f2f2;--color-on-disabled:#b2b2b2;--color-error:#da0000;--color-error-container:#fbe5e5;--color-on-error:#ffffff;--color-on-error-container:#da0000;--sky:#63b6ff;--green-100:#13e27f;--red-110:#c40005;--shadow-1:0 0 10px rgb(66 66 79 / .15);--shadow-2:0 2px 6px 2px rgb(0 0 0 / .15),0 1px 2px rgb(0 0 0 / .3);--scrim:rgb(3 3 21 / .48);--ease:cubic-bezier(.22,1,.36,1);--r-xs:4px;--r-s:8px;--r-m:12px;--r-l:16px;
+--nav-bg:#1b246c;--nav-dim:#13194c;--nav-field:#171f5c;--nav-ink:#ffffff;--nav-mute:#d1d3e2;--code-bg:#13194c;--dot:rgb(27 36 108 / .14);--fail-ink:#9b0000;--warn-bg:#fff4d6;--warn-ink:#6b4a00}
+:root[data-theme=dark]{color-scheme:dark;--color-surface:#1c1c2c;--color-surface-variant:#101021;--color-surface-container:#292938;--color-on-surface:#f2f2f2;--color-on-surface-variant:#b2b2b2;--color-primary:#63b6ff;--color-primary-030:#4d8ad3;--color-primary-container:#101021;--color-on-primary:#1b246c;--color-on-primary-container:#92ccff;--color-secondary:#13e27f;--color-secondary-container:#042d41;--color-on-secondary-container:#11cb77;--color-inverse-surface:#030315;--color-inverse-surface-dim:#042d41;--color-outline:#353544;--color-disabled-container:#292938;--color-on-disabled:#666666;--color-error:#de1a1a;--color-error-container:#2c0028;--color-on-error-container:#ed8080;--shadow-1:0 0 10px rgb(0 0 0 / .35);--shadow-2:0 2px 6px 2px rgb(0 0 0 / .35),0 1px 2px rgb(0 0 0 / .5);--scrim:rgb(0 0 0 / .6);
+--nav-bg:#030315;--nav-dim:#042d41;--nav-field:#1c1c2c;--nav-ink:#f2f2f2;--nav-mute:#b2b2b2;--code-bg:#030315;--dot:rgb(255 255 255 / .07);--fail-ink:#ed8080;--warn-bg:#3a2d00;--warn-ink:#ffd66b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--color-surface-variant);color:var(--color-on-surface);font:15px/1.5 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-variation-settings:'opsz' 14;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.af{color:var(--color-on-surface);font-family:'DM Sans',system-ui,sans-serif}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:284px minmax(0,1fr);height:100vh}
+.side{background:var(--nav-bg);color:var(--nav-ink);display:flex;flex-direction:column;overflow:hidden}
+.brand{padding:24px 24px 16px;display:flex;flex-direction:column;gap:10px}
+.brand .logo{display:flex;align-items:center;gap:7px;height:32px}
+.brand .logo svg{height:32px;width:auto}
+.brand .ver{display:flex;gap:6px;flex-wrap:wrap}
+.brand .ver span{font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--nav-dim);color:var(--nav-mute)}
+.search{padding:8px 16px 10px;position:relative}
+.search input{width:100%;height:44px;border:1px solid transparent;border-radius:8px;padding:0 44px 0 40px;background:var(--nav-field);color:var(--nav-ink);font-size:16px}
+.search input::placeholder{color:var(--nav-mute)}
+.search input:focus{outline:none;border-color:var(--green-100)}
+.search svg{position:absolute;left:31px;top:24px;width:15px;height:15px;fill:var(--nav-mute)}
+.search kbd{position:absolute;right:28px;top:20px;font:12px 'DM Sans',sans-serif;color:var(--nav-mute);border:1px solid rgb(255 255 255 / .25);border-radius:4px;padding:1px 7px}
+.tree{overflow:auto;padding:0 12px 20px;flex:1;scrollbar-color:rgb(255 255 255 / .2) transparent}
+.tree h2{font-size:12px;font-weight:600;color:var(--nav-mute);margin:18px 14px 4px}
+.tree a{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 12px 0 8px;border-radius:22px;color:var(--nav-ink);text-decoration:none;font-size:14px;transition:color .15s}
+.tree a .ic{width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s}
+.tree a .ic svg{width:15px;height:15px;fill:currentColor}
+.tree a:hover{color:var(--green-100)}
+.tree a[aria-current=page]{color:var(--green-100);font-weight:500}
+.tree a[aria-current=page] .ic{background:var(--nav-dim)}
+.tree a:focus-visible{outline:2px solid var(--green-100);outline-offset:-2px}
+.tree .none{padding:8px 14px;color:var(--nav-mute);font-size:14px}
+.side .foot{padding:14px 24px 18px;border-top:1px solid rgb(255 255 255 / .1);font-size:13px;display:flex;flex-direction:column;gap:4px}
+.side .foot a{color:var(--nav-ink);display:inline-flex;align-items:center;gap:8px;min-height:32px;text-decoration:none}
+.side .foot a:hover{color:var(--green-100)}
+.side .foot a svg{width:12px;height:12px;fill:currentColor}
+.main{display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;background:var(--color-surface);border-bottom:1px solid var(--color-outline);padding:8px 16px;min-height:64px;flex-wrap:wrap}
+.ibtn.menu{display:none}
+.tabs{display:flex;gap:2px;margin-right:auto}
+.tab{position:relative;height:48px;padding:0 16px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--color-on-surface-variant);font-weight:500;font-size:15px}
+.tab:hover:not(:disabled){color:var(--color-primary);background:var(--color-primary-container)}
+.tab[aria-selected=true]{color:var(--color-primary)}
+.tab[aria-selected=true]::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--color-primary)}
+.tab:disabled{color:var(--color-on-disabled);cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--color-outline);border-radius:8px;overflow:hidden;background:var(--color-surface)}
+.seg button{height:42px;min-width:44px;padding:0 12px;border:0;border-right:1px solid var(--color-outline);background:none;color:var(--color-on-surface);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.seg button:last-child{border-right:0}
+.seg button svg{width:14px;height:14px;fill:currentColor}
+.seg button:hover:not(:disabled){color:var(--color-primary)}
+.seg button[aria-pressed=true]{background:var(--color-primary-container);color:var(--color-primary);font-weight:500}
+.seg button:disabled{color:var(--color-on-disabled);cursor:not-allowed}
+.seg button:focus-visible{outline-offset:-3px}
+.ibtn{height:44px;padding:0 14px;border:1px solid var(--color-outline);border-radius:8px;background:var(--color-surface);color:var(--color-on-surface);display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.ibtn svg{width:14px;height:14px;fill:currentColor}
+.ibtn:hover:not(:disabled){border-color:var(--color-primary);color:var(--color-primary)}
+.ibtn[aria-pressed=true]{background:var(--color-primary-container);border-color:var(--color-primary);color:var(--color-primary)}
+.ibtn:disabled{color:var(--color-on-disabled);cursor:not-allowed}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--color-inverse-surface);color:var(--color-on-inverse-surface);padding:12px 18px;border-radius:8px;box-shadow:var(--shadow-2);font-size:14px;z-index:40;max-width:calc(100vw - 32px)}
+.toast:empty{display:none}
+.body{flex:1;overflow:auto;display:flex;flex-direction:column}
+.body:focus-visible{outline-offset:-3px}
+@media (max-width:1100px){.lbl-x{display:none}}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:30;transform:translateX(-100%);transition:transform .2s var(--ease)}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax var(--scrim)}
+  .ibtn.menu{display:inline-flex}
+}
+@media (max-width:600px){.bar{padding:8px 10px;gap:8px}.tabs{flex:1 1 55%;margin:0}.tab{padding:0 12px}.vp-lbl{display:none}}
+</style>
+<div class="app">
+<nav class="side" id="side" aria-label="Design system">
+  <div class="brand"><span class="logo" role="img" aria-label="AppFit">__LOGOMARK____WORDMARK__</span><span class="ver"><span>V2 design system</span><span>Material 3</span></span></div>
+  <div class="search"><label class="sr" for="q">Search the design system</label>__SEARCHICON__<input id="q" type="search" placeholder="Search" autocomplete="off"><kbd aria-hidden="true">/</kbd></div>
+  <div class="tree" id="tree"></div>
+  <div class="foot"><a href="https://itsamatterofflow.github.io/appfit-prototype/" target="_blank" rel="noopener">__EXTICON__Live React prototype</a></div>
+</nav>
+<div class="main">
+  <div class="bar" role="toolbar" aria-label="Preview tools">
+    <button class="ibtn menu" id="menu" aria-expanded="false" aria-controls="side">__MENUICON__<span>Menu</span></button>
+    <div class="tabs" role="tablist" aria-label="View">
+      <button class="tab" role="tab" id="tab-canvas" aria-selected="true" data-tab="canvas">Canvas</button>
+      <button class="tab" role="tab" id="tab-docs" aria-selected="false" data-tab="docs">Docs</button>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Viewport width" id="vpg"></div>
+      <button class="ibtn" id="bgBtn" aria-label="Change canvas background">__BGICON__<span id="bgLbl">Surface</span></button>
+      <button class="ibtn" id="themeBtn" aria-pressed="false">__THEMEICON__<span id="themeLbl">Dark mode</span></button>
+      <button class="ibtn" id="linkBtn" aria-label="Copy link to this page">__LINKICON__<span class="lbl-x">Copy link</span></button>
+    </div>
+  </div>
+  <div class="body" id="body" tabindex="0" role="region" aria-label="Page content"></div>
+</div>
+</div>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<style>
+/* Canvas + controls */
+.stage{flex:1;display:flex;flex-direction:column;min-height:0}
+.canvasWrap{flex:1;overflow:auto;padding:20px 28px 28px;min-height:300px;background-color:var(--color-surface-variant);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.4px);background-size:16px 16px}
+.fmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 auto 10px;font-size:12px;color:var(--color-on-surface-variant)}
+.fmeta b{color:var(--color-on-surface);font-weight:500}
+.frame{margin:0 auto;min-height:calc(100% - 30px);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:48px 32px;box-shadow:var(--shadow-1);transition:width .25s var(--ease)}
+.frame.vp{align-items:flex-start}
+.frame.bg-surface{background:var(--color-surface)}
+.frame.bg-variant{background:var(--color-surface-variant);box-shadow:inset 0 0 0 1px var(--color-outline)}
+.frame.bg-grid{background-color:var(--color-surface);background-image:linear-gradient(45deg,rgb(128 128 128 / .12) 25%,transparent 25%,transparent 75%,rgb(128 128 128 / .12) 75%),linear-gradient(45deg,rgb(128 128 128 / .12) 25%,transparent 25%,transparent 75%,rgb(128 128 128 / .12) 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.frame>.fit{width:100%;display:flex;justify-content:center}
+.controls{background:var(--color-surface);border-top:1px solid var(--color-outline);max-height:42vh;overflow:auto}
+.controls h3{position:sticky;top:0;z-index:1;margin:0;padding:0 8px 0 20px;min-height:48px;font-size:14px;font-weight:500;border-bottom:1px solid var(--color-outline);display:flex;justify-content:space-between;align-items:center;background:var(--color-surface)}
+.controls h3 span{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary)}
+.controls h3 svg{width:14px;height:14px;fill:currentColor}
+.controls h3 button{border:0;background:none;color:var(--color-primary);cursor:pointer;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.controls h3 button:hover{background:var(--color-primary-container)}
+.controls h3 button svg{width:12px;height:12px}
+.ctable{width:100%;border-collapse:collapse;font-size:14px}
+.ctable th,.ctable td{text-align:left;padding:8px 20px;border-bottom:1px solid var(--color-outline);vertical-align:middle}
+.ctable th{font-weight:500;width:24%}
+.ctable th code{font-size:13px;color:var(--color-on-surface)}
+.ctable td.d{color:var(--color-on-surface-variant);font-size:13px}
+.ctable input[type=text],.ctable select{height:44px;border:1px solid var(--color-outline);border-radius:4px;padding:0 12px;width:min(100%,300px);background:var(--color-surface);color:var(--color-on-surface);font-size:16px;transition:border-color .15s}
+.ctable input[type=text]:hover,.ctable select:hover{border-color:var(--color-secondary)}
+.ctable input[type=text]:focus,.ctable select:focus{outline:none;border-color:var(--color-secondary);box-shadow:inset 0 0 0 1px var(--color-secondary)}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;color:var(--color-on-surface-variant)}
+.sw input{appearance:none;width:44px;height:24px;border-radius:12px;background:var(--color-surface-container);box-shadow:inset 0 0 0 1px var(--color-outline);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--color-surface);box-shadow:0 1px 2px rgb(0 0 0 / .3);transition:transform .15s var(--ease)}
+.sw input:checked{background:var(--color-primary);box-shadow:none}.sw input:checked::after{transform:translateX(20px)}
+.sw input:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+@media (max-width:600px){.ctable td.d{display:none}.ctable th{width:40%}.ctable th,.ctable td{padding:8px 12px}.canvasWrap{padding:12px}.frame{padding:24px 16px}}
+</style>
+
+<style>
+/* Docs */
+.doc{max-width:1000px;width:100%;margin:0 auto;padding:40px 40px 96px}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1;padding:7px 12px;border-radius:999px;background:var(--color-primary-container);color:var(--color-on-primary-container);font-weight:500}
+.pill.o{background:var(--color-surface);color:var(--color-on-surface-variant);box-shadow:inset 0 0 0 1px var(--color-outline);font-weight:400}
+.pill svg{width:11px;height:11px;fill:currentColor}
+.doc h1{font-size:clamp(36px,4.6vw,52px);line-height:1.06;font-weight:300;margin:0 0 14px;letter-spacing:-.01em}
+.doc .lede{font-size:18px;line-height:1.55;max-width:64ch;margin:0 0 28px}
+.doc h2{font-size:24px;line-height:1.25;margin:52px 0 16px;font-weight:400}
+.doc h3{font-size:16px;margin:0 0 8px;font-weight:500}
+.doc p,.doc li{max-width:70ch}
+.doc p a,.doc li a{color:var(--color-primary)}
+.doc code{background:var(--color-surface-container);padding:1px 5px;border-radius:4px;font-size:.88em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.box{background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;padding:20px 22px}
+.box ul{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}
+.box li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+.box li svg{margin-top:4px;width:14px;height:14px}
+.use li svg{fill:var(--color-on-secondary-container)}.nouse li svg{fill:var(--color-error)}
+.box h3{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.hero-spec{background:var(--color-surface);border:1px solid var(--color-outline);border-radius:16px;min-height:220px;display:flex;align-items:center;justify-content:center;padding:40px 24px;background-image:radial-gradient(var(--dot) 1.1px,transparent 1.4px);background-size:16px 16px;position:relative}
+.hero-spec .open{position:absolute;right:12px;top:12px}
+.specimens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.spec{background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.spec .show{padding:24px 16px;display:flex;align-items:center;justify-content:center;min-height:124px;flex:1}
+.spec .cap{padding:10px 14px;font-size:13px;border-top:1px solid var(--color-outline);background:var(--color-surface-container);font-weight:500}
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.dd{background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;overflow:hidden}
+.dd .show{padding:28px 20px;display:flex;justify-content:center;align-items:center;min-height:140px}
+.dd p{margin:0;padding:12px 16px 14px;border-top:3px solid;font-size:14px}
+.dd p b{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.dd p b svg{width:13px;height:13px;fill:currentColor}
+.dd.do p{border-color:var(--color-on-secondary-container)}.dd.do p b{color:var(--color-on-secondary-container)}
+.dd.dont p{border-color:var(--color-error)}.dd.dont p b{color:var(--color-error)}
+.anat{counter-reset:a;list-style:none;padding:0;display:grid;gap:10px}
+.anat li{counter-increment:a;display:flex;gap:12px;align-items:baseline}
+.anat li::before{content:counter(a);width:24px;height:24px;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.a11y{display:grid;gap:10px;padding:0;list-style:none}
+.a11y li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;max-width:none}
+.a11y li span{width:28px;height:28px;border-radius:50%;background:var(--color-primary-container);color:var(--color-primary);display:flex;align-items:center;justify-content:center}
+.a11y li span svg{width:13px;height:13px;fill:currentColor}
+.code{position:relative;background:var(--code-bg);color:#e8e9f0;border-radius:12px;margin:0}
+.code pre{margin:0;padding:20px;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code button{position:absolute;top:10px;right:10px;height:36px;padding:0 12px;border:1px solid rgb(255 255 255 / .25);background:rgb(255 255 255 / .08);color:#fff;border-radius:8px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.code button:hover{background:rgb(255 255 255 / .16)}
+.code button svg{width:12px;height:12px;fill:currentColor}
+.codetabs{margin-bottom:10px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;background:var(--color-surface)}
+.tbox{border:1px solid var(--color-outline);border-radius:12px;overflow:auto;background:var(--color-surface)}
+table.t th,table.t td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--color-outline);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t th{font-weight:500;background:var(--color-surface-container);font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.pass{background:var(--color-secondary-container);color:var(--color-on-secondary-container)}.badge.large{background:var(--warn-bg);color:var(--warn-ink)}.badge.fail{background:var(--color-error-container);color:var(--fail-ink)}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--color-on-surface-variant)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.chipBtn{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--color-outline);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--color-surface);transition:transform .15s var(--ease),box-shadow .15s}
+.chipBtn:hover{transform:translateY(-2px);box-shadow:var(--shadow-1)}
+.chipBtn:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.chipBtn .c{height:72px}
+.chipBtn .m{padding:10px 12px;font-size:13px;line-height:1.4;color:var(--color-on-surface)}
+.chipBtn .m b{display:block;font-weight:500;font-size:14px}
+.chipBtn .m code{color:var(--color-on-surface-variant);font-size:12px;background:none;padding:0}
+.chipBtn .bd{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.bigsw{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:120px 120px;gap:12px;margin-bottom:10px}
+.bigsw button{all:unset;cursor:pointer;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;transition:transform .15s var(--ease)}
+.bigsw button:hover{transform:translateY(-2px)}
+.bigsw button:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+.bigsw b{font-size:18px;font-weight:500}
+.bigsw button:first-child{grid-row:span 2}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--color-outline)}
+.trow .meta{font-size:13px;color:var(--color-on-surface-variant);text-align:right;white-space:nowrap}
+.trow .meta b{color:var(--color-on-surface);font-weight:500}
+.scale{display:grid;gap:10px}
+.scale div{display:grid;grid-template-columns:8em 3.5em minmax(0,1fr);align-items:center;gap:12px;font-size:14px}
+.scale i{display:block;height:20px;background:var(--color-primary);border-radius:4px}
+.radii{display:flex;flex-wrap:wrap;gap:20px}
+.radii div{text-align:center;font-size:13px}
+.radii i{display:block;width:96px;height:96px;border:2px solid var(--color-primary);background:var(--color-primary-container);margin-bottom:8px}
+.elev{display:flex;flex-wrap:wrap;gap:28px;padding:32px;background:var(--color-surface-variant);border-radius:16px;border:1px solid var(--color-outline)}
+.elev div{width:190px;height:120px;background:var(--color-surface);border-radius:12px;padding:16px;font-size:13px}
+.elev b{font-weight:500;display:block;font-size:15px;margin-bottom:4px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.icons button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:var(--color-on-surface-variant);text-align:center}
+.icons button:hover{border-color:var(--color-primary);color:var(--color-primary)}
+.icons button:focus-visible{outline:2px solid var(--color-primary)}
+.icons svg{width:20px;height:20px;fill:var(--color-primary)}
+/* intro */
+.hero{background:var(--nav-bg);color:var(--nav-ink);border-radius:20px;padding:40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255 / .09) 1.1px,transparent 1.4px);background-size:16px 16px;pointer-events:none}
+.hero>*{position:relative}
+:root[data-theme=dark] .hero{box-shadow:inset 0 0 0 1px var(--color-outline)}
+.hero h1{color:var(--nav-ink)}
+.hero .lede{color:var(--nav-mute);margin-bottom:22px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero .ctas a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px}
+.hero .ctas a.p{background:var(--green-100);color:#1b246c}
+.hero .ctas a.s{color:var(--nav-ink);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .35)}
+.hero .ctas a:hover{filter:brightness(1.08)}
+.hero .ctas svg{width:13px;height:13px;fill:currentColor}
+.stack{display:grid;gap:12px;transform:rotate(-2deg)}
+.stack .row2{display:flex;gap:8px;flex-wrap:wrap}
+.stack .af-card{max-width:none;box-shadow:0 12px 32px rgb(0 0 0 / .3)}
+.stack .af-ban{max-width:none;box-shadow:0 8px 24px rgb(0 0 0 / .25)}
+.stack small{color:var(--nav-mute);font-size:12px;transform:rotate(2deg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.stats div{background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;padding:16px 18px}
+.stats b{display:block;font-size:40px;font-weight:300;line-height:1.1;color:var(--color-primary)}
+.stats span{font-size:13px;color:var(--color-on-surface-variant)}
+.princ{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.princ div{background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;padding:22px}
+.princ i{font-style:normal;font-size:48px;font-weight:300;line-height:1;display:block;color:var(--color-primary);margin-bottom:12px}
+.princ h3{font-size:18px}
+.princ p{margin:0;color:var(--color-on-surface-variant)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;padding:14px 16px;max-width:none}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--color-secondary-container);color:var(--color-on-secondary-container);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.tiles a{display:flex;flex-direction:column;gap:6px;background:var(--color-surface);border:1px solid var(--color-outline);border-radius:12px;padding:20px;color:var(--color-on-surface);text-decoration:none;transition:border-color .15s,transform .15s var(--ease)}
+.tiles a:hover{border-color:var(--color-primary);transform:translateY(-2px)}
+.tiles a .ti{width:36px;height:36px;border-radius:18px;background:var(--color-primary-container);color:var(--color-primary);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.tiles a .ti svg{width:15px;height:15px;fill:currentColor}
+.tiles a b{font-weight:500;font-size:16px}
+.tiles a span{font-size:14px;color:var(--color-on-surface-variant)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:28px}.stack{transform:none}.stack small{transform:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bigsw{grid-template-columns:1fr 1fr;grid-template-rows:110px 110px 110px}.bigsw button:first-child{grid-row:auto;grid-column:span 2}}
+@media (max-width:600px){.doc{padding:24px 16px 72px}}
+</style>
+
+<style>
+/* AppFit components (mirroring appfit-prototype CSS) */
+.af-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:16px;border:1px solid transparent;border-radius:var(--r-s);font:500 16px/1 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .1s}
+.af-btn:active:not(:disabled){transform:scale(.97)}
+.af-btn.large{min-height:56px}.af-btn.medium{padding:12px 16px;font-size:14px}.af-btn.block{width:100%}
+.af-btn.primary{background:var(--color-primary);color:var(--color-on-primary)}
+.af-btn.primary:hover:not(:disabled){background:var(--color-primary-030)}
+.af-btn.outline{background:var(--color-surface);border-color:var(--color-outline);color:var(--color-on-surface)}
+.af-btn.outline:hover:not(:disabled),.af-btn.outline[aria-pressed=true]{background:var(--color-primary-container);border-color:var(--color-primary);color:var(--color-primary)}
+.af-btn.text{min-height:44px;padding:4px 16px;background:transparent;color:var(--color-primary)}
+.af-btn.text:hover:not(:disabled){background:var(--color-primary-container)}
+.af-btn.tonal{background:var(--color-primary-container);color:var(--color-primary)}
+.af-btn.tonal:hover:not(:disabled){border-color:var(--color-primary)}
+.af-btn.danger{background:var(--color-error);color:var(--color-on-error)}
+.af-btn.danger:hover:not(:disabled){background:var(--red-110)}
+.af-btn:disabled{cursor:not-allowed;background:var(--color-disabled-container);border-color:var(--color-outline);color:var(--color-on-disabled)}
+.af-btn.text:disabled{background:transparent;border-color:transparent}
+.af-btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.af-btn.loading{cursor:progress}.af-btn.loading .lbl{opacity:0}
+.af-btn .lbl{display:inline-flex;align-items:center;gap:8px}
+.af-btn .spin{position:absolute;inset:0;margin:auto;width:20px;height:20px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:afspin .7s linear infinite}
+@keyframes afspin{to{transform:rotate(360deg)}}
+.af-btn.force-hover.primary{background:var(--color-primary-030)}
+.af-btn.force-hover.outline{background:var(--color-primary-container);border-color:var(--color-primary);color:var(--color-primary)}
+.af-btn.force-focus{outline:2px solid var(--color-primary);outline-offset:2px}
+
+.af-tf{display:flex;flex-direction:column;width:100%;max-width:360px}
+.af-tf .box{position:relative;display:flex;align-items:center;min-height:56px;background:var(--color-surface);border:1px solid var(--color-outline);border-radius:var(--r-xs);transition:border-color .15s var(--ease)}
+.af-tf input{flex:1;min-width:0;height:54px;padding:0 16px;border:0;background:transparent;font-size:16px;color:var(--color-on-surface);outline:none}
+.af-tf label{position:absolute;left:12px;top:50%;padding:0 4px;background:var(--color-surface);color:var(--color-on-surface-variant);font-size:16px;line-height:1;pointer-events:none;transform:translateY(-50%);transform-origin:left center;transition:transform .15s var(--ease),color .15s}
+.af-tf .box:focus-within label,.af-tf .box.filled label{transform:translateY(-38px) scale(.75)}
+.af-tf .box:hover:not(.dis,.err,:focus-within),.af-tf .box.force-hover{border-color:var(--color-secondary)}
+.af-tf .box:focus-within,.af-tf .box.force-focus{border-color:var(--color-secondary);box-shadow:inset 0 0 0 1px var(--color-secondary)}
+.af-tf .box:focus-within label,.af-tf .box.force-focus label{color:var(--color-on-secondary-container)}
+.af-tf .box.err{border-color:var(--color-error);box-shadow:inset 0 0 0 1px var(--color-error)}
+.af-tf .box.err label{color:var(--color-error)}
+.af-tf .box.dis{background:var(--color-disabled-container)}
+.af-tf .box.dis label{background:transparent;color:var(--color-on-disabled)}
+.af-tf .box.dis input{color:var(--color-on-disabled)}
+.af-tf .rev{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:6px;border:0;background:none;border-radius:50%;color:var(--color-on-surface-variant);cursor:pointer;font-size:16px}
+.af-tf .rev:hover{background:var(--color-surface-container)}
+.af-tf .rev:focus-visible{outline:2px solid var(--color-primary)}
+.af-tf .sup{display:flex;gap:6px;align-items:center;margin:4px 16px 0;font-size:12px;color:var(--color-on-surface-variant)}
+.af-tf .sup.err{color:var(--color-error)}
+.af-tf select{flex:1;height:54px;padding:0 44px 0 16px;border:0;background:transparent;font-size:16px;color:var(--color-on-surface);appearance:none;outline:none;cursor:pointer}
+.af-tf .box.lead select{padding-left:48px}
+.af-tf .leadI{position:absolute;left:14px;display:flex;align-items:center;color:var(--color-primary);pointer-events:none}
+.af-tf .chev{position:absolute;right:16px;pointer-events:none;color:var(--color-on-surface-variant);font-size:14px;display:flex}
+.af-tf.sel label{transform:translateY(-38px) scale(.75)}
+
+.af-code{display:flex;flex-direction:column;gap:6px;max-width:360px;width:100%}
+.af-code .lab{font-size:14px;color:var(--color-on-surface-variant)}
+.af-code .wrap{position:relative}
+.af-code input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;letter-spacing:2em;cursor:text}
+.af-code .cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;pointer-events:none}
+.af-code .cells span{height:56px;border:1px solid var(--color-outline);border-radius:var(--r-xs);display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--color-surface)}
+.af-code .cells span.cur{border-color:var(--color-secondary);box-shadow:inset 0 0 0 1px var(--color-secondary)}
+.af-code.err .cells span{border-color:var(--color-error)}
+.af-code.dis .cells span{background:var(--color-disabled-container);color:var(--color-on-disabled)}
+.af-code .msg{font-size:12px;color:var(--color-error);display:flex;gap:6px;align-items:center}
+
+.af-ban{display:flex;gap:8px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-s);font-size:14px;line-height:1.4;max-width:420px;width:100%}
+.af-ban.error{background:var(--color-error-container);color:var(--color-on-error-container)}
+.af-ban.success{background:var(--color-secondary-container);color:var(--color-on-secondary-container)}
+.af-ban.info{background:var(--color-primary-container);color:var(--color-on-primary-container)}
+.af-ban.compact{padding:6px 10px;font-size:12px;border-radius:var(--r-xs);align-items:center}
+.af-ban svg.i{margin-top:2px}.af-ban.compact svg.i{margin-top:0}
+
+.af-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 8px;font-size:12px;background:var(--color-surface);color:var(--color-on-surface);border:1px solid var(--color-outline);border-radius:var(--r-xs);cursor:pointer;transition:background-color .15s,border-color .15s}
+.af-chip.pill{min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--color-on-surface-variant)}
+.af-chip:hover{border-color:var(--color-primary)}
+.af-chip[aria-checked=true],.af-chip[aria-pressed=true]{color:var(--color-primary);background:var(--color-primary-container);border-color:var(--color-primary-container)}
+.af-chip.pill[aria-checked=true]{border-color:var(--color-primary)}
+.af-chip:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.af-chip:disabled{cursor:not-allowed;color:var(--color-on-disabled);background:var(--color-disabled-container)}
+
+.af-row{display:flex;align-items:center;gap:12px;padding:16px;background:var(--color-surface);border:1px solid var(--color-outline);border-radius:var(--r-m);color:var(--color-on-surface);text-decoration:none;width:100%;max-width:420px;transition:border-color .15s}
+.af-row:hover{border-color:var(--color-primary)}
+.af-row:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.af-row .ic{color:var(--color-primary);font-size:16px;display:flex}
+.af-row.team .ic{color:var(--color-tertiary)}
+.af-row .tx{flex:1;display:flex;flex-direction:column}
+.af-row .nm{font-size:16px;font-weight:500}
+.af-row .st{font-size:14px;color:var(--color-on-surface-variant)}
+.af-row .cv{color:var(--color-on-surface-variant);font-size:14px;display:flex}
+
+.af-card{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--color-surface);border:1px solid var(--color-outline);border-radius:var(--r-m);width:100%;max-width:340px;color:var(--color-on-surface);text-decoration:none}
+.af-card:hover{border-color:var(--color-primary)}
+.af-card:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.af-card .hd{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500}
+.af-card .hd .ic{color:var(--color-primary);display:flex}.af-card .hd .cv{margin-left:auto;color:var(--color-on-surface-variant);display:flex}
+.af-card .val{font-size:30px;font-weight:300;line-height:1.2}
+.af-card svg.ch{width:100%;height:84px;display:block}
+.af-card .tr{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--color-on-surface-variant)}
+.af-card .tr .up{color:var(--color-on-secondary-container)}.af-card .tr .dn{color:var(--color-error)}
+.af-card.err{background:var(--color-surface-container)}
+.af-card.loading .val,.af-card.loading .tr,.af-card.loading svg.ch{border-radius:6px;background:linear-gradient(90deg,var(--color-surface-container) 30%,var(--color-outline) 50%,var(--color-surface-container) 70%);background-size:300% 100%;animation:afsh 1.4s ease infinite;color:transparent}
+.af-card.loading svg.ch *{visibility:hidden}
+@keyframes afsh{to{background-position:-150% 0}}
+
+.af-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--sky);color:#fff;font-weight:500;flex:none}
+.af-av.brand{background:var(--color-primary);color:var(--color-on-primary)}
+
+.af-nav{background:var(--color-inverse-surface);color:var(--color-on-inverse-surface);width:280px;max-width:100%;padding:20px 16px;border-radius:var(--r-s);display:flex;flex-direction:column;gap:6px}
+.af-nav .lg{display:flex;align-items:center;gap:6px;height:30px;margin:0 4px 18px}.af-nav .lg svg{height:30px;width:auto}
+.af-nav a{display:flex;align-items:center;gap:20px;min-height:48px;padding:0 12px;border-radius:24px;color:inherit;text-decoration:none;font-size:14px}
+.af-nav a .ic{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:16px;font-size:16px}
+.af-nav a:hover{color:var(--green-100)}
+.af-nav a[aria-current=page]{color:var(--green-100)}
+.af-nav a[aria-current=page] .ic{background:var(--color-inverse-surface-dim)}
+.af-nav a:focus-visible{outline:2px solid var(--green-100);outline-offset:-2px}
+
+.af-dlgWrap{position:relative;width:100%;max-width:560px;min-height:300px;border-radius:var(--r-s);background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.af-dlgWrap::before{content:'Page behind the dialog';position:absolute;top:12px;left:14px;font-size:12px;color:rgb(255 255 255 / .8)}
+.af-dlg{background:var(--color-surface);color:var(--color-on-surface);border-radius:var(--r-l);box-shadow:var(--shadow-2);padding:24px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+.af-dlg h4{margin:0;font-size:24px;font-weight:400}
+.af-dlg p{margin:0;font-size:14px;color:var(--color-on-surface-variant);line-height:1.5}
+.af-dlg .act{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}
+
+/* patterns */
+.af-pat{width:100%;display:flex;justify-content:center}
+.af-signin{background:var(--color-surface);width:100%;max-width:600px;padding:32px;border-radius:var(--r-s);display:flex;flex-direction:column;gap:20px;box-shadow:var(--shadow-1)}
+.af-signin h4,.af-onb h4{margin:0;font-size:32px;font-weight:300;text-align:center;line-height:1.2}
+.af-signin .af-tf{max-width:none}
+.af-signin .lnk,.af-onb .lnk{color:var(--color-primary);font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer;padding:8px 0;align-self:flex-start}
+.af-signin .lnk.c{align-self:center}
+.af-onb{background:var(--color-surface);width:100%;max-width:720px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.af-onb fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.af-onb legend{font-size:14px;font-weight:500;margin-bottom:12px;padding:0}
+.af-onb .chips{display:flex;flex-wrap:wrap;gap:8px}
+.af-empty{width:100%;max-width:820px;display:flex;flex-direction:column;gap:12px;padding:8px}
+.af-empty h4{margin:0;font-size:28px;font-weight:300}
+.af-empty h5{margin:16px 0 0;font-size:16px;font-weight:500}
+.af-empty p{margin:0;font-size:12px;color:var(--color-on-surface-variant)}
+.af-empty .af-btn{width:100%}
+@media (max-width:600px){.af-signin,.af-onb{padding:20px}}
+</style>
+
+<script>
+{
+const ICONS=__ICONS__;
+const LOGOMARK=`__LOGOMARK__`,WORDMARK=`__WORDMARK__`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,cls='i')=>{const d=ICONS[n];return d?`<svg class="${cls}" viewBox="0 0 ${d[0]} ${d[1]}" aria-hidden="true" focusable="false"><path d="${d[2]}"/></svg>`:''};
+let uid=0;const nid=p=>`${p}${++uid}`;
+
+/* ---------- color math ---------- */
+const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const lum=h=>{const[r,g,b]=hexRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const badge=r=>r>=4.5?`<span class="badge pass">AA ${r.toFixed(2)}</span>`:r>=3?`<span class="badge large">AA large ${r.toFixed(2)}</span>`:`<span class="badge fail">Fail ${r.toFixed(2)}</span>`;
+
+/* ---------- tokens ---------- */
+const ROLES=[
+ ['Primary','primary','#4152d8','#63b6ff','Buttons, links, selected states, chart lines.'],
+ ['On primary','on-primary','#ffffff','#1b246c','Text and icons on primary.'],
+ ['Primary container','primary-container','#eceefb','#101021','Selected chips, tonal buttons, hovers.'],
+ ['On primary container','on-primary-container','#212985','#92ccff','Text on primary container.'],
+ ['Primary 030','primary-030','#2e39a6','#4d8ad3','Primary button hover.'],
+ ['Secondary','secondary','#11cb77','#13e27f','Focus ring on fields, positive trends, nav hover.'],
+ ['Secondary container','secondary-container','#e7fcf2','#042d41','Success banners.'],
+ ['On secondary container','on-secondary-container','#0a7159','#11cb77','Success text, up trends, focused labels.'],
+ ['Tertiary','tertiary','#8d91b5','#8d91b5','Team metric icons. Decorative only.'],
+ ['Surface','surface','#ffffff','#1c1c2c','Cards, fields, sheets.'],
+ ['Surface variant','surface-variant','#f4f4f8','#101021','Page background.'],
+ ['Surface container','surface-container','#f1f2f8','#292938','Error cards, hover fills.'],
+ ['Inverse surface','inverse-surface','#1b246c','#030315','Side navigation, top bar.'],
+ ['On surface','on-surface','#000000','#f2f2f2','Body text and headings.'],
+ ['On surface variant','on-surface-variant','#666666','#b2b2b2','Secondary text, helper text, chevrons.'],
+ ['Outline','outline','#e5e5e5','#353544','Card and field borders.'],
+ ['Disabled container','disabled-container','#f2f2f2','#292938','Disabled fills.'],
+ ['On disabled','on-disabled','#b2b2b2','#666666','Disabled text.'],
+ ['Error','error','#da0000','#de1a1a','Errors, destructive actions.'],
+ ['Error container','error-container','#fbe5e5','#2c0028','Error banners.'],
+];
+const PALETTES={
+ 'Indigo':[['005','#f5f6fd'],['010','#eceefb'],['020','#d9dcf7'],['030','#7a86e4'],['100','#4152d8'],['130','#2e39a6'],['150','#212985'],['200','#000032']],
+ 'Dark blue':[['005','#f4f4f8'],['010','#e8e9f0'],['020','#d1d3e2'],['050','#8d91b5'],['075','#545b91'],['100','#1b246c'],['130','#13194c'],['150','#0e1236'],['200','#000032']],
+ 'Green':[['010','#e7fcf2'],['030','#b8f6d9'],['050','#89f1bf'],['070','#5aeba5'],['100','#13e27f'],['110','#11cb77'],['120','#0fb570'],['150','#0a7159'],['180','#042d41']],
+ 'Sky blue':[['010','#eff8ff'],['030','#d0e9ff'],['050','#b1dbff'],['070','#92ccff'],['100','#63b6ff'],['130','#4d8ad3'],['150','#3f6db5'],['190','#22337b']],
+ 'Red':[['010','#fbe5e5'],['050','#ed8080'],['075','#e34040'],['100','#da0000'],['110','#c40005'],['150','#6d0019'],['180','#2c0028']],
+ 'Tinted gray':[['005','#f1f2f8'],['010','#e6e6e8'],['020','#cdcdd0'],['050','#81818a'],['075','#424250'],['085','#292938'],['090','#1c1c2c'],['095','#101021'],['100','#030315']],
+ 'Black':[['005','#f2f2f2'],['010','#e5e5e5'],['020','#cccccc'],['030','#b2b2b2'],['050','#808080'],['060','#666666'],['080','#333333'],['090','#1a1a1a'],['100','#000000']],
+};
+const TYPE=[
+ ['Display large','57','64','Light 300','M3/display/large'],['Display medium','45','52','Light 300','M3/display/medium'],['Display small','30','36','Light 300','M3/display/small'],
+ ['Headline large','32','40','Light 300','M3/headline/large'],['Headline medium','28','36','Light 300','M3/headline/medium'],['Headline small','24','32','Regular 400','M3/headline/small'],
+ ['Title large','20','28','Regular 400','M3/title/large'],['Title medium','16','24','Medium 500','M3/title/medium'],['Title small','14','20','Medium 500','M3/title/small'],
+ ['Body large','16','24','Regular 400','M3/body/large'],['Body medium','14','20','Regular 400','M3/body/medium'],['Body small','12','16','Regular 400','M3/body/small'],
+ ['Label large','14','20','SemiBold 600','M3/label/large'],['Label medium','12','16','SemiBold 600','M3/label/medium'],['Label small','11','16','SemiBold 600','M3/label/small'],
+];
+const SPACE=[['xxs',4],['xs',8],['s',12],['m',16],['l',20],['xl',24],['xxl',32],['3xl',48],['4xl',64]];
+const RADII=[['xs',4,'Text fields, chips'],['s',8,'Buttons, banners'],['m',12,'Cards, metric rows'],['l',16,'Sheets, dialogs'],['full',999,'Avatars, onboarding chips']];
+
+/* ---------- component renderers ---------- */
+const spark=(up=true)=>{const pts=up?[60,58,59,57,50,40,30,22,28,40]:[20,24,22,30,34,40,46,52,55,60];const w=300,h=84,st=w/(pts.length-1);let d=pts.map((y,i)=>`${i?'L':'M'}${(i*st).toFixed(1)} ${y}`).join(' ');const g=nid('g');return`<svg class="ch" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--color-primary)" stop-opacity=".28"/><stop offset="1" stop-color="var(--color-primary)" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#${g})"/><path d="${d}" fill="none" stroke="var(--color-primary)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+const R={
+ button:p=>{const icon=p.leadingIcon&&p.leadingIcon!=='none'?ic(p.leadingIcon):'';const cls=['af-btn',p.variant,p.size,p.block&&'block',p.loading&&'loading',p._force].filter(Boolean).join(' ');return`<button type="button" class="${cls}" ${p.disabled?'disabled':''} ${p.loading?'aria-busy="true"':''}>${p.loading?'<span class="spin" aria-hidden="true"></span>':''}<span class="lbl">${icon}${esc(p.children)}</span></button>`},
+ textfield:p=>{const id=nid('tf'),sid=id+'s';const filled=p.value!=='';const sup=p.error||p.hint;const type=p.type==='password'&&!p._revealed?'password':'text';return`<div class="af-tf"><div class="box ${filled?'filled':''} ${p.error?'err':''} ${p.disabled?'dis':''} ${p._force||''}"><input id="${id}" type="${type}" value="${esc(p.value)}" ${p.disabled?'disabled':''} ${p.error?'aria-invalid="true"':''} ${sup?`aria-describedby="${sid}"`:''} data-bind="value" autocomplete="off"><label for="${id}">${esc(p.label)}</label>${p.type==='password'&&p.revealable?`<button type="button" class="rev" data-act="reveal" aria-label="${p._revealed?'Hide password':'Show password'}" aria-pressed="${!!p._revealed}" ${p.disabled?'disabled':''}>${ic(p._revealed?'eye-slash':'eye')}</button>`:''}</div>${sup?`<p id="${sid}" class="sup ${p.error?'err':''}">${p.error?ic('triangle-exclamation'):''}${esc(sup)}</p>`:''}</div>`},
+ select:p=>{const id=nid('sf'),sid=id+'s';const opts=['Matt Reyes (you)','Priya Natarajan','Johnny Appleseed'];const lead=p.leading==='avatar'?R.avatar({name:p.value,size:24,tone:'sky'}):p.leading==='icon'?ic('chart-line'):'';return`<div class="af-tf sel"><div class="box ${lead?'lead':''} ${p.error?'err':''} ${p.disabled?'dis':''}">${lead?`<span class="leadI">${lead}</span>`:''}<select id="${id}" data-bind="value" ${p.disabled?'disabled':''} ${p.error?`aria-invalid="true" aria-describedby="${sid}"`:''}>${opts.map(o=>`<option ${o===p.value?'selected':''}>${esc(o)}</option>`).join('')}</select><label for="${id}">${esc(p.label)}</label><span class="chev">${ic('chevron-down')}</span></div>${p.error?`<p id="${sid}" class="sup err">${ic('triangle-exclamation')}${esc(p.error)}</p>`:''}</div>`},
+ code:p=>{const id=nid('ci');const v=(p.value||'').replace(/\D/g,'').slice(0,6);return`<div class="af-code ${p.error?'err':''} ${p.disabled?'dis':''}"><label class="lab" for="${id}">${esc(p.label)}</label><div class="wrap"><div class="cells" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<span class="${i===v.length&&!p.disabled?'cur':''}">${v[i]||''}</span>`).join('')}</div><input id="${id}" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="${v}" data-bind="value" ${p.disabled?'disabled':''} ${p.error?`aria-invalid="true" aria-describedby="${id}e"`:''}></div>${p.error?`<p class="msg" id="${id}e">${ic('triangle-exclamation')}${esc(p.error)}</p>`:''}</div>`},
+ banner:p=>{const I={error:'triangle-exclamation',success:'circle-check',info:'circle-info'};return`<div class="af-ban ${p.tone} ${p.compact?'compact':''}" role="${p.tone==='error'?'alert':'status'}">${p.icon?ic(I[p.tone]):''}<span>${esc(p.children)}</span></div>`},
+ chip:p=>`<button type="button" class="af-chip ${p.style==='pill'?'pill':''}" role="${p.style==='pill'?'radio':'button'}" ${p.style==='pill'?`aria-checked="${!!p.selected}"`:`aria-pressed="${!!p.selected}"`} data-act="chip" ${p.disabled?'disabled':''}>${p.selected&&p.style!=='pill'?ic('check'):''}${esc(p.label)}</button>`,
+ row:p=>`<a href="#components-metric-list-item" class="af-row ${p.team?'team':''}" data-noroute><span class="ic">${ic(p.icon)}</span><span class="tx"><span class="nm">${esc(p.name)}</span>${p.status?`<span class="st">${esc(p.status)}</span>`:''}</span><span class="cv">${ic('chevron-right')}</span></a>`,
+ card:p=>p.state==='error'?`<div class="af-card err"><div class="hd"><span class="ic" style="color:var(--color-tertiary)">${ic('users')}</span>${esc(p.name)}<span class="cv">${ic('chevron-right')}</span></div><div class="val">- -</div>${R.banner({tone:'error',compact:true,icon:true,children:'Something went wrong'})}</div>`:`<a href="#components-metric-card" data-noroute class="af-card ${p.state==='loading'?'loading':''}" ${p.state==='loading'?'aria-busy="true"':''}><div class="hd"><span class="ic">${ic('users')}</span>${esc(p.name)}<span class="cv">${ic('chevron-right')}</span></div><div class="val">${esc(p.value)}</div>${spark(p.trend==='up')}<div class="tr">${p.trend==='up'?`<span class="up">${ic('arrow-trend-up')}</span>`:`<span class="dn">${ic('arrow-trend-down')}</span>`}${esc(p.trendText)}</div></a>`,
+ avatar:p=>{const s=+p.size||34;return`<span class="af-av ${p.tone==='brand'?'brand':''}" role="img" aria-label="${esc(p.name)}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`},
+ nav:p=>{const items=[['Metrics','chart-column'],['Summary','chart-line'],['Activity','bell'],['Connectors','code-branch'],['Goals','bullseye'],['Settings','gear']];return`<nav class="af-nav" aria-label="Main (preview)"><span class="lg" role="img" aria-label="AppFit">${LOGOMARK}${WORDMARK}</span>${items.map(([n,i])=>`<a href="#components-side-navigation" data-noroute data-act="nav" data-v="${n}" ${n===p.current?'aria-current="page"':''}><span class="ic">${ic(i)}</span>${n}</a>`).join('')}</nav>`},
+ dialog:p=>{const t=nid('dt');return`<div class="af-dlgWrap"><div class="af-dlg" role="dialog" aria-modal="false" aria-labelledby="${t}"><h4 id="${t}">${esc(p.title)}</h4><p>${esc(p.description)}</p><div class="act">${R.button({variant:'text',size:'medium',children:'Cancel'})}${R.button({variant:p.destructive?'danger':'primary',size:'medium',children:p.confirm})}</div></div></div>`},
+ signin:p=>`<form class="af-signin" data-act="nosubmit" aria-labelledby="si-h"><h4 id="si-h">Welcome back!</h4>${p.error?R.banner({tone:'error',icon:true,children:'Something went wrong on our end. Try again in a minute.'}):''}${R.textfield({label:'Email Address',value:p.email,type:'text'})}${R.textfield({label:'Password',value:'',type:'password',revealable:true})}<button type="button" class="lnk">Forgot Password?</button>${R.button({variant:'primary',size:'large',block:true,children:'Sign In',loading:p.loading})}<button type="button" class="lnk c">Don't have an account?</button></form>`,
+ onboarding:p=>{const q=[['What\u2019s your company\u2019s age?',['Pre-seed','Seed','Series A','Series B+','Public']],['What\u2019s your company\u2019s industry?',['Gaming','Finance','SaaS','Ecommerce','Other']],['Pick a metric you\u2019d like to focus on.',['Installs','Sign Ups','New Trials']]];return`<div class="af-onb"><h4>Tell Us About Your Product</h4>${q.map(([l,o],qi)=>`<fieldset><legend>${l}</legend><div class="chips" role="radiogroup" aria-label="${esc(l)}">${o.map(x=>R.chip({label:x,style:'pill',selected:(p.answers||{})[qi]===x}).replace('data-act="chip"',`data-act="radio" data-q="${qi}" data-v="${esc(x)}"`)).join('')}</div></fieldset>`).join('')}${R.button({variant:'primary',size:'large',block:true,children:'Continue',disabled:Object.keys(p.answers||{}).length<3})}<p class="note" style="margin:0;text-align:center;color:var(--color-on-surface-variant)">Continue turns on once all three are answered.</p></div>`},
+ empty:p=>`<div class="af-empty"><h4>Metrics</h4><h5>Growth Metrics</h5><p>You haven't added any custom metrics to your project yet. Add one now.</p>${R.button({variant:'tonal',size:'medium',leadingIcon:'gear',children:'Create Team Metric'})}<h5>Standard Metrics</h5><p>You haven't connected any standard metrics to your project yet. Add one now.</p>${R.button({variant:'tonal',size:'medium',leadingIcon:'code-branch',children:'Connect a Data Source'})}</div>`,
+};
+
+/* ---------- snippets (React, real prototype props) ---------- */
+const attr=(k,v,def)=>v===def||v===''||v===false||v==null?'':v===true?` ${k}`:` ${k}="${v}"`;
+const S={
+ button:p=>`<Button${attr('variant',p.variant,'primary')}${attr('size',p.size,'large')}${p.leadingIcon!=='none'?attr('leadingIcon',p.leadingIcon):''}${attr('loading',p.loading)}${attr('disabled',p.disabled)}${attr('block',p.block)}>\n  ${p.children}\n</Button>`,
+ textfield:p=>`<TextField\n  label="${p.label}"${p.type==='password'?'\n  type="password"':''}\n  value={value}\n  onChange={(e) => setValue(e.target.value)}${p.hint?`\n  hint="${p.hint}"`:''}${p.error?`\n  error="${p.error}"`:''}${p.revealable&&p.type==='password'?'\n  revealable':''}${p.disabled?'\n  disabled':''}\n/>`,
+ select:p=>`<SelectField\n  label="${p.label}"\n  value={owner}\n  onChange={setOwner}\n  options={teamMembers}${p.leading!=='none'?`\n  leading={${p.leading==='avatar'?'<Avatar name={owner} size={24} />':'<Icon name="chart-line" />'}}`:''}${p.error?`\n  error="${p.error}"`:''}${p.disabled?'\n  disabled':''}\n/>`,
+ code:p=>`<CodeInput\n  label="${p.label}"\n  value={code}\n  onChange={setCode}\n  onComplete={verify}${p.error?`\n  error="${p.error}"`:''}${p.disabled?'\n  disabled':''}\n/>`,
+ banner:p=>`<Banner tone="${p.tone}"${p.compact?' compact':''}>\n  ${p.children}\n</Banner>`,
+ chip:p=>`<button\n  type="button"\n  className={\`chip\${selected ? ' is-selected' : ''}\`}\n  aria-pressed={selected}\n  onClick={() => setSelected(!selected)}\n>\n  ${p.label}\n</button>`,
+ row:p=>`<MetricListItem\n  metric={{ name: '${p.name}', icon: '${p.icon}'${p.team?', team: true':''} }}${p.status?`\n  status="${p.status}"`:''}\n  to="/metrics/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}"\n/>`,
+ card:p=>`<MetricCard\n  metric={metric}\n  summary={summarize(metric, range)}\n  trend="${p.trendText}"\n  to={\`/metrics/\${metric.id}\`}${p.state==='error'?'\n  error':''}\n/>`,
+ avatar:p=>`<Avatar name="${p.name}"${attr('size',+p.size,34)?` size={${p.size}}`:''}${attr('tone',p.tone,'sky')} />`,
+ nav:()=>`<SideNav />\n// Links come from navItems.js. The current page gets aria-current="page".`,
+ dialog:p=>`<Dialog\n  open={open}\n  onClose={() => setOpen(false)}\n  title="${p.title}"\n  description="${p.description}"\n  actions={\n    <>\n      <Button variant="text" onClick={() => setOpen(false)}>Cancel</Button>\n      <Button${p.destructive?' className="button--danger"':''} onClick={confirm}>${p.confirm}</Button>\n    </>\n  }\n/>`,
+};
+const toHTML=html=>html.replace(/ data-(bind|act|noroute|q|v)(="[^"]*")?/g,'').replace(/<svg[^>]*>.*?<\/svg>/g,'<svg><!-- icon --></svg>');
+
+/* ---------- catalog ---------- */
+const C=[
+ {id:'button',name:'Button',fig:'primary button (9:1334), states sheet buttons (107:15398)',
+  desc:'Buttons start actions. Every AppFit screen has one main action, and that action gets the only primary button.',
+  props:[['children','text','Continue','Label. Use a verb.'],['variant','select','primary','Visual weight',['primary','outline','text','tonal','danger']],['size','select','large','Large is 56px tall, medium is 44px',['large','medium']],['leadingIcon','select','none','Icon before the label',['none','plus','magnifying-glass','user-plus','gear','code-branch']],['loading','bool',false,'Shows a spinner, keeps the width, blocks double submits'],['disabled','bool',false,'Turns the button gray and stops clicks'],['block','bool',false,'Full width, used in forms and sheets']],
+  use:['The one main action on a screen: Sign In, Continue, Create Metric.','Text buttons for low-stakes actions next to a primary: Cancel, Custom.','Tonal for actions inside an empty state: Create Team Metric.'],
+  nouse:['Navigation between pages. Use a link or a nav item.','Two primary buttons side by side. Make one of them text or outline.'],
+  anatomy:['Container: 8px radius, 16px padding','Optional leading icon, 8px gap','Label: title/medium, 16px Medium','Spinner (loading only), centered over the hidden label'],
+  variants:[['Primary',{variant:'primary'}],['Outline',{variant:'outline',children:'Weekly'}],['Text',{variant:'text',children:'Cancel'}],['Tonal',{variant:'tonal',children:'Browse More',leadingIcon:'magnifying-glass'}],['Danger',{variant:'danger',children:'Remove'}],['Medium',{size:'medium',children:'Invite',leadingIcon:'user-plus'}]],
+  states:[['Default',{}],['Hover',{_force:'force-hover'}],['Focus',{_force:'force-focus'}],['Disabled',{disabled:true}],['Loading',{loading:true}],['Selected (outline)',{variant:'outline',children:'Weekly',_force:'force-hover'}]],
+  dd:[[true,'Use one primary per screen.',{children:'Create Metric'}],[false,'Don\u2019t stack two primaries. People can\u2019t tell which one matters.','<div style="display:flex;gap:8px">'+'__TWO__'+'</div>']],
+  a11y:['Native <button>, so Enter and Space work.','Loading sets aria-busy="true" and ignores clicks, but stays focusable so screen readers hear "busy".','Disabled uses the disabled attribute. If people need to know why, say so in text near the button.','Primary #4152D8 with white text is 6.1:1, AA for all sizes.','Press feedback scales to 0.97. It turns off with reduced motion.']},
+ {id:'text-field',r:'textfield',name:'Text field',fig:'Text field (134:16421), states sheet form inputs (103:30172)',
+  desc:'Text fields collect short answers like an email or a metric name. The label sits inside the field and floats onto the border, so it never disappears like a placeholder does.',
+  props:[['label','text','Email Address','Always visible label'],['value','text','','Current value. Type in the canvas too.'],['type','select','text','Password hides the value',['text','password']],['hint','text','Use your work email address','Helper text under the field'],['error','text','','Error message. Replaces the hint.'],['revealable','bool',true,'Show and hide toggle for passwords'],['disabled','bool',false,'Read-only gray field']],
+  use:['Short, free-form answers: names, emails, event names.','Passwords, with the reveal toggle on.'],
+  nouse:['Picking from a known list. Use a select field.','Six-digit codes. Use the code input.'],
+  anatomy:['Container: 56px tall, 1px outline, 4px radius','Floating label: body/large, moves to the border at 75% scale','Input text: 16px so iOS doesn\u2019t zoom','Optional trailing reveal button, 44px target','Supporting text: hint or error with icon'],
+  variants:[['Empty',{}],['Filled',{value:'matt@tallyapp.com'}],['Password',{label:'Password',type:'password',value:'hunter22',hint:'8 characters minimum'}]],
+  states:[['Static',{}],['Hover',{_force:'force-hover'}],['Focused',{_force:'force-focus filled'}],['Inputted text',{value:'matt@tallyapp.com'}],['Error',{value:'matt@tally',error:'Enter a valid email address.'}],['Disabled',{disabled:true,value:'matt@tallyapp.com'}]],
+  dd:[[true,'Say what\u2019s wrong and how to fix it.',{value:'matt@tally',error:'Enter a valid email address.'}],[false,'Don\u2019t use the label as the error. The field loses its name.',{label:'Invalid!',value:'matt@tally',error:'',hint:''}]],
+  a11y:['Real <label for>, never placeholder-only.','Errors set aria-invalid and link the message with aria-describedby.','Validate on blur, not on every keystroke.','The reveal button says "Show password" or "Hide password" and uses aria-pressed.','Focus uses the green secondary border plus a 1px inner ring, so it doesn\u2019t rely on color alone.']},
+ {id:'select-field',r:'select',name:'Select field',fig:'dropdown button (868:87689)',
+  desc:'Select fields pick one option from a list, like a metric owner. They look like text fields so forms stay calm, but use a native select so phones show their own picker.',
+  props:[['label','text','Metric Owner','Floating label'],['value','select','Matt Reyes (you)','Selected option',['Matt Reyes (you)','Priya Natarajan','Johnny Appleseed']],['leading','select','avatar','Leading avatar or icon',['none','avatar','icon']],['error','text','','Error message'],['disabled','bool',false,'Read-only']],
+  use:['Five or more fixed options.','Owner, category, type and data source in the metric editor.'],
+  nouse:['Two to five options people should compare. Use chips.'],
+  anatomy:['Container: same box as text field','Optional leading avatar or icon','Floating label, always raised','Chevron down on the right'],
+  variants:[['With avatar',{}],['With icon',{label:'Metric Category',leading:'icon'}],['Plain',{label:'Metric Type',leading:'none'}]],
+  states:[['Default',{}],['Error',{error:'Pick an owner.'}],['Disabled',{disabled:true}]],
+  dd:[[true,'Use for long lists of known options.',{}],[false,'Don\u2019t hide two choices in a dropdown. Show them as chips.',{label:'Value Format',leading:'none'}]],
+  a11y:['Native <select>: arrow keys, type-ahead and screen readers work with no extra code.','The chevron and leading icon are decorative (aria-hidden).']},
+ {id:'code-input',r:'code',name:'Code input',fig:'Check your email (107:16094), error (107:44764)',
+  desc:'The code input takes the six-digit code from the verify email step. It looks like six boxes but is one real input, so paste and phone autofill work.',
+  props:[['label','text','Enter the 6-digit code we sent you','Label above the boxes'],['value','text','4821','Digits typed so far'],['error','text','','Error message'],['disabled','bool',false,'Locked while verifying']],
+  use:['One-time codes from email or SMS.'],nouse:['Anything longer than 6 characters or with letters.'],
+  anatomy:['Label','Six display boxes (decorative)','One invisible input on top','Error message'],
+  variants:[['Empty',{value:''}],['Partly filled',{}],['Complete',{value:'482193'}]],
+  states:[['Current box',{}],['Error',{value:'000000',error:'That code didn\u2019t work. Check your email and try again.'}],['Disabled',{disabled:true,value:'482193'}]],
+  dd:[[true,'Use one input so paste works.',{}],[false,'Don\u2019t auto-submit on error and clear the code. People lose their place.',{value:'',error:'Wrong code'}]],
+  a11y:['autocomplete="one-time-code" and inputmode="numeric" bring up the right keyboard and autofill.','Screen readers hear one field, not six.']},
+ {id:'banner',name:'Banner',fig:'error message (371:27486), success message (445:32504)',
+  desc:'Banners tell people what just happened: a sign-in failed, a code was resent, a metric stopped getting data.',
+  props:[['children','text','Something went wrong on our end. Try again in a minute.','Message'],['tone','select','error','Meaning',['error','success','info']],['icon','bool',true,'Leading icon'],['compact','bool',false,'Small version used inside metric cards']],
+  use:['Form-level errors that aren\u2019t tied to one field.','Confirmation after an action, like "We sent a new code."'],nouse:['Field errors. Put those under the field.','Marketing messages.'],
+  anatomy:['Container: tinted fill, 8px radius','Icon (always on for compact)','Message: body/medium'],
+  variants:[['Error',{}],['Success',{tone:'success',children:'We sent a new code to matt@tallyapp.com.'}],['Info',{tone:'info',children:'Data syncs every hour.'}],['Compact',{compact:true,children:'Something went wrong'}]],
+  states:[],
+  dd:[[true,'Pair color with an icon and words.',{}],[false,'Don\u2019t rely on red alone.',{icon:false,children:'Error'}]],
+  a11y:['Error uses role="alert" so it\u2019s read right away. Success and info use role="status" so they wait their turn.','Success text #0A7159 on #E7FCF2 is 5.6:1. Error text #DA0000 on #FBE5E5 is 4.4:1, just under AA. Proposed fix: point on-error-container to red-110 #C40005, which gives 5.2:1.']},
+ {id:'chip',name:'Chip',fig:'Value Format chips (915:258513), onboarding chips (417:125181)',
+  desc:'Chips let people pick from a few visible options. Square chips filter and format. Pill chips answer onboarding questions.',
+  props:[['label','text','Percentage','Label'],['style','select','filter','Square filter chip or pill choice chip',['filter','pill']],['selected','bool',false,'Selected. Click the chip too.'],['disabled','bool',false,'Unavailable']],
+  use:['Two to six options people should see at once.','Filters on Activity, value format in the metric editor, onboarding answers.'],nouse:['Long lists. Use a select field.'],
+  anatomy:['Container: 36px (filter) or 44px (pill)','Check icon when a filter is selected','Label'],
+  variants:[['Filter',{}],['Filter selected',{selected:true}],['Pill',{style:'pill',label:'Series A'}],['Pill selected',{style:'pill',label:'Series A',selected:true}]],
+  states:[['Default',{}],['Selected',{selected:true}],['Disabled',{disabled:true}]],
+  dd:[[true,'Keep labels to one or two words.',{label:'Currency'}],[false,'Don\u2019t write sentences in chips.',{label:'Show values as a percentage of the total'}]],
+  a11y:['Filter chips are toggle buttons with aria-pressed.','Pill chips in a question are radios inside a radiogroup, so screen readers announce "1 of 5".','Selected state changes fill, border and text, not just color. Filter chips add a check.']},
+ {id:'metric-list-item',r:'row',name:'Metric list item',fig:'metric list item (111:19505)',
+  desc:'A metric row opens a metric. It\u2019s the most repeated pattern in AppFit, so it stays quiet: icon, name, status, chevron.',
+  props:[['name','text','Active Users','Metric name'],['status','text','No Data','Line under the name'],['icon','select','heart-pulse','Category icon',['heart-pulse','users','sack-dollar','chart-line']],['team','bool',false,'Team metric (gray icon)']],
+  use:['Lists of metrics without data yet, and the compact mobile list.'],nouse:['Metrics with data on desktop. Use the metric card so the number shows.'],
+  anatomy:['Container: 12px radius, 1px outline','Leading icon: primary, or tertiary for team metrics','Name: title/medium','Status: body/medium','Chevron'],
+  variants:[['Standard',{}],['Team metric',{name:'% of scans that failed then succeeded',team:true,icon:'users',status:''}],['Monetization',{name:'Trial-to-Paid Rate',icon:'sack-dollar',status:'Monetization'}]],
+  states:[],
+  dd:[[true,'Use the status line to explain empty data.',{}],[false,'Don\u2019t leave the status empty when there\u2019s no data. People think it\u2019s broken.',{status:''}]],
+  a11y:['The whole row is one link, so it\u2019s one tab stop.','Icons are decorative. The name carries the meaning.']},
+ {id:'metric-card',r:'card',name:'Metric card',fig:'expanded metric list item (417:128809)',
+  desc:'Metric cards answer the question PMs open AppFit for: what\u2019s the number this week, and is it going up? The number is the biggest thing on the card on purpose.',
+  props:[['name','text','New Installs','Metric name'],['value','text','1,073','This period\u2019s value'],['trend','select','up','Trend direction',['up','down']],['trendText','text','Daily New Installs up 14% since Dec 9','Trend sentence'],['state','select','default','Data state',['default','loading','error']]],
+  use:['Metrics with data, in the list and on Summary.'],nouse:['Comparing many metrics. Open metric details for the table.'],
+  anatomy:['Header: icon, name, chevron','Value: display/small, Light','Area chart in primary','Trend: arrow icon plus a sentence'],
+  variants:[['Trending up',{}],['Trending down',{name:'New Accounts',value:'736',trend:'down',trendText:'Daily New Accounts down 6% since Dec 9'}]],
+  states:[['Default',{}],['Loading',{state:'loading'}],['Error',{state:'error',name:'% of scans that failed then succeeded'}]],
+  dd:[[true,'Write the trend as a sentence.',{}],[false,'Don\u2019t show the trend as color only.',{trendText:''}]],
+  a11y:['The chart is decorative. The value and trend sentence say the same thing in text.','Up trend #0A7159 is 6.0:1 on white. Down uses red plus a down arrow.','The loading shimmer stops with reduced motion.']},
+ {id:'avatar',name:'Avatar',fig:'trailing elements (120:15665)',
+  desc:'Avatars stand in for a person: the account menu, team members and metric owners.',
+  props:[['name','text','Matt Reyes','Full name. The initial is taken from it.'],['size','select','34','Size in px',['24','34','48']],['tone','select','sky','Color',['sky','brand']]],
+  use:['Next to a person\u2019s name.'],nouse:['Alone, without a name nearby, unless it opens a menu with a label.'],
+  anatomy:['Circle','Initial'],
+  variants:[['24',{size:'24'}],['34',{}],['48',{size:'48'}],['Brand',{tone:'brand'}]],states:[],
+  dd:[[true,'Keep the name next to it.',{}],[false,'Don\u2019t put white text on light sky blue at small sizes without a name.',{size:'24'}]],
+  a11y:['role="img" with the full name as its label.','White on sky blue #63B6FF is 2.2:1, so the initial is decorative. The name next to it carries the meaning.']},
+ {id:'side-navigation',r:'nav',name:'Side navigation',fig:'sidebar navigation/main (413:69682)',
+  desc:'The side nav is the anchor of the desktop app. It uses the dark indigo inverse surface so the content area stays bright and calm.',
+  props:[['current','select','Summary','Current page. Click a link too.',['Metrics','Summary','Activity','Connectors','Goals','Settings']]],
+  use:['Desktop and tablet, 350px wide.'],nouse:['Phones. Use the bottom bar with five items. Goals moves to the account menu.'],
+  anatomy:['Inverse surface panel','Logo','Links: icon plus label, 48px tall','Current page: green text and a dim pill behind the icon'],
+  variants:[['Summary current',{}],['Metrics current',{current:'Metrics'}]],states:[],
+  dd:[[true,'Keep it to six items.',{}],[false,'Don\u2019t add a second nav level here.',{current:'Settings'}]],
+  a11y:['<nav aria-label="Main">, and the current link has aria-current="page".','White on #1B246C is 13.9:1. Green #13E27F on #1B246C is 8.1:1.']},
+ {id:'dialog',name:'Dialog',fig:'page template - sheet (453:46574), overlay (915:126287)',
+  desc:'Dialogs ask for a decision that has to happen before people move on, like removing a team member. On phones the same component slides up as a bottom sheet.',
+  props:[['title','text','Remove Johnny Appleseed?','Short question'],['description','text','He\u2019ll lose access to Tally\u2019s metrics right away. You can invite him again later.','What happens next'],['confirm','text','Remove','Confirm label. Repeat the verb.'],['destructive','bool',true,'Red confirm button']],
+  use:['Destructive or hard-to-undo actions.'],nouse:['Forms longer than three fields. Use a side sheet or a page.'],
+  anatomy:['Scrim: rgb(3 3 21 / 48%)','Container: 16px radius, elevation 2','Title: headline/small','Body','Actions: text button, then the confirm button'],
+  variants:[['Destructive',{}],['Neutral',{title:'Leave without saving?',description:'Your new metric won\u2019t be saved.',confirm:'Leave',destructive:false}]],states:[],
+  dd:[[true,'Repeat the verb on the button.',{}],[false,'Don\u2019t use Yes and No. People have to read the question twice.',{confirm:'Yes'}]],
+  a11y:['Built on the native <dialog> with showModal(): focus is trapped, the page behind is inert, and Escape closes it.','Focus returns to the button that opened it.','The title is the accessible name (aria-labelledby).']},
+];
+const PATTERNS=[
+ {id:'sign-in',r:'signin',name:'Sign in form',desc:'The sign-in form is the first thing returning users see, so it asks for two things and gets out of the way. Errors show at the top for server problems and under each field for typing problems.',props:[['email','text','matt@tallyapp.com','Email value'],['error','bool',false,'Server error banner'],['loading','bool',false,'Button loading']],notes:['Email validates on blur.','Sign In shows a spinner while the request runs and can\u2019t be pressed twice.','Server errors use a banner so the fields keep their values.']},
+ {id:'onboarding-questions',r:'onboarding',name:'Onboarding questions',desc:'Onboarding asks a few quick questions so AppFit can suggest metrics on day one. PMs told me first impressions decide if they come back, so every answer is one tap.',props:[],notes:['Each question is a radiogroup of pill chips. Tap to answer.','Continue stays disabled until every question has an answer, and the hint says why.','Answers can change later in Settings.']},
+ {id:'empty-state',r:'empty',name:'Empty state',desc:'A new project has no data. Instead of a blank page, each section says what\u2019s missing and gives one button to fix it.',props:[],notes:['Copy follows "You haven\u2019t X yet. Add one now."','Tonal buttons, so the empty state doesn\u2019t shout louder than real data later.']},
+];
+
+/* ---------- state ---------- */
+const PAGES=[['Introduction',[['introduction','Introduction','d']]],['Foundations',[['foundations-color','Color','d'],['foundations-typography','Typography','d'],['foundations-spacing','Spacing','d'],['foundations-radius','Radius','d'],['foundations-elevation','Elevation','d'],['foundations-iconography','Iconography','d']]],['Components',C.map(c=>['components-'+c.id,c.name,'c'])],['Patterns',PATTERNS.map(p=>['patterns-'+p.id,p.name,'p'])],['Accessibility',[['accessibility','Accessibility','d']]]];
+const ALL=PAGES.flatMap(g=>g[1]);
+let st={route:'introduction',tab:'canvas',vp:'fit',bg:'surface',dark:false,props:{}};
+const findItem=r=>r.startsWith('components-')?C.find(c=>'components-'+c.id===r):r.startsWith('patterns-')?PATTERNS.find(p=>'patterns-'+p.id===r):null;
+const defaults=it=>Object.fromEntries((it.props||[]).map(p=>[p[0],p[2]]));
+const propsFor=it=>(st.props[it.id]??=defaults(it));
+const rname=it=>it.r||it.id;
+
+/* ---------- tree ---------- */
+const NAVI={'introduction':'book-open','foundations-color':'palette','foundations-typography':'font','foundations-spacing':'ruler-combined','foundations-radius':'vector-square','foundations-elevation':'layer-group','foundations-iconography':'icons','components-button':'hand-pointer','components-text-field':'i-cursor','components-select-field':'list-ul','components-code-input':'hashtag','components-banner':'comment-dots','components-chip':'tags','components-metric-list-item':'rectangle-list','components-metric-card':'chart-line','components-avatar':'circle-user','components-side-navigation':'table-columns','components-dialog':'window-restore','patterns-sign-in':'right-to-bracket','patterns-onboarding-questions':'compass','patterns-empty-state':'inbox','accessibility':'universal-access'};
+function drawTree(){const q=$('#q').value.trim().toLowerCase();let html='';for(const[g,items]of PAGES){const f=items.filter(i=>!q||i[1].toLowerCase().includes(q)||g.toLowerCase().includes(q));if(!f.length)continue;html+=(g==='Introduction'?'':`<h2>${g}</h2>`)+f.map(([r,l])=>`<a href="#${r}" ${r===st.route?'aria-current="page"':''}><span class="ic">${ic(NAVI[r]||'circle-info','')}</span>${l}</a>`).join('')}$('#tree').innerHTML=html||'<p class="none">Nothing matches. Try "button" or "color".</p>'}
+
+/* ---------- render ---------- */
+const VPS=[['fit','expand','Fit'],['375','mobile-screen','375'],['768','tablet-screen-button','768'],['1280','desktop','1280']];
+function render(){
+ const it=findItem(st.route);const hasCanvas=!!it;
+ document.documentElement.dataset.theme=st.dark?'dark':'light';
+ $('#tab-canvas').disabled=!hasCanvas;
+ const tab=hasCanvas?st.tab:'docs';
+ for(const b of document.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',b.dataset.tab===tab);
+ $('#vpg').innerHTML=VPS.map(([v,i,l])=>`<button type="button" data-vp="${v}" aria-pressed="${st.vp===v}" ${tab!=='canvas'?'disabled':''} aria-label="${v==='fit'?'Fit to panel':l+' pixels wide'}">${ic(i,'')}<span class="vp-lbl">${l}</span></button>`).join('');
+ $('#bgBtn').disabled=tab!=='canvas';
+ $('#bgLbl').textContent={surface:'Surface',variant:'Variant',grid:'Transparent'}[st.bg];
+ $('#themeBtn').setAttribute('aria-pressed',st.dark);
+ $('#themeBtn').firstElementChild.outerHTML=ic(st.dark?'sun':'moon','');
+ $('#themeLbl').textContent=st.dark?'Light mode':'Dark mode';
+ const body=$('#body');
+ body.innerHTML=tab==='canvas'?canvasView(it):docsView(st.route,it);
+ body.scrollTop=0;
+ const title=(ALL.find(a=>a[0]===st.route)||[])[1]||'Introduction';
+ document.title=`${title} · AppFit V2 design system`;
+ drawTree();snap();
+}
+function canvasView(it){
+ const p=propsFor(it);const w=st.vp==='fit'?'100%':st.vp+'px';
+ const ctrls=(it.props||[]).length?`<section class="controls" aria-labelledby="ctl-h"><h3><span id="ctl-h">${ic('sliders','')}Controls</span><button type="button" data-act="reset">${ic('rotate-left','')}Reset</button></h3><table class="ctable"><tbody>${it.props.map(([k,t,d,desc,opts])=>{const id='c-'+k;const v=p[k];let inp=t==='bool'?`<label class="sw"><input type="checkbox" id="${id}" data-prop="${k}" ${v?'checked':''}><span class="sr">${k}</span><span aria-hidden="true">${v?'true':'false'}</span></label>`:t==='select'?`<select id="${id}" data-prop="${k}">${opts.map(o=>`<option ${o==v?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input type="text" id="${id}" data-prop="${k}" value="${esc(v)}">`;return`<tr><th scope="row"><label for="${id}"><code>${k}</code></label></th><td>${inp}</td><td class="d">${esc(desc)}</td></tr>`}).join('')}</tbody></table></section>`:'';
+ return`<div class="stage"><div class="canvasWrap"><div class="fmeta" style="max-width:${w}"><span><b>${esc(it.name)}</b>${it.fig?` · Figma ${esc(it.fig.split(',')[0])}`:''}</span><span>${st.vp==='fit'?'Fit to panel':st.vp+'px'} · ${st.dark?'Dark':'Light'}</span></div><div class="frame bg-${st.bg} ${st.vp!=='fit'?'vp':''} af" style="width:${w}" role="region" aria-label="Canvas preview"><div class="fit" id="live">${R[rname(it)](p)}</div></div></div>${ctrls}</div>`;
+}
+const specimen=(it,over,label)=>`<div class="spec"><div class="show af">${R[rname(it)]({...defaults(it),...over})}</div><div class="cap">${esc(label)}</div></div>`;
+function codeBlock(it){const p=propsFor(it);const react=S[rname(it)]?S[rname(it)](p):'';const html=toHTML(R[rname(it)](p));return`<div class="codetabs seg" role="group" aria-label="Code language"><button type="button" aria-pressed="true" data-act="lang" data-v="react">React</button><button type="button" aria-pressed="false" data-act="lang" data-v="html">HTML</button></div><div class="code"><button type="button" data-act="copy">${ic('copy','')}Copy</button><pre><code data-react="${esc(react)}" data-html="${esc(html)}">${esc(react)}</code></pre></div><p class="note">The snippet follows the Controls on the Canvas tab.</p>`}
+const crumbs=(g,extra='')=>`<div class="crumbs"><span class="pill">${g}</span>${extra}</div>`;
+const tbox=t=>`<div class="tbox">${t}</div>`;
+function docsView(route,it){
+ if(route.startsWith('components-'))return compDoc(it);
+ if(route.startsWith('patterns-'))return`<article class="doc">${crumbs('Pattern',`<span class="pill o">Built from ${{signin:'Text field, Button, Banner',onboarding:'Chip, Button',empty:'Button'}[rname(it)]}</span>`)}<h1>${it.name}</h1><p class="lede">${esc(it.desc)}</p><div class="hero-spec af" style="background-color:var(--color-surface-variant)">${R[rname(it)](propsFor(it))}<button type="button" class="ibtn open" data-act="open">${ic('sliders','')}Open in canvas</button></div><h2>How it behaves</h2><ul class="a11y">${it.notes.map(n=>`<li><span>${ic('check','')}</span>${esc(n)}</li>`).join('')}</ul></article>`;
+ const g=route==='accessibility'?'Guidelines':route==='introduction'?'':'Foundations';
+ const html=({introduction:intro,'foundations-color':colorDoc,'foundations-typography':typeDoc,'foundations-spacing':spaceDoc,'foundations-radius':radiusDoc,'foundations-elevation':elevDoc,'foundations-iconography':iconDoc,accessibility:a11yDoc}[route]||intro)();
+ return g?html.replace('<article class="doc">',`<article class="doc">${crumbs(g)}`):html;
+}
+function compDoc(it){
+ const two=R.button({children:'Save'})+R.button({children:'Publish'});
+ return`<article class="doc">${crumbs('Component',`<span class="pill o">Figma ${esc(it.fig)}</span>`)}<h1>${it.name}</h1><p class="lede">${esc(it.desc)}</p>
+ <div class="hero-spec af">${R[rname(it)](propsFor(it))}<button type="button" class="ibtn open" data-act="open">${ic('sliders','')}Open in canvas</button></div>
+ <h2>When to use it</h2><div class="cols"><div class="box use"><h3>Use it for</h3><ul>${it.use.map(x=>`<li>${ic('circle-check','')}<span>${esc(x)}</span></li>`).join('')}</ul></div><div class="box nouse"><h3>Don\u2019t use it for</h3><ul>${it.nouse.map(x=>`<li>${ic('xmark','')}<span>${esc(x)}</span></li>`).join('')}</ul></div></div>
+ <h2>Anatomy</h2><ol class="anat">${it.anatomy.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <h2>Variants</h2><div class="specimens">${it.variants.map(([l,o])=>specimen(it,o,l)).join('')}</div>
+ ${it.states.length?`<h2>States</h2><div class="specimens">${it.states.map(([l,o])=>specimen(it,o,l)).join('')}</div>`:''}
+ <h2>Do and don\u2019t</h2><div class="dodont">${it.dd.map(([ok,txt,o])=>`<div class="dd ${ok?'do':'dont'}"><div class="show af">${typeof o==='string'?o.replace('__TWO__',two):R[rname(it)]({...defaults(it),...o})}</div><p><b>${ic(ok?'circle-check':'xmark','')}${ok?'Do':'Don\u2019t'}</b>${esc(txt)}</p></div>`).join('')}</div>
+ <h2>Accessibility</h2><ul class="a11y">${it.a11y.map(x=>`<li><span>${ic('universal-access','')}</span>${esc(x)}</li>`).join('')}</ul>
+ <h2>Code</h2>${codeBlock(it)}</article>`;
+}
+function intro(){return`<article class="doc"><section class="hero" aria-labelledby="intro-h"><div><h1 id="intro-h">AppFit V2 design system</h1><p class="lede">One set of tokens and components behind the AppFit web app, iPhone and Android. Built on Google Material 3, in light and dark.</p><div class="ctas"><a class="p" href="#components-button">${ic('hand-pointer','')}Browse components</a><a class="s" href="#foundations-color">${ic('palette','')}See the colors</a></div></div><div class="stack af" aria-label="Sample components">${R.card({name:'New Installs',value:'1,073',trend:'up',trendText:'Daily New Installs up 14% since Dec 9',state:'default'})}${R.banner({tone:'success',icon:true,children:'Amplitude is connected. Data syncs every hour.'})}<div class="row2">${['Installs','Sign Ups','New Trials'].map((x,i)=>R.chip({label:x,style:'pill',selected:i===0})).join('')}</div><small>Sample data from the prototype\u2019s made-up Tally project.</small></div></section>
+ <div class="stats">${[[C.length,'components'],[6,'foundations'],[ROLES.length,'color roles'],[2,'themes, light and dark']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+ <h2>Why it exists</h2><p>I wrote interaction specs and acceptance criteria for every new and existing component, so engineers could build each one the same way on web and mobile. This page is the browsable version of that work, for designers drawing new AppFit screens and engineers building them.</p>
+ <h2>Three principles</h2><div class="princ"><div><i>1</i><h3>Numbers first</h3><p>PMs open AppFit to check a number. On any card, the number is the biggest thing, and the trend is written as a sentence, not just a color.</p></div><div><i>2</i><h3>One clear next step</h3><p>Every screen, even an empty one, has one primary action. Empty states say what\u2019s missing and how to fix it.</p></div><div><i>3</i><h3>Roles, not hex codes</h3><p>Components use role tokens like <code>primary</code> and <code>on-surface</code>. Dark mode comes for free.</p></div></div>
+ <h2>How to contribute</h2><ol class="steps"><li><span>Check this page and the Figma <b>Components</b> page first. Extend a component before you make a new one.</span></li><li><span>Design every state: static, hover, focus, disabled, error, and loading if it fetches. Draw light and dark.</span></li><li><span>Name colors with the Material roles in the <b>theme appearance</b> collection.</span></li><li><span>Run <code>build-tokens.mjs</code> in the prototype repo to regenerate <code>tokens.css</code>.</span></li><li><span>Add the component here with its props, a do and don\u2019t, and accessibility notes.</span></li></ol>
+ <h2>Start here</h2><div class="tiles">${[['palette','Foundations','Color, type, spacing, radius, elevation and icons.','foundations-color'],['hand-pointer','Components',`${C.length} components with live controls and every state.`,'components-button'],['compass','Patterns','Sign in, onboarding and empty states.','patterns-sign-in'],['universal-access','Accessibility','Contrast, keyboard, focus and motion rules.','accessibility']].map(([i,h,t,r])=>`<a href="#${r}"><span class="ti">${ic(i,'')}</span><b>${h}</b><span>${t}</span></a>`).join('')}</div></article>`}
+function colorDoc(){
+ const big=[['Primary','primary','#4152d8','#ffffff'],['Inverse surface','inverse-surface','#1b246c','#ffffff'],['Secondary','secondary','#11cb77','#1b246c'],['Error','error','#da0000','#ffffff'],['Surface variant','surface-variant','#f4f4f8','#000000']];
+ const rows=ROLES.map(([n,t,l,d,u])=>`<tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;background:${l};box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)"></span> <b style="font-weight:500">${n}</b><br><code class="note" style="background:none;padding:0">--color-${t}</code></td><td>${l.toUpperCase()}</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;background:${d};box-shadow:inset 0 0 0 1px rgb(128 128 128 / .4)"></span> ${d.toUpperCase()}</td><td>${badge(ratio(l,'#ffffff'))}</td><td>${badge(ratio(l,'#000000'))}</td><td>${esc(u)}</td></tr>`).join('');
+ const pal=Object.entries(PALETTES).map(([g,list])=>`<h3 style="margin-top:28px">${g}</h3><div class="pal">${list.map(([s,h])=>{const tok=g.toLowerCase().replace(' ','-')+'-'+s;return`<button type="button" class="chipBtn" data-act="copytxt" data-v="--${tok}" aria-label="Copy token --${tok}, ${h}"><span class="c" style="background:${h}"></span><span class="m"><b>${g} ${s}</b><code>--${tok}</code> ${h.toUpperCase()}<span class="bd">${badge(ratio(h,'#ffffff')).replace('AA','W')}${badge(ratio(h,'#000000')).replace('AA','K')}</span></span></button>`}).join('')}</div>`).join('');
+ return`<article class="doc"><h1>Color</h1><p class="lede">Components only use role tokens. Each role points to one palette step in light mode and another in dark mode, so a screen switches themes without a code change.</p>
+ <div class="bigsw">${big.map(([n,t,h,ink])=>`<button type="button" data-act="copytxt" data-v="--color-${t}" aria-label="Copy token --color-${t}, ${h}" style="background:${h};color:${ink};${t==='surface-variant'?'box-shadow:inset 0 0 0 1px rgb(0 0 0 / .1)':''}"><b>${n}</b><span>${h.toUpperCase()}</span></button>`).join('')}</div><p class="note">The five colors that make AppFit look like AppFit. Click any swatch to copy its token.</p>
+ <h2>Theme roles</h2><p>Contrast is worked out live against white and against the darkest text, black. AA needs 4.5:1 for body text and 3:1 for large text and icons.</p>${tbox(`<table class="t"><thead><tr><th>Role</th><th>Light</th><th>Dark</th><th>vs white</th><th>vs black</th><th>Used for</th></tr></thead><tbody>${rows}</tbody></table>`)}
+ <h2>Reference palettes</h2><p>The raw steps the roles point to. W is contrast against white, K against black.</p>${pal}</article>`}
+function typeDoc(){return`<article class="doc"><h1>Typography</h1><p class="lede">DM Sans across V2, on the Material 3 type scale. Headings are Light so big numbers feel calm. Labels are SemiBold so small text still reads.</p><div class="box" style="padding:4px 22px">${TYPE.map(([n,s,lh,w,f],i)=>{const wt=parseInt(w.match(/\d+/)[0]);return`<div class="trow" ${i===TYPE.length-1?'style="border-bottom:0"':''}><div style="font-size:${s}px;line-height:${lh}px;font-weight:${wt};overflow-wrap:anywhere">${n.startsWith('Display')?'1,073 installs':'Daily New Installs up 14%'}</div><div class="meta"><b>${n}</b><br>${s} / ${lh} · ${w}<br><code style="background:none;padding:0">${f}</code></div></div>`}).join('')}</div><h2>Rules</h2><ul class="a11y">${['Body text is never smaller than 14px on desktop, and 12px for helper text.','Inputs use 16px so iPhones don\u2019t zoom in on focus.','Headline sizes shrink on phones with clamp(), so a title never wraps to three lines.','The optical size axis is set to 14, like the Figma text layers.','Poppins only appears on the older Sign Up screens. Don\u2019t use it on new work.'].map(x=>`<li><span>${ic('font','')}</span>${x}</li>`).join('')}</ul></article>`}
+function spaceDoc(){return`<article class="doc"><h1>Spacing</h1><p class="lede">Seven units from the Figma variables, on a 4px base. Pick the closest unit instead of a custom number, so screens line up.</p><div class="box"><div class="scale">${SPACE.map(([n,v])=>`<div><code>--space-${n}</code><span>${v}px</span><i style="width:${v*4}px;max-width:100%"></i></div>`).join('')}</div></div><h2>Common uses</h2>${tbox(`<table class="t"><thead><tr><th>Unit</th><th>Used for</th></tr></thead><tbody><tr><td>xs 8</td><td>Icon to label, chip gaps</td></tr><tr><td>s 12</td><td>Between metric rows</td></tr><tr><td>m 16</td><td>Card and button padding</td></tr><tr><td>xl 24</td><td>Between sections in a card</td></tr><tr><td>xxl 32</td><td>Form padding, page sections</td></tr><tr><td>3xl 48</td><td>Desktop page gutters (made from 1.5 x xxl, not in Figma)</td></tr></tbody></table>`)}</article>`}
+function radiusDoc(){return`<article class="doc"><h1>Radius</h1><p class="lede">Five corner sizes, from the most-used radii in the file. Bigger surfaces get rounder corners.</p><div class="box"><div class="radii">${RADII.map(([n,v,u])=>`<div><i style="border-radius:${Math.min(v,48)}px"></i><code>--radius-${n}</code><br>${v===999?'999px':v+'px'}<br><span class="note">${u}</span></div>`).join('')}</div></div></article>`}
+function elevDoc(){return`<article class="doc"><h1>Elevation</h1><p class="lede">AppFit is mostly flat with borders. Shadows are kept for things that float above the page.</p><div class="elev"><div style="border:1px solid var(--color-outline)"><b>Flat + outline</b>Cards, rows, fields</div><div style="box-shadow:var(--shadow-1)"><b>light/1</b>Sign-in card, menus</div><div style="box-shadow:var(--shadow-2)"><b>M3 Elevation 2</b>Dialogs, sheets</div><div style="background:var(--scrim);color:#fff"><b>Scrim</b>Behind dialogs, 48%</div></div><h2>Tokens</h2>${tbox(`<table class="t"><tbody><tr><td><code>--shadow-1</code></td><td>0 0 10px rgb(66 66 79 / 15%)</td></tr><tr><td><code>--shadow-2</code></td><td>0 2px 6px 2px rgb(0 0 0 / 15%), 0 1px 2px rgb(0 0 0 / 30%)</td></tr><tr><td><code>--scrim</code></td><td>rgb(3 3 21 / 48%)</td></tr></tbody></table>`)}</article>`}
+function iconDoc(){return`<article class="doc"><h1>Iconography</h1><p class="lede">The Figma file uses Font Awesome 6 Pro. Code uses the closest Font Awesome Free icon so the prototype can ship without a paid license. Icons are 16px in rows and buttons, 20px in navigation.</p><div class="icons">${Object.keys(ICONS).map(n=>`<button type="button" data-act="copytxt" data-v="${n}" aria-label="Copy icon name ${n}">${ic(n,'')}<span>${n}</span></button>`).join('')}</div><h2>Rules</h2><ul class="a11y">${['Icons support a label. They don\u2019t replace one, except close and the password eye, which have aria-labels.','Decorative icons get aria-hidden.','Category colors: primary for standard metrics, tertiary gray for team metrics.'].map(x=>`<li><span>${ic('icons','')}</span>${x}</li>`).join('')}</ul></article>`}
+function a11yDoc(){const pairs=[['Body text','#000000','#ffffff'],['Secondary text','#666666','#ffffff'],['Primary button label','#ffffff','#4152d8'],['Link text','#4152d8','#ffffff'],['Nav text','#ffffff','#1b246c'],['Nav current (green)','#13e27f','#1b246c'],['Error text','#da0000','#ffffff'],['Error banner','#da0000','#fbe5e5'],['Success banner','#0a7159','#e7fcf2'],['Disabled label','#b2b2b2','#f2f2f2'],['Tertiary icon','#8d91b5','#ffffff'],['Dark: body','#f2f2f2','#1c1c2c'],['Dark: primary link','#63b6ff','#1c1c2c'],['Dark: secondary text','#b2b2b2','#1c1c2c']];return`<article class="doc"><h1>Accessibility</h1><p class="lede">AppFit targets WCAG 2.1 AA. Every component here was checked with axe and a keyboard-only pass, in light and dark.</p><h2>Contrast check</h2><p>Ratios are calculated on this page from the real tokens.</p>${tbox(`<table class="t"><thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th></tr></thead><tbody>${pairs.map(([n,f,b])=>`<tr><td>${n}<br><code class="note" style="background:none;padding:0">${f} on ${b}</code></td><td><span style="display:inline-block;padding:4px 10px;border-radius:4px;background:${b};color:${f};box-shadow:inset 0 0 0 1px rgb(128 128 128 / .3)">Aa 1,073</span></td><td>${badge(ratio(f,b))}</td></tr>`).join('')}</tbody></table>`)}<p class="note">Disabled text is allowed to fail, per WCAG. Tertiary is only for icons next to a text label. Error banner text is the one real miss: see the Banner page for the fix.</p>
+ <h2>Keyboard</h2><ul class="a11y">${['Every control is a native button, link, input or select, so Tab, Enter, Space and arrows work.','On each page change, focus moves to the new page heading.','Dialogs trap focus and return it on close.'].map(x=>`<li><span>${ic('hand-pointer','')}</span>${x}</li>`).join('')}</ul><h2>Focus</h2><p>Buttons and links get a 2px primary outline with a 2px offset. Fields use the green secondary border plus an inner ring. Focus is never removed without a replacement.</p><h2>Motion</h2><p>Page transitions, the button press, the field shake on error and loading shimmers all turn off when the system asks for reduced motion.</p><h2>Touch</h2><p>Every target is at least 44 by 44px. Inputs use 16px text so iOS doesn\u2019t zoom.</p></article>`}
+
+/* ---------- events ---------- */
+const toast=t=>{const e=$('#toast');e.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>e.textContent='',2200)};
+const copy=async(t,label)=>{try{await navigator.clipboard.writeText(t);toast(`Copied ${label||t}`)}catch{toast('Copy was blocked. Select the text and copy it by hand.')}};
+function go(){const h=decodeURIComponent(location.hash.slice(1));st.route=ALL.some(a=>a[0]===h)?h:'introduction';render();$('#side').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
+function refreshLive(it){const live=$('#live');if(live){live.innerHTML=R[rname(it)](propsFor(it))}}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.matches('a[data-noroute]')){e.preventDefault();const it=findItem(st.route);if(t.dataset.act==='nav'&&it&&it.id==='side-navigation'){propsFor(it).current=t.dataset.v;render()}return}
+ if(t.dataset.tab){st.tab=t.dataset.tab;render();return}
+ if(t.dataset.vp){st.vp=t.dataset.vp;render();return}
+ const it=findItem(st.route);
+ switch(t.id){case'bgBtn':st.bg={surface:'variant',variant:'grid',grid:'surface'}[st.bg];render();return;case'themeBtn':st.dark=!st.dark;render();return;case'linkBtn':copy(location.href.split('#')[0]+'#'+st.route,'link');return;case'menu':{const s=$('#side');s.classList.toggle('open');t.setAttribute('aria-expanded',s.classList.contains('open'));if(s.classList.contains('open'))$('#q').focus();return}}
+ const a=t.dataset.act;if(!a)return;
+ if(a==='copytxt')return copy(t.dataset.v);
+ if(a==='copy'){const c=t.parentElement.querySelector('code');return copy(c.textContent,'code')}
+ if(a==='lang'){const g=t.parentElement;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));const c=g.nextElementSibling.querySelector('code');c.textContent=c.dataset[t.dataset.v];return}
+ if(a==='reset'&&it){st.props[it.id]=defaults(it);render();return}
+ if(a==='open'){st.tab='canvas';render();$('#tab-canvas').focus();return}
+ if(a==='reveal'){const inp=t.parentElement.querySelector('input');const show=inp.type==='password';inp.type=show?'text':'password';t.setAttribute('aria-pressed',show);t.setAttribute('aria-label',show?'Hide password':'Show password');t.innerHTML=ic(show?'eye-slash':'eye');if(it&&rname(it)==='textfield'&&t.closest('#live'))propsFor(it)._revealed=show;return}
+ if(!it)return;const p=propsFor(it);
+ if(a==='chip'&&!t.closest('.spec,.dd')&&st.tab==='canvas'){p.selected=!p.selected;render();$('#live .af-chip')?.focus();return}
+ if(a==='radio'){p.answers={...(p.answers||{}),[t.dataset.q]:t.dataset.v};const q=t.dataset.q,v=t.dataset.v;const inCanvas=!!t.closest('#live');render();(inCanvas?$('#live'):document).querySelector(`[data-q="${q}"][data-v="${CSS.escape(v)}"]`)?.focus();return}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;const it=findItem(st.route);
+ if(t.id==='q'){drawTree();return}
+ if(!it)return;const p=propsFor(it);
+ if(t.dataset.prop){p[t.dataset.prop]=t.type==='checkbox'?t.checked:t.value;if(t.type==='checkbox')t.nextElementSibling.nextElementSibling.textContent=t.checked?'true':'false';refreshLive(it);snap();return}
+ if(t.dataset.bind&&t.parentElement.classList.contains('box'))t.parentElement.classList.toggle('filled',t.value!=='');
+ if(t.dataset.bind&&t.closest('#live')){const key=rname(it)==='signin'?null:'value';if(!key)return;p.value=t.value;const ctl=document.getElementById('c-value');if(ctl)ctl.value=t.value;
+   if(rname(it)==='code'){const pos=t.selectionStart;refreshLive(it);const n=$('#live input');n.focus();n.setSelectionRange(pos,pos)}
+   else if(rname(it)==='textfield'){t.parentElement.classList.toggle('filled',t.value!=='')}
+   else if(rname(it)==='select'){refreshLive(it);$('#live select').focus()}
+   snap()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.bind&&t.closest('#live')){const it=findItem(st.route);propsFor(it).value=t.value;const c=document.getElementById('c-value');if(c)c.value=t.value;refreshLive(it);$('#live select').focus()}});
+document.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#side').classList.contains('open')){$('#side').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').focus()}
+ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){e.preventDefault();$('#q').focus()}
+ const r=e.target.closest?.('[role=radio]');if(r&&['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const all=[...r.parentElement.querySelectorAll('[role=radio]')];const i=all.indexOf(r)+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1);all[(i+all.length)%all.length].focus()}
+ if(e.target.getAttribute?.('role')==='tab'&&['ArrowRight','ArrowLeft'].includes(e.key)){const tabs=[...document.querySelectorAll('[role=tab]:not(:disabled)')];const i=(tabs.indexOf(e.target)+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[i].click();tabs[i].focus()}
+});
+$('#tree').addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>{const h=$('#body h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},0)});
+window.addEventListener('hashchange',go);
+
+/* ---------- hot reload state ---------- */
+function snap(){window.claude?.hot?.snapshot?.(()=>({tab:st.tab,vp:st.vp,bg:st.bg,dark:st.dark,props:st.props}))}
+const start=d=>{if(d&&d.props)Object.assign(st,{tab:d.tab||'canvas',vp:d.vp||'fit',bg:d.bg||'surface',dark:!!d.dark,props:d.props});else st.dark=document.documentElement.dataset.theme==='dark';go()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

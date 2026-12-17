@@ -15,7 +15,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "fig:decode": "mkdir -p .fig-cache && unzip -o -q AppFitV2.fig -d .fig-cache && node scripts/fig/decode.mjs .fig-cache/canvas.fig .fig-cache/canvas.json"
+    "fig:decode": "mkdir -p .fig-cache && unzip -o -q AppFitV2.fig -d .fig-cache && node scripts/fig/decode.mjs .fig-cache/canvas.fig .fig-cache/canvas.json",
+    "ds:build": "node design-system/build.mjs"
   },
   "dependencies": {
     "@fortawesome/free-regular-svg-icons": "^7.3.1",

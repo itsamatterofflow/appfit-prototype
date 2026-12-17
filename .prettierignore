@@ -6,3 +6,8 @@ package-lock.json
 *.fig
 # The brief is the client's document; keep its formatting as written.
 \# AppFit V2 Prototype Prompt.md
+
+# Design system page: template is hand-formatted, index.html is built from it.
+design-system/template.html
+design-system/icons.json
+public/design-system/
