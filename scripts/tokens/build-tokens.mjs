@@ -32,6 +32,32 @@ for (const r of vars) {
   });
 }
 
+// Accessibility overrides (WCAG 2.1 AA), until the Figma variables are updated to match.
+// Each keeps its Figma hue and only shifts lightness to the nearest passing value.
+const A11Y = {
+  // Field focus border on white: 2.14:1 -> 3.0:1 (non-text needs 3:1)
+  '--color-secondary': { light: '#00ab5a' },
+  // Error banner text on #fbe5e5: 4.38:1 -> 4.52:1
+  '--color-on-error-container': { light: '#d60000' },
+  // Primary button hover label #1b246c: 3.89:1 -> 4.52:1
+  '--color-primary-030': { dark: '#5896e0' },
+  // Error text on dark surface #1c1c2c: 3.41:1 -> 4.54:1
+  '--color-error': { dark: '#ee4a40' },
+  // No red passes as dark-mode error text AND under white text, so the label goes dark (as in M3): 5.0:1
+  '--color-on-error': { dark: '#2c0028' },
+};
+for (const [k, v] of Object.entries(A11Y)) {
+  const t = theme.get(k);
+  if (!t) throw new Error(`A11Y override for unknown token ${k}`);
+  Object.assign(t, v, { over: Object.keys(v) });
+}
+// Danger button hover: white on #c40005 is 6.27:1; dark label #2c0028 on #f06057 is 5.73:1.
+theme.set('--color-error-hover', {
+  figma: 'derived: danger button hover',
+  light: '#c40005',
+  dark: '#f06057',
+});
+
 // Reference palette: "indigo/indigo-100" -> --indigo-100
 const palette = new Map();
 const units = new Map();
@@ -112,7 +138,7 @@ const out = `/*
   color-scheme: light;
 
   /* ---- Theme colors (Figma: theme appearance / light) ---- */
-${[...theme].map(([k, t]) => line(k, t.light, t.figma)).join('\n')}
+${[...theme].map(([k, t]) => line(k, t.light, t.figma + (t.over?.includes('light') ? ' (a11y override)' : ''))).join('\n')}
 
   /* ---- Elevation (Figma effect styles) ---- */
   --shadow-1: 0 0 10px rgb(66 66 79 / 0.15); /* light/1 */
@@ -139,7 +165,7 @@ ${[...palette]
   color-scheme: dark;
 
   /* ---- Theme colors (Figma: theme appearance / dark) ---- */
-${[...theme].map(([k, t]) => line(k, t.dark, t.figma)).join('\n')}
+${[...theme].map(([k, t]) => line(k, t.dark, t.figma + (t.over?.includes('dark') ? ' (a11y override)' : ''))).join('\n')}
 
   --shadow-1: 0 0 10px rgb(0 0 0 / 0.15); /* dark/1 */
   --shadow-2: 0 2px 6px 2px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.5);

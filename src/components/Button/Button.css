@@ -134,7 +134,7 @@
   color: var(--color-on-error);
 }
 .button--danger:hover:not(:disabled) {
-  background: var(--red-110);
+  background: var(--color-error-hover);
 }
 .button--text.button--danger {
   background: transparent;

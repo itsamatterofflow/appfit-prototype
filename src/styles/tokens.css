@@ -13,7 +13,7 @@
   --color-surface-variant: #f4f4f8; /* surfaces and containers/surface variant */
   --color-on-surface: #000000; /* text/on surface */
   --color-primary: #4152d8; /* primary elements/primary */
-  --color-secondary: #11cb77; /* secondary elements/secondary */
+  --color-secondary: #00ab5a; /* secondary elements/secondary (a11y override) */
   --color-tertiary: #8d91b5; /* tertiary elements/tertiary */
   --color-inverse-surface: #1b246c; /* surfaces and containers/inverse surface */
   --color-surface: #ffffff; /* surfaces and containers/surface */
@@ -36,12 +36,13 @@
   --color-on-secondary-container: #0a7159; /* secondary elements/on secondary container */
   --color-error-container: #fbe5e5; /* error elements/error container */
   --color-on-error: #ffffff; /* error elements/on error */
-  --color-on-error-container: #da0000; /* error elements/on error container */
+  --color-on-error-container: #d60000; /* error elements/on error container (a11y override) */
   --color-surface-container: #f1f2f8; /* surfaces and containers/surface container */
   --color-inverse-surface-container: #171f5c; /* surfaces and containers/inverse surface container */
   --color-inverse-surface-dim: #13194c; /* surfaces and containers/inverse surface dim */
   --color-surface-dim: #cccccc; /* surfaces and containers/surface dim */
   --color-surface-container-dim: #e6e6e8; /* surfaces and containers/surface container dim */
+  --color-error-hover: #c40005; /* derived: danger button hover */
 
   /* ---- Elevation (Figma effect styles) ---- */
   --shadow-1: 0 0 10px rgb(66 66 79 / 0.15); /* light/1 */
@@ -219,21 +220,22 @@
   --color-on-base-020: #333333; /* text/on_base-020 */
   --color-on-primary-000: #63b6ff; /* primary elements/on_primary-000 */
   --color-on-primary-container: #92ccff; /* primary elements/on primary container */
-  --color-error: #de1a1a; /* error elements/error */
+  --color-error: #ee4a40; /* error elements/error (a11y override) */
   --color-base-010: #333333; /* surfaces and containers/base-010 */
   --color-outline-variant: #ffffff; /* surfaces and containers/outline-variant */
   --color-disabled-container: #292938; /* surfaces and containers/disabled container */
-  --color-primary-030: #4d8ad3; /* primary elements/primary-030 */
+  --color-primary-030: #5896e0; /* primary elements/primary-030 (a11y override) */
   --color-on-secondary: #1b246c; /* secondary elements/on secondary */
   --color-on-secondary-container: #11cb77; /* secondary elements/on secondary container */
   --color-error-container: #2c0028; /* error elements/error container */
-  --color-on-error: #ffffff; /* error elements/on error */
+  --color-on-error: #2c0028; /* error elements/on error (a11y override) */
   --color-on-error-container: #ed8080; /* error elements/on error container */
   --color-surface-container: #292938; /* surfaces and containers/surface container */
   --color-inverse-surface-container: #1c1c2c; /* surfaces and containers/inverse surface container */
   --color-inverse-surface-dim: #042d41; /* surfaces and containers/inverse surface dim */
   --color-surface-dim: #353544; /* surfaces and containers/surface dim */
   --color-surface-container-dim: #101021; /* surfaces and containers/surface container dim */
+  --color-error-hover: #f06057; /* derived: danger button hover */
 
   --shadow-1: 0 0 10px rgb(0 0 0 / 0.15); /* dark/1 */
   --shadow-2: 0 2px 6px 2px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.5);
