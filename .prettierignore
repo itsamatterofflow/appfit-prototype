@@ -9,4 +9,5 @@ package-lock.json
 
 # Design system page: template is hand-formatted, index.html is built from it.
 design-system/template.html
+design-system/icons.json
 public/design-system/
