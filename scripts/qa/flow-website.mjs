@@ -159,7 +159,7 @@ async function check([theme, width, height]) {
   for (const url of SITE_PATHS) {
     const name = url.slice(1).replace('/', '-') || 'home';
     await page.goto(base + url);
-    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.locator('.site h1').waitFor(); // not the app's "not found" page
     await page.waitForTimeout(400);
     await page.screenshot({
       path: path.join(out, `website-${name}-${theme}-${width}.png`),
@@ -210,7 +210,7 @@ async function check([theme, width, height]) {
 
     await page.getByRole('link', { name: 'Careers' }).click();
     await page.getByText('That page isn’t part of this prototype yet.').waitFor();
-    if (new URL(page.url()).pathname !== '/') throw new Error('missing page left the website');
+    if (page.url() !== base + '/') throw new Error('missing page left the website');
     step('pages that do not exist show a message');
 
     await page.getByRole('link', { name: 'Start free trial' }).last().click();
