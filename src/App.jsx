@@ -21,7 +21,8 @@ const SPLASH_MS = 1000;
 
 export default function App() {
   // Short branded splash on start; the app renders underneath meanwhile.
-  const [splash, setSplash] = useState(true);
+  // The website is a normal web page, so it skips the splash.
+  const [splash, setSplash] = useState(() => window.location.pathname !== import.meta.env.BASE_URL);
   useEffect(() => {
     const t = setTimeout(() => setSplash(false), SPLASH_MS);
     return () => clearTimeout(t);

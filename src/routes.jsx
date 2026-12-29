@@ -3,6 +3,7 @@
  * shaped like the page they replace.
  *
  * Flows (Figma page in brackets):
+ *   Website   / (the public front page)            [Claude Design canvas, landing page v6]
  *   Auth      /sign-in, /sign-up, /verify-email, /forgot-password          [Sign In, Sign Up]
  *   Set up    /onboarding, /onboarding/connect                             [Set Up]
  *   App       /summary, /metrics, /metrics/new, /metrics/:id, /metrics/:id/edit
@@ -10,13 +11,14 @@
  *   Misc      * -> 404                                                     [Misc.]
  */
 import { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
 import AppShell from './components/AppShell/AppShell';
 import ProtectedRoute, { GuestRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { AuthSkeleton, PageSkeleton } from './components/Skeleton/SkeletonLayouts';
 import { useAuth } from './context/AuthContext';
 import { useTimeline } from './context/TimelineContext';
 
+const Website = lazy(() => import('./screens/website/Website'));
 const SignIn = lazy(() => import('./screens/auth/SignIn'));
 const SignUp = lazy(() => import('./screens/auth/SignUp'));
 const VerifyEmail = lazy(() => import('./screens/auth/VerifyEmail'));
@@ -42,13 +44,19 @@ const auth = (el) => (
 );
 const page = (el) => <Suspense fallback={<PageSkeleton />}>{el}</Suspense>;
 
-/** "/" sends people to the right place for their state. */
+/** "/" is the website. Signed-in people get a link to the right place for their state. */
 function Home() {
   const { user } = useAuth();
   const { state } = useTimeline();
-  if (!user) return <Navigate to="/sign-in" replace />;
-  if (state && !state.project?.onboarded) return <Navigate to="/onboarding" replace />;
-  return <Navigate to="/metrics" replace />;
+  let appPath = null;
+  if (user) appPath = state && !state.project?.onboarded ? '/onboarding' : '/metrics';
+  return (
+    <Suspense
+      fallback={<div style={{ minHeight: '100dvh', background: 'var(--color-inverse-surface)' }} />}
+    >
+      <Website appPath={appPath} />
+    </Suspense>
+  );
 }
 
 export default function AppRoutes() {
