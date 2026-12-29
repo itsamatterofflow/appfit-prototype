@@ -8,7 +8,7 @@ A clickable React prototype of AppFit, a weekly metrics tool for product teams. 
 
 ## Try it
 
-- **Website** is the front page (`/`). **Start free trial** and **Log in** lead into the app, and **try the live demo** opens it with a year of sample data. The people, quotes, ratings and prices there are examples.
+- **Website** is the front page (`/`), with Features, Solutions, Integrations, Pricing, Changelog and Contact pages. **Start free trial** and **Log in** lead into the app, and **try the live demo** opens it with a year of sample data. The people, quotes, ratings and prices there are examples, and its forms don’t send anything.
 - **Sign in** with any email and password. `error@appfit.io` shows the server-error state.
 - **Sign up** goes to a 6-digit code screen. Any code works; `000000` shows the error state.
 - **Demo timeline** (bottom-left panel) jumps between states: _First time_, _1 day_, _1 week_ and _1 year_ of data. **Reset demo** clears everything.

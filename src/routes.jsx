@@ -3,7 +3,8 @@
  * shaped like the page they replace.
  *
  * Flows (Figma page in brackets):
- *   Website   / (the public front page)            [Claude Design canvas, landing page v6]
+ *   Website   /, /features, /solutions/*, /integrations, /pricing, /changelog, /contact
+ *             (see screens/website/sitePaths.js)       [Claude Design canvas, Page 2]
  *   Auth      /sign-in, /sign-up, /verify-email, /forgot-password          [Sign In, Sign Up]
  *   Set up    /onboarding, /onboarding/connect                             [Set Up]
  *   App       /summary, /metrics, /metrics/new, /metrics/:id, /metrics/:id/edit
@@ -15,10 +16,17 @@ import { Route, Routes } from 'react-router';
 import AppShell from './components/AppShell/AppShell';
 import ProtectedRoute, { GuestRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { AuthSkeleton, PageSkeleton } from './components/Skeleton/SkeletonLayouts';
-import { useAuth } from './context/AuthContext';
-import { useTimeline } from './context/TimelineContext';
 
+const SiteLayout = lazy(() => import('./screens/website/SiteLayout'));
 const Website = lazy(() => import('./screens/website/Website'));
+const Features = lazy(() => import('./screens/website/pages/Features'));
+const Integrations = lazy(() => import('./screens/website/pages/Integrations'));
+const ProductManagers = lazy(() => import('./screens/website/pages/ProductManagers'));
+const GrowthTeams = lazy(() => import('./screens/website/pages/GrowthTeams'));
+const Executives = lazy(() => import('./screens/website/pages/Executives'));
+const PricingPage = lazy(() => import('./screens/website/pages/PricingPage'));
+const Changelog = lazy(() => import('./screens/website/pages/Changelog'));
+const Contact = lazy(() => import('./screens/website/pages/Contact'));
 const SignIn = lazy(() => import('./screens/auth/SignIn'));
 const SignUp = lazy(() => import('./screens/auth/SignUp'));
 const VerifyEmail = lazy(() => import('./screens/auth/VerifyEmail'));
@@ -44,25 +52,27 @@ const auth = (el) => (
 );
 const page = (el) => <Suspense fallback={<PageSkeleton />}>{el}</Suspense>;
 
-/** "/" is the website. Signed-in people get a link to the right place for their state. */
-function Home() {
-  const { user } = useAuth();
-  const { state } = useTimeline();
-  let appPath = null;
-  if (user) appPath = state && !state.project?.onboarded ? '/onboarding' : '/metrics';
-  return (
-    <Suspense
-      fallback={<div style={{ minHeight: '100dvh', background: 'var(--color-inverse-surface)' }} />}
-    >
-      <Website appPath={appPath} />
-    </Suspense>
-  );
-}
+/** The website's shared frame. It shows its own loading state for each page inside it. */
+const site = (
+  <Suspense fallback={<div style={{ minHeight: '100dvh', background: 'var(--dark-blue-100)' }} />}>
+    <SiteLayout />
+  </Suspense>
+);
 
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route element={site}>
+        <Route path="/" element={<Website />} />
+        <Route path="/features" element={<Features />} />
+        <Route path="/integrations" element={<Integrations />} />
+        <Route path="/solutions/product-managers" element={<ProductManagers />} />
+        <Route path="/solutions/growth" element={<GrowthTeams />} />
+        <Route path="/solutions/executives" element={<Executives />} />
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/changelog" element={<Changelog />} />
+        <Route path="/contact" element={<Contact />} />
+      </Route>
       <Route path="/sign-in" element={auth(<SignIn />)} />
       <Route path="/sign-up" element={auth(<SignUp />)} />
       <Route

@@ -8,7 +8,7 @@
  * - You stay on the current screen if it exists in the new state (routeExistsIn), otherwise
  *   you go to Metrics. From the sign-in/sign-up pages it signs in the demo user and opens
  *   the right landing page (Onboarding for "First time", Metrics otherwise).
- * - Hidden on the website ("/").
+ * - Hidden on the website pages.
  * - "Reset demo" asks for confirmation, clears localStorage and returns to Sign in.
  */
 import { useState } from 'react';
@@ -22,6 +22,7 @@ import { useTimeline } from '../../context/TimelineContext';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../Toast/ToastContext';
 import { routeExistsIn } from '../../utils/routeExists';
+import { isSitePath } from '../../screens/website/sitePaths';
 import * as storage from '../../utils/storage';
 import './DemoTimeline.css';
 
@@ -75,7 +76,7 @@ export default function DemoTimeline() {
   const activeId = user ? timeline : null;
 
   // The website isn't part of the app, so it has no timeline to control.
-  if (pathname === '/') return null;
+  if (isSitePath(pathname)) return null;
 
   return (
     <aside className={`demo-panel ${open ? 'is-open' : ''}`} aria-label="Demo controls">

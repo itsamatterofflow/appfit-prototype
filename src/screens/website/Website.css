@@ -202,6 +202,9 @@
 .site-nav__links a:not(:hover) {
   text-decoration: none;
 }
+.site-nav__links [aria-current='page'] {
+  box-shadow: inset 0 -2px 0 var(--green-100);
+}
 
 .site-nav__actions {
   display: flex;
@@ -820,7 +823,7 @@
   gap: 10px;
 }
 .site-footer nav b,
-.site-news label {
+.site-footer label {
   color: var(--white-100);
   font-weight: var(--weight-semibold);
 }
@@ -831,19 +834,47 @@
   color: var(--white-100);
 }
 
-.site-news {
+.site-footer__email {
+  font-size: 14px;
+}
+
+.site-email-form {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 360px;
+  max-width: 420px;
 }
-.site-news__row {
+.site-email-form label {
+  font-weight: var(--weight-semibold);
+}
+.site-email-form__row {
   display: flex;
   gap: 8px;
 }
-.site-news input {
+.site-email-form .site-field {
   flex: 1;
   min-width: 0;
+}
+.site .site-email-form .site-btn {
+  padding: 0 16px;
+}
+.site-email-form__status {
+  min-height: 1.3em;
+  color: var(--site-good);
+  font-size: 14px;
+}
+.site-email-form__status.is-error {
+  color: var(--site-bad);
+}
+.site-footer .site-email-form {
+  max-width: 360px;
+}
+.site-footer .site-email-form__status {
+  color: var(--white-100);
+}
+
+.site-field {
+  width: 100%;
   min-height: 48px;
   padding: 0 14px;
   border: 1px solid var(--black-020);
@@ -852,13 +883,13 @@
   color: var(--black-100);
   font-size: 16px;
 }
-.site .site-news .site-btn {
-  padding: 0 16px;
+.site-field[aria-invalid='true'] {
+  border-color: var(--site-bad);
 }
-.site-news__error {
-  min-height: 1.3em;
-  color: var(--white-100);
-  font-size: 14px;
+textarea.site-field {
+  min-height: 120px;
+  padding-block: 12px;
+  resize: vertical;
 }
 
 .site-footer__base {

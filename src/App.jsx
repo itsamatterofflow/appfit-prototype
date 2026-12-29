@@ -16,13 +16,17 @@ import Splash from './components/Splash/Splash';
 import DemoTimeline from './components/DemoTimeline/DemoTimeline';
 import Analytics from './components/Analytics/Analytics';
 import AppRoutes from './routes';
+import { isSitePath } from './screens/website/sitePaths';
 
 const SPLASH_MS = 1000;
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, ''); // "" locally, "/appfit-prototype" on Pages
 
 export default function App() {
   // Short branded splash on start; the app renders underneath meanwhile.
-  // The website is a normal web page, so it skips the splash.
-  const [splash, setSplash] = useState(() => window.location.pathname !== import.meta.env.BASE_URL);
+  // The website is made of normal web pages, so it skips the splash.
+  const [splash, setSplash] = useState(
+    () => !isSitePath(window.location.pathname.replace(BASE, '') || '/'),
+  );
   useEffect(() => {
     const t = setTimeout(() => setSplash(false), SPLASH_MS);
     return () => clearTimeout(t);
@@ -34,7 +38,7 @@ export default function App() {
         <ToastProvider>
           <AuthProvider>
             <TimelineProvider>
-              <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+              <BrowserRouter basename={BASE}>
                 <ErrorBoundary>
                   <AppRoutes />
                 </ErrorBoundary>
