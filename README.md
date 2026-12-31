@@ -12,6 +12,7 @@ A clickable React prototype of AppFit, a weekly metrics tool for product teams. 
 - **Sign in** with any email and password. `error@appfit.io` shows the server-error state.
 - **Sign up** goes to a 6-digit code screen. Any code works; `000000` shows the error state.
 - **Demo timeline** (bottom-left panel) jumps between states: _First time_, _1 day_, _1 week_ and _1 year_ of data. **Reset demo** clears everything.
+- **Demo links**: add `?demo=oneYear` to the address (or `firstTime`, `oneDay`, `oneWeek`) to open Summary already signed in, with that much data.
 
 The sample data tells one story: the Growth team at Tally, a receipt-scanning budgeting app, tracking installs, accounts, engagement and revenue from Amplitude.
 

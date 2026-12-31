@@ -16,7 +16,7 @@
  * never stored.
  */
 import { fakeDelay } from './delay';
-import { buildTimeline } from '../seed';
+import { buildTimeline, TIMELINES } from '../seed';
 import { DEMO_USER, PRODUCT } from '../seed/catalog';
 
 const KEYS = {
@@ -184,6 +184,19 @@ export async function setTimeline(id) {
   write(KEYS.state, state);
   if (!read(KEYS.session)) write(KEYS.session, { ...DEMO_USER });
   return { state, user: read(KEYS.session) };
+}
+
+/**
+ * Demo links: `?demo=oneYear` (or any timeline id) signs in the demo user with that much data.
+ * Runs before the app's first render, so it's sync and has no fake delay. The Demo panel starts
+ * closed, so it doesn't cover the page in a small frame. Returns whether a demo was started.
+ */
+export function startDemoSync(id) {
+  if (!TIMELINES.some((t) => t.id === id)) return false;
+  write(KEYS.state, buildTimeline(id));
+  write(KEYS.session, { ...DEMO_USER });
+  if (read(KEYS.demoPanel) === null) write(KEYS.demoPanel, false);
+  return true;
 }
 
 /** Apply a change to the stored state and return the new state. */
